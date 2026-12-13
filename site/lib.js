@@ -2,7 +2,10 @@
 // tests in test/ can import this file directly in Node.
 
 // "#/lesson/greetings#part" -> { page: "lesson", arg: "greetings", anchor: "part" }
+// Routes start with "#/". Any other hash, such as the skip link's "#main",
+// is an in-page target: { inPage: true, anchor: "main" }.
 export function parseRoute(hash) {
+  if (hash.length > 1 && !hash.startsWith("#/")) return { inPage: true, anchor: hash.slice(1) };
   const [path = "", anchor] = hash.replace(/^#/, "").split("#");
   const [page, arg] = path.split("/").filter(Boolean).map(decodeURIComponent);
   return { page, arg, anchor };

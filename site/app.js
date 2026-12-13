@@ -432,8 +432,24 @@ function notFound() {
 
 // Router
 
+// The hash of the view on screen, so an in-page link can be undone.
+let shownHash;
+
 function route() {
-  const { page, arg, anchor } = parseRoute(location.hash);
+  const target = parseRoute(location.hash);
+  if (target.inPage && shownHash !== undefined) {
+    // An in-page link such as "Skip to content": keep the current view,
+    // move focus to the target, and put the view's own hash back.
+    const el = document.getElementById(target.anchor);
+    if (el) {
+      if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
+      el.focus();
+    }
+    history.replaceState(null, "", shownHash || location.pathname);
+    return;
+  }
+  const { page, arg, anchor } = target.inPage ? {} : target;
+  shownHash = target.inPage ? "" : location.hash;
   const views = {
     undefined: home,
     levels,

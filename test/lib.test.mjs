@@ -19,6 +19,11 @@ test("parseRoute reads the page, its argument and an anchor", () => {
   });
 });
 
+test("parseRoute treats a hash without #/ as an in-page target, not a route", () => {
+  assert.deepEqual(parseRoute("#main"), { inPage: true, anchor: "main" });
+  assert.equal(parseRoute("#").inPage, undefined);
+});
+
 test("parseRoute decodes escaped path parts", () => {
   assert.equal(parseRoute("#/lesson/a%20b").arg, "a b");
 });
