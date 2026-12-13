@@ -1,0 +1,28 @@
+{
+  "id": "luca",
+  "term": "luca",
+  "part_of_speech": "noun (feminine)",
+  "meaning_en": "A thousand pesos. Lucas in the plural, used for prices and money in general.",
+  "countries": ["AR", "UY", "CL"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Esto cuesta cinco lucas.",
+      "en": "This costs five thousand (pesos)."
+    },
+    {
+      "es": "¿Me prestás una luca?",
+      "en": "Can you lend me a thousand?"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/luca",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

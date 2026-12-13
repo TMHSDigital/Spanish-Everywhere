@@ -1,0 +1,28 @@
+{
+  "id": "fome",
+  "term": "fome",
+  "part_of_speech": "adjective",
+  "meaning_en": "Boring, dull, with no spark. Said of people, things and plans.",
+  "countries": ["CL"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "La película estuvo súper fome.",
+      "en": "The film was really boring."
+    },
+    {
+      "es": "Qué fome quedarse en la casa un sábado.",
+      "en": "How dull to stay in on a Saturday."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/fome",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "tuanis",
+  "term": "tuanis",
+  "part_of_speech": "adjective",
+  "meaning_en": "Great, excellent. In parts of Central America also nice-looking or fashionable.",
+  "countries": ["GT", "HN", "SV", "NI", "CR"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "El concierto estuvo tuanis.",
+      "en": "The concert was great."
+    },
+    {
+      "es": "¡Qué tuanis tu bicicleta!",
+      "en": "Your bike is so cool!"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/tuanis",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

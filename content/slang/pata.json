@@ -1,0 +1,28 @@
+{
+  "id": "pata",
+  "term": "pata",
+  "part_of_speech": "noun",
+  "meaning_en": "A close friend, a mate you are always with. In Bolivia, mainly in the southwest.",
+  "countries": ["CU", "PE", "BO", "CL"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Él es mi pata desde el colegio.",
+      "en": "He has been my best mate since school."
+    },
+    {
+      "es": "Esta noche salgo con mis patas.",
+      "en": "I am going out with my friends tonight."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/pata",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

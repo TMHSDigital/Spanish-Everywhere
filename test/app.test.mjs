@@ -254,12 +254,16 @@ test("slang search finds entries by their example sentences, in both languages",
   const search = $("#slang-search");
   const terms = () =>
     page.main.querySelectorAll(".slang h2 span[lang=es]").map((s) => s.textContent);
-  search.value = "concierto";
-  search.dispatch("input");
-  assert.deepEqual(terms(), ["chido, chida"]);
-  search.value = "concert";
-  search.dispatch("input");
-  assert.deepEqual(terms(), ["chido, chida"]);
+  // Every entry whose examples mention the word is found, and only those.
+  for (const query of ["concierto", "concert"]) {
+    search.value = query;
+    search.dispatch("input");
+    const expected = data.slang
+      .filter((e) => e.examples.some((ex) => `${ex.es} ${ex.en}`.toLowerCase().includes(query)))
+      .map((e) => e.term);
+    assert.ok(expected.includes("chido, chida"), "chido's examples mention a concert");
+    assert.deepEqual(terms().sort(), expected.sort(), query);
+  }
 });
 
 // --- Listen ------------------------------------------------------------------
@@ -309,4 +313,11 @@ test("the gender table marks its English row labels as English", () => {
     firstRow.children.map((cell) => `${cell.textContent}/${cell.lang}`),
     ["the (one)/en", "el libro/es", "la casa/es"],
   );
+});
+
+test("the Chile page lists the Chilean entries, including the new ones", () => {
+  page.go("#/slang/CL");
+  const terms = page.main.querySelectorAll(".slang h2 span[lang=es]").map((s) => s.textContent);
+  for (const term of ["fome", "luca", "pata"]) assert.ok(terms.includes(term), term);
+  assert.equal(h1().textContent, "Slang from Chile");
 });

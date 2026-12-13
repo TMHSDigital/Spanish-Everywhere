@@ -1,0 +1,28 @@
+{
+  "id": "chunche",
+  "term": "chunche",
+  "part_of_speech": "noun",
+  "meaning_en": "A thing, a thingy: any object you do not name. In Mexico, mainly in the centre and south.",
+  "countries": ["MX", "GT", "HN", "SV", "NI", "CR", "PA", "PR"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Pasame ese chunche que está en la mesa.",
+      "en": "Pass me that thing on the table."
+    },
+    {
+      "es": "¿Para qué sirve este chunche?",
+      "en": "What is this thingy for?"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/chunche",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "mae",
+  "term": "mae",
+  "part_of_speech": "noun",
+  "meaning_en": "A person, man or woman; used like \"dude\" or \"mate\" when talking to or about someone. Can also mean a fool.",
+  "countries": ["CR"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Mae, ¿vamos a la playa el sábado?",
+      "en": "Hey, shall we go to the beach on Saturday?"
+    },
+    {
+      "es": "Ese mae trabaja con mi hermana.",
+      "en": "That guy works with my sister."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/mae",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

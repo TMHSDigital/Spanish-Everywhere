@@ -1,0 +1,28 @@
+{
+  "id": "jato",
+  "term": "jato",
+  "part_of_speech": "noun",
+  "meaning_en": "Home, someone's house. In Bolivia, mainly in the east.",
+  "countries": ["PE", "BO"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Vamos a mi jato a ver el partido.",
+      "en": "Let's go to my place to watch the match."
+    },
+    {
+      "es": "Hoy no salgo, me quedo en el jato.",
+      "en": "I am not going out today, I am staying home."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/jato",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}
