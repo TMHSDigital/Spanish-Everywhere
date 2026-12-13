@@ -93,6 +93,61 @@ export function uniqueCards(cards) {
   });
 }
 
+// Progress kept in the browser (localStorage), never sent anywhere: the
+// lessons whose practice deck was finished, and the cards marked Again and
+// not yet got right. `storage` is passed in so tests can use a fake; any
+// storage error (disabled, full, unreadable) means "remember nothing".
+export const PROGRESS_KEY = "spanish-everywhere:progress";
+const EMPTY_PROGRESS = { done: [], missed: [] };
+
+export const cardKey = (card) => `${card.es}\u0000${card.en}`;
+
+export function loadProgress(storage) {
+  try {
+    const saved = JSON.parse(storage?.getItem(PROGRESS_KEY) ?? "null");
+    const list = (value) =>
+      Array.isArray(value) ? value.filter((item) => typeof item === "string") : [];
+    return saved && typeof saved === "object"
+      ? { done: list(saved.done), missed: list(saved.missed) }
+      : { ...EMPTY_PROGRESS };
+  } catch {
+    return { ...EMPTY_PROGRESS };
+  }
+}
+
+export function saveProgress(storage, progress) {
+  try {
+    storage?.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function forgetProgress(storage) {
+  try {
+    storage?.removeItem(PROGRESS_KEY);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// After a finished round: mark the lesson (if any) as done, add the cards
+// missed this round, and drop cards answered right the first time.
+export function recordRound(progress, { lessonId, cards, missed }) {
+  const missedKeys = new Set(missed.map(cardKey));
+  const stillMissed = new Set(progress.missed);
+  for (const card of cards) {
+    const key = cardKey(card);
+    if (missedKeys.has(key)) stillMissed.add(key);
+    else stillMissed.delete(key);
+  }
+  const done =
+    lessonId && !progress.done.includes(lessonId) ? [...progress.done, lessonId] : progress.done;
+  return { done, missed: [...stillMissed] };
+}
+
 // A link to the "Correction" issue form on GitHub, already filled in with
 // the entry's term and a link back to its page, so a native speaker can
 // confirm or correct it in one step.

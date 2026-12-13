@@ -3,13 +3,18 @@
 // from a contribution can never run as code.
 
 import {
+  cardKey,
   checkAnswer,
   correctionUrl,
   deckDone,
+  forgetProgress,
+  loadProgress,
   markCard,
   matchesSlang,
   parseRoute,
   previousCard,
+  recordRound,
+  saveProgress,
   startDeck,
   uniqueCards,
 } from "./lib.js";
@@ -239,6 +244,7 @@ function home() {
 }
 
 function levels() {
+  const toReview = reviewCards().length;
   return [
     h("h1", {}, "Lessons by level"),
     h(
@@ -246,6 +252,9 @@ function levels() {
       { class: "muted" },
       "Levels follow the Common European Framework of Reference (CEFR), from A1 to C2.",
     ),
+    toReview > 0
+      ? h("p", {}, h("a", { class: "button", href: "#/review" }, `Words to review (${toReview})`))
+      : null,
     h(
       "ul",
       { class: "levels" },
@@ -271,6 +280,7 @@ function level(id) {
   const lvl = data.levels.find((l) => l.id === id);
   if (!lvl) return notFound();
   const lessons = data.lessons.filter((l) => l.level === id);
+  const done = new Set(loadProgress(store()).done);
   return [
     h("p", { class: "crumbs" }, h("a", { href: "#/levels" }, "Lessons"), " / ", lvl.id),
     h("h1", {}, `${lvl.id} ${lvl.name}`),
@@ -306,6 +316,7 @@ function level(id) {
               "li",
               {},
               h("a", { href: `#/lesson/${l.id}` }, l.title),
+              done.has(l.id) ? h("span", { class: "tag reviewed" }, "Practised") : null,
               l.title_es ? h("span", { class: "muted" }, " ", es(l.title_es)) : null,
               h("p", {}, l.summary),
             ),
@@ -365,6 +376,22 @@ function practice(id) {
     heading: "Practice",
     backLink: h("a", { href: `#/lesson/${l.id}` }, "Back to the lesson"),
     empty: "This lesson has no words to practise yet. ",
+    lessonId: l.id,
+  });
+}
+
+// The cards marked Again and not yet got right, from every lesson: #/review.
+function reviewCards() {
+  const missed = new Set(loadProgress(store()).missed);
+  return uniqueCards(data.lessons.flatMap(lessonVocab)).filter((c) => missed.has(cardKey(c)));
+}
+
+function review() {
+  return practiceDeck(reviewCards(), {
+    crumbs: [h("a", { href: "#/levels" }, "Lessons"), " / Words to review"],
+    heading: "Words to review",
+    backLink: h("a", { href: "#/levels" }, "Back to the lessons"),
+    empty: "Nothing to review yet: words you mark Again in practice will appear here. ",
   });
 }
 
@@ -389,7 +416,7 @@ const levelCards = (levelId) =>
   uniqueCards(data.lessons.filter((l) => l.level === levelId).flatMap(lessonVocab));
 
 // The flashcard deck for a list of cards, shared by lessons and levels.
-function practiceDeck(cards, { crumbs, heading, backLink, empty }) {
+function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
   if (cards.length === 0) {
     return [h("h1", {}, heading), h("p", { class: "notice" }, empty, backLink, ".")];
   }
@@ -446,6 +473,15 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty }) {
     if (done) {
       actions.replaceChildren();
       const missed = deck.missed.map((n) => pool[n]);
+      // Remember the round in this browser only (see About).
+      saveProgress(
+        store(),
+        recordRound(loadProgress(store()), {
+          lessonId,
+          cards: pool.map((n) => cards[n]),
+          missed: missed.map((n) => cards[n]),
+        }),
+      );
       summary.replaceChildren(
         h("h2", {}, "Deck finished"),
         h(
@@ -718,7 +754,53 @@ function about() {
       ),
       " or send a pull request.",
     ),
+    progressSection(),
   ];
+}
+
+// What the site remembers, and a way to forget it.
+function progressSection() {
+  const saved = loadProgress(store());
+  const status = h("p", { "aria-live": "polite" });
+  const forget = h(
+    "button",
+    {
+      type: "button",
+      class: "button secondary",
+      disabled: saved.done.length === 0 && saved.missed.length === 0,
+    },
+    "Forget my progress",
+  );
+  forget.addEventListener("click", () => {
+    status.textContent = forgetProgress(store())
+      ? "Your progress has been forgotten."
+      : "This browser does not allow the site to store anything, so there was nothing to forget.";
+    forget.disabled = true;
+  });
+  return [
+    h("h2", {}, "Your progress"),
+    h(
+      "p",
+      {},
+      "To show which lessons you have practised and which words to review, the site remembers two things: the lessons whose practice deck you finished, and the words you marked Again and have not got right since. They are kept only in this browser and are never sent anywhere. There are no accounts, cookies or analytics.",
+    ),
+    h(
+      "p",
+      { class: "muted" },
+      `Remembered now: ${saved.done.length} practised ${saved.done.length === 1 ? "lesson" : "lessons"}, ${saved.missed.length} ${saved.missed.length === 1 ? "word" : "words"} to review.`,
+    ),
+    h("p", {}, forget),
+    status,
+  ];
+}
+
+// localStorage, or null where the browser blocks it.
+function store() {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
 }
 
 function notFound() {
@@ -753,6 +835,7 @@ function route() {
     lesson: () => lesson(arg),
     practice: () => practice(arg),
     "practice-level": () => practiceLevel(arg),
+    review,
     slang: () => slang(arg),
     word: () => word(arg),
     about,
@@ -763,7 +846,11 @@ function route() {
   for (const link of document.querySelectorAll("[data-nav]")) {
     const active =
       link.dataset.nav === page ||
-      (page === "level" || page === "lesson" || page === "practice" || page === "practice-level"
+      (page === "level" ||
+      page === "lesson" ||
+      page === "practice" ||
+      page === "practice-level" ||
+      page === "review"
         ? link.dataset.nav === "levels"
         : false) ||
       (page === "word" && link.dataset.nav === "slang");

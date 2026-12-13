@@ -9,11 +9,13 @@ Learn Spanish at every level, plus the everyday words that change from country t
 
 ## What it is
 
-- **Lessons by level.** Short lessons grouped by CEFR level (A1 to C2), each with vocabulary, examples, and a flashcard practice mode.
-- **Slang by country.** Everyday words from each of the 21 Spanish-speaking countries. Every entry lists the countries where it is used, gives real examples, and cites a published source.
-- **Honest about accuracy.** Slang is hard to get right from a search engine. Each entry shows whether a native speaker has reviewed it, and native speakers can correct anything through a pull request.
+- **Lessons by level.** Short lessons grouped by CEFR level (A1 to C2), with vocabulary, conjugation tables, examples and "Check yourself" exercises. Regional differences (vos, vosotros, words that change by country, pronunciation) are taught, not hidden.
+- **Flashcard practice** for a lesson or a whole level, with a review deck of the words you missed.
+- **Slang by country.** Everyday words from the Spanish-speaking countries. Every entry lists the countries where it is used, gives examples, and cites a published source.
+- **Honest about accuracy.** Each slang entry shows whether a native speaker has reviewed it, and links straight to a prefilled correction form.
+- **Private by default.** No accounts, cookies or analytics. Progress is kept only in your browser and can be forgotten from the About page.
 
-This is an early starter: the structure is in place and the content is just beginning. Contributions are welcome.
+The content is growing, and contributions are welcome, especially from native speakers.
 
 ## Run it locally
 

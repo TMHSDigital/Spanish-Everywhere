@@ -243,11 +243,28 @@ export class Document {
   }
 }
 
+// An in-memory localStorage.
+export class MemoryStorage {
+  constructor() {
+    this.items = new Map();
+  }
+  getItem(key) {
+    return this.items.has(key) ? this.items.get(key) : null;
+  }
+  setItem(key, value) {
+    this.items.set(key, String(value));
+  }
+  removeItem(key) {
+    this.items.delete(key);
+  }
+}
+
 // Installs a document shaped like site/index.html, plus window, location,
-// history and fetch, as globals for app.js. `data` maps each data file name
-// (levels, countries, lessons, slang) to what fetch should return for it.
-// Returns helpers to drive the page.
-export function installPage(data) {
+// history, fetch and localStorage, as globals for app.js. `data` maps each
+// data file name (levels, countries, lessons, slang) to what fetch should
+// return for it. `storage: "blocked"` makes reading localStorage throw, as
+// browsers do when storage is turned off. Returns helpers to drive the page.
+export function installPage(data, { storage = new MemoryStorage() } = {}) {
   const document = new Document();
   const nav = document.createElement("nav");
   for (const [href, key, text] of [
@@ -315,6 +332,14 @@ export function installPage(data) {
     history: page.history,
     fetch: page.fetch,
   });
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    get() {
+      if (storage === "blocked") throw new Error("SecurityError: storage is disabled");
+      return storage;
+    },
+  });
+  page.storage = storage;
 
   // Change the hash and tell the app, as clicking a link would.
   page.go = (hash) => {
