@@ -1,5 +1,5 @@
 // npm run check:site: after a build, make sure every local file the pages
-// point at (href, src, and fetch("data/...")) exists in _site/.
+// point at (href, src, fetch("data/...") and module imports) exists in _site/.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,6 +17,7 @@ for (const name of readdirSync(out)) {
   const refs = [
     ...text.matchAll(/(?:href|src)="([^"#]+)"/g),
     ...text.matchAll(/["'`](data\/[a-z-]+\.json)["'`]/g),
+    ...text.matchAll(/\bfrom\s+["'](\.\/[^"']+)["']/g),
   ].map((m) => m[1]);
   for (const ref of refs) {
     if (/^(https?:|mailto:|data:)/.test(ref)) continue;

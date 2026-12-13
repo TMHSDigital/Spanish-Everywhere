@@ -2,6 +2,8 @@
 // Every piece of content is set with textContent, never innerHTML, so text
 // from a contribution can never run as code.
 
+import { matchesSlang, parseRoute } from "./lib.js";
+
 const main = document.getElementById("main");
 const data = {};
 
@@ -351,13 +353,7 @@ function slang(code) {
   });
 
   function render() {
-    const q = search.value.trim().toLocaleLowerCase("es");
-    const fold = (t) => t.toLocaleLowerCase("es").normalize("NFD").replace(/\p{M}/gu, "");
-    const entries = data.slang.filter(
-      (s) =>
-        (!code || s.countries.includes(code)) &&
-        (!q || fold(`${s.term} ${s.meaning_en}`).includes(fold(q))),
-    );
+    const entries = data.slang.filter((s) => matchesSlang(s, search.value, code));
     list.replaceChildren(
       ...(entries.length
         ? entries.map(slangCard)
@@ -437,9 +433,7 @@ function notFound() {
 // Router
 
 function route() {
-  const [path, anchor] = location.hash.replace(/^#/, "").split("#");
-  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
-  const [page, arg] = parts;
+  const { page, arg, anchor } = parseRoute(location.hash);
   const views = {
     undefined: home,
     levels,
