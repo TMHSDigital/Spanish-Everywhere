@@ -1,0 +1,114 @@
+{
+  "id": "present-regular",
+  "level": "A1",
+  "order": 3,
+  "title": "The present tense of regular verbs",
+  "title_es": "El presente de los verbos regulares",
+  "summary": "Say what you do every day: the endings for -ar, -er and -ir verbs, who is doing it, and how to say no.",
+  "sections": [
+    {
+      "heading": "Who is doing it",
+      "body": [
+        "Spanish has more ways to say 'you' than English. Tú is informal, usted is polite. For more than one person, ustedes works everywhere; vosotros is the informal plural in most of Spain."
+      ],
+      "vocab": [
+        { "es": "yo", "en": "I" },
+        { "es": "tú", "en": "you (one person, informal)" },
+        { "es": "usted", "en": "you (one person, polite)" },
+        { "es": "él, ella", "en": "he, she" },
+        {
+          "es": "nosotros, nosotras",
+          "en": "we",
+          "note": "Nosotras when the whole group is female."
+        },
+        {
+          "es": "vosotros, vosotras",
+          "en": "you all (informal)",
+          "note": "Used in most of Spain. In the Americas, ustedes is used instead."
+        },
+        { "es": "ustedes", "en": "you all" },
+        { "es": "ellos, ellas", "en": "they" }
+      ]
+    },
+    {
+      "heading": "The endings",
+      "body": [
+        "Take the infinitive, remove -ar, -er or -ir, and add the ending for the person. Because the ending already shows who is doing it, the pronoun is usually left out: Hablo español means 'I speak Spanish'.",
+        "-er and -ir verbs share every ending except the nosotros and vosotros forms."
+      ],
+      "table": {
+        "caption": "Presente: verbos regulares",
+        "headers": ["", "hablar", "comer", "vivir"],
+        "rows": [
+          ["yo", "hablo", "como", "vivo"],
+          ["tú", "hablas", "comes", "vives"],
+          ["él, ella, usted", "habla", "come", "vive"],
+          ["nosotros, nosotras", "hablamos", "comemos", "vivimos"],
+          ["vosotros, vosotras", "habláis", "coméis", "vivís"],
+          ["ellos, ellas, ustedes", "hablan", "comen", "viven"]
+        ]
+      }
+    },
+    {
+      "heading": "Common regular verbs",
+      "vocab": [
+        { "es": "trabajar", "en": "to work" },
+        { "es": "estudiar", "en": "to study" },
+        { "es": "escuchar", "en": "to listen" },
+        { "es": "comprar", "en": "to buy" },
+        { "es": "necesitar", "en": "to need" },
+        { "es": "beber", "en": "to drink" },
+        { "es": "leer", "en": "to read" },
+        { "es": "aprender", "en": "to learn" },
+        { "es": "escribir", "en": "to write" },
+        { "es": "abrir", "en": "to open" }
+      ]
+    },
+    {
+      "heading": "In use",
+      "body": ["To say no, put no before the verb: No hablo francés."],
+      "examples": [
+        { "es": "Trabajo en una tienda.", "en": "I work in a shop." },
+        { "es": "¿Hablas inglés?", "en": "Do you speak English?" },
+        { "es": "Mi hermana vive en Lima.", "en": "My sister lives in Lima." },
+        { "es": "Comemos a las dos.", "en": "We eat at two." },
+        { "es": "Ellos no beben café.", "en": "They don't drink coffee." },
+        { "es": "¿Dónde vive usted?", "en": "Where do you live? (polite)" }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "text",
+          "prompt": "Yo ___ (hablar) español.",
+          "answers": ["hablo"]
+        },
+        {
+          "type": "text",
+          "prompt": "Tú ___ (comer) mucho.",
+          "answers": ["comes"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Nosotros ___ (vivir) en Madrid.",
+          "options": ["vivimos", "vivemos", "viven"],
+          "answer": 0,
+          "explanation": "-ir verbs take -imos for nosotros; -emos is the -er ending."
+        },
+        {
+          "type": "text",
+          "prompt": "Ustedes ___ (escribir) muchos correos.",
+          "answers": ["escriben"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence means 'They don't drink coffee'?",
+          "options": ["Ellos no beben café.", "Ellos beben no café.", "No ellos beben café."],
+          "answer": 0,
+          "explanation": "No goes directly before the verb."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "cafe-ordering",
+  "level": "A1",
+  "order": 5,
+  "title": "At the café",
+  "title_es": "En la cafetería",
+  "summary": "Order food and drink, ask what it costs and ask for the bill, with the words that change from country to country.",
+  "sections": [
+    {
+      "heading": "Ordering",
+      "body": [
+        "Quisiera ('I would like') is polite everywhere. Para mí ('for me') is a quick way to order once you are asked."
+      ],
+      "vocab": [
+        { "es": "Quisiera un café, por favor.", "en": "I'd like a coffee, please." },
+        { "es": "Para mí, un té.", "en": "A tea for me." },
+        {
+          "es": "¿Me pone un café con leche?",
+          "en": "Could I have a white coffee?",
+          "note": "Very common in Spain; in the Americas, ¿me da...? or quisiera is more usual."
+        },
+        { "es": "¿Qué me recomienda?", "en": "What do you recommend?" },
+        { "es": "¿Tienen algo sin carne?", "en": "Do you have anything without meat?" },
+        { "es": "para llevar", "en": "to take away" },
+        { "es": "para comer aquí", "en": "to eat in" },
+        { "es": "¿Cuánto es?", "en": "How much is it?" },
+        { "es": "La cuenta, por favor.", "en": "The bill, please." }
+      ]
+    },
+    {
+      "heading": "Food and drink",
+      "vocab": [
+        { "es": "el agua", "en": "water" },
+        { "es": "el café con leche", "en": "white coffee, coffee with milk" },
+        { "es": "el té", "en": "tea" },
+        { "es": "la cerveza", "en": "beer" },
+        { "es": "el pan", "en": "bread" },
+        { "es": "el queso", "en": "cheese" },
+        { "es": "el pollo", "en": "chicken" },
+        { "es": "el pescado", "en": "fish (as food)" },
+        { "es": "el sándwich", "en": "sandwich" }
+      ]
+    },
+    {
+      "heading": "Words that change by country",
+      "body": [
+        "The waiter is el camarero in Spain, el mesero in Mexico and much of Central America, el mozo in Argentina and Uruguay, and el garzón in Chile. Everywhere, you can simply say 'disculpe' to get their attention."
+      ],
+      "vocab": [
+        {
+          "es": "el jugo, el zumo",
+          "en": "juice",
+          "note": "Jugo in the Americas, zumo in Spain."
+        },
+        {
+          "es": "la papa, la patata",
+          "en": "potato",
+          "note": "Papa in the Americas and the Canary Islands, patata in most of Spain."
+        },
+        {
+          "es": "el aguacate, la palta",
+          "en": "avocado",
+          "note": "Palta in Chile, Argentina, Peru, Uruguay and Bolivia; aguacate elsewhere."
+        },
+        {
+          "es": "la torta",
+          "en": "a filled bread roll (Mexico); a cake (much of South America)",
+          "note": "Same word, different food: check where you are before you order."
+        }
+      ]
+    },
+    {
+      "heading": "A short conversation",
+      "examples": [
+        { "es": "¿Qué desean?", "en": "What would you like? (to more than one person)" },
+        { "es": "Para mí, un jugo de naranja.", "en": "An orange juice for me." },
+        { "es": "¿Y para comer?", "en": "And to eat?" },
+        { "es": "Un sándwich de queso, por favor.", "en": "A cheese sandwich, please." },
+        { "es": "¿Algo más?", "en": "Anything else?" },
+        { "es": "No, gracias. ¿Cuánto es?", "en": "No, thanks. How much is it?" }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "You want to pay. You say:",
+          "options": ["La cuenta, por favor.", "Para llevar.", "¿Qué me recomienda?"],
+          "answer": 0
+        },
+        {
+          "type": "text",
+          "prompt": "I'd like a coffee: ___ un café, por favor.",
+          "answers": ["quisiera"]
+        },
+        {
+          "type": "choice",
+          "prompt": "In Spain, juice is usually called:",
+          "options": ["el jugo", "el zumo", "la torta"],
+          "answer": 1
+        },
+        {
+          "type": "choice",
+          "prompt": "In Mexico, una torta is:",
+          "options": ["a cake", "a filled bread roll", "a pie"],
+          "answer": 1,
+          "explanation": "In much of South America, la torta is a cake."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you ask how much it is?",
+          "options": ["¿Cuánto es?", "¿Qué es?", "¿Cuándo es?"],
+          "answer": 0,
+          "explanation": "Cuánto asks 'how much'; cuándo asks 'when'."
+        }
+      ]
+    }
+  ]
+}

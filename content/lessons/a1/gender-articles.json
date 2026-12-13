@@ -1,0 +1,115 @@
+{
+  "id": "gender-articles",
+  "level": "A1",
+  "order": 4,
+  "title": "Nouns, gender and articles",
+  "title_es": "El género y los artículos",
+  "summary": "Every noun is masculine or feminine. Learn the words for 'the' and 'a', the patterns that tell you the gender, and how to make plurals.",
+  "sections": [
+    {
+      "heading": "The and a",
+      "body": [
+        "Every Spanish noun is masculine or feminine, and the word for 'the' or 'a' changes to match it. Learn each new noun together with its article: la casa, el libro."
+      ],
+      "table": {
+        "caption": "Los artículos",
+        "headers": ["", "masculino", "femenino"],
+        "rows": [
+          ["the (one)", "el libro", "la casa"],
+          ["the (more than one)", "los libros", "las casas"],
+          ["a, an", "un libro", "una casa"],
+          ["some", "unos libros", "unas casas"]
+        ],
+        "english_columns": [0]
+      }
+    },
+    {
+      "heading": "Patterns that tell you the gender",
+      "body": [
+        "Most nouns ending in -o are masculine and most ending in -a are feminine. Nouns ending in -ción, -sión, -dad and -tad are feminine. Many nouns ending in -or are masculine."
+      ],
+      "vocab": [
+        { "es": "la canción", "en": "the song" },
+        { "es": "la ciudad", "en": "the city" },
+        { "es": "la universidad", "en": "the university" },
+        { "es": "el color", "en": "the colour" },
+        { "es": "el amor", "en": "love" }
+      ]
+    },
+    {
+      "heading": "Common exceptions",
+      "vocab": [
+        { "es": "el día", "en": "the day", "note": "Masculine, although it ends in -a." },
+        { "es": "el mapa", "en": "the map", "note": "Masculine, although it ends in -a." },
+        {
+          "es": "el problema",
+          "en": "the problem",
+          "note": "Many nouns ending in -ma are masculine: el idioma, el programa, el sistema."
+        },
+        { "es": "la mano", "en": "the hand", "note": "Feminine, although it ends in -o." },
+        { "es": "la foto", "en": "the photo", "note": "Short for la fotografía, so feminine." },
+        {
+          "es": "la flor",
+          "en": "the flower",
+          "note": "Feminine, although most nouns in -or are masculine."
+        },
+        {
+          "es": "el agua",
+          "en": "the water",
+          "note": "Feminine, but el is used before a stressed a sound in the singular: el agua fría, las aguas."
+        }
+      ]
+    },
+    {
+      "heading": "Plurals",
+      "body": [
+        "Add -s after a vowel: casa, casas. Add -es after a consonant: ciudad, ciudades. A final -z becomes -ces: lápiz, lápices.",
+        "Some words lose a written accent in the plural, because the stress no longer needs marking: canción, canciones."
+      ],
+      "examples": [
+        { "es": "La casa es grande.", "en": "The house is big." },
+        { "es": "Los libros están en la mesa.", "en": "The books are on the table." },
+        { "es": "Necesito un lápiz.", "en": "I need a pencil." },
+        { "es": "Tengo unas preguntas.", "en": "I have some questions." },
+        { "es": "¿Dónde está el baño?", "en": "Where is the bathroom?" }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "___ día",
+          "options": ["el", "la"],
+          "answer": 0,
+          "explanation": "Día is masculine, although it ends in -a."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ mano",
+          "options": ["el", "la"],
+          "answer": 1,
+          "explanation": "Mano is feminine, although it ends in -o."
+        },
+        {
+          "type": "text",
+          "prompt": "la ciudad → las ___",
+          "answers": ["ciudades"]
+        },
+        {
+          "type": "text",
+          "prompt": "el lápiz → los ___",
+          "answers": ["lápices"],
+          "explanation": "A final -z becomes -ces in the plural."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which is right for 'some questions'?",
+          "options": ["unos preguntas", "unas preguntas", "unas preguntes"],
+          "answer": 1,
+          "explanation": "Pregunta is feminine, so: unas preguntas."
+        }
+      ]
+    }
+  ]
+}

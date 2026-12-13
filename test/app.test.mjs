@@ -283,3 +283,30 @@ test("with English first, Listen stays hidden until the Spanish side shows", () 
   buttonNamed("Listen").click();
   assert.equal(page.spoken[0].text, cards[0].es);
 });
+
+test("every exercise in every lesson says Correct for its own answer", () => {
+  for (const lesson of data.lessons) {
+    const exercises = lesson.sections.flatMap((s) => s.exercises ?? []);
+    if (exercises.length === 0) continue;
+    page.go(`#/lesson/${lesson.id}`);
+    const forms = page.main.querySelectorAll("form.exercise");
+    assert.equal(forms.length, exercises.length, lesson.id);
+    exercises.forEach((ex, i) => {
+      if (ex.type === "choice") forms[i].querySelector(`input[value=${ex.answer}]`).click();
+      else forms[i].querySelector("input[type=text]").value = ex.answers[0];
+      forms[i].requestSubmit();
+      const text = forms[i].querySelector(".feedback").textContent;
+      assert.match(text, /^Correct\./, `${lesson.id} #${i + 1} "${ex.prompt}": ${text}`);
+    });
+  }
+});
+
+test("the gender table marks its English row labels as English", () => {
+  page.go("#/lesson/gender-articles");
+  const table = $("main table.forms");
+  const firstRow = table.querySelector("tbody tr");
+  assert.deepEqual(
+    firstRow.children.map((cell) => `${cell.textContent}/${cell.lang}`),
+    ["the (one)/en", "el libro/es", "la casa/es"],
+  );
+});
