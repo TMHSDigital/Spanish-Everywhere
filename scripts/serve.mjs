@@ -1,7 +1,7 @@
 // npm run serve: preview _site/ at http://127.0.0.1:8080 (local only).
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname, join, normalize } from "node:path";
+import { extname, isAbsolute, join, normalize, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const out = fileURLToPath(new URL("../_site", import.meta.url));
@@ -16,8 +16,16 @@ const types = {
 
 createServer((req, res) => {
   const url = new URL(req.url ?? "/", "http://localhost");
-  let file = normalize(join(out, decodeURIComponent(url.pathname)));
-  if (!file.startsWith(out)) {
+  let pathname;
+  try {
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end("Bad request");
+    return;
+  }
+  let file = normalize(join(out, pathname));
+  const inside = relative(out, file);
+  if (inside === ".." || inside.startsWith(`..${sep}`) || isAbsolute(inside)) {
     res.writeHead(403).end();
     return;
   }
