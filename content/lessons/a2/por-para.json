@@ -1,0 +1,86 @@
+{
+  "id": "por-para",
+  "level": "A2",
+  "order": 6,
+  "title": "Por or para?",
+  "title_es": "¿Por o para?",
+  "summary": "Both often mean 'for'. Para looks ahead to a goal; por looks back at a cause or describes the way through.",
+  "sections": [
+    {
+      "heading": "Para: towards a goal",
+      "body": [
+        "Para points to where something is heading: a purpose, a destination, a deadline, a person who receives something, or whose opinion it is."
+      ],
+      "examples": [
+        { "es": "Estudio para aprender.", "en": "I study (in order) to learn. (purpose)" },
+        { "es": "Salimos para Bogotá.", "en": "We're leaving for Bogotá. (destination)" },
+        { "es": "Es para mañana.", "en": "It's due tomorrow. (deadline)" },
+        { "es": "Este regalo es para ti.", "en": "This present is for you. (recipient)" },
+        { "es": "Para mí, es fácil.", "en": "For me, it's easy. (opinion)" }
+      ]
+    },
+    {
+      "heading": "Por: cause, route and exchange",
+      "body": [
+        "Por looks at what is behind or around an action: the reason for it, the place you pass through, how long it lasts, what you give in exchange, the means you use, and rates ('per')."
+      ],
+      "examples": [
+        { "es": "Gracias por todo.", "en": "Thanks for everything. (cause)" },
+        { "es": "Caminamos por el parque.", "en": "We walked through the park. (route)" },
+        {
+          "es": "Trabajé allí por dos años.",
+          "en": "I worked there for two years. (duration)",
+          "note": "Many speakers leave por out here: Trabajé allí dos años."
+        },
+        { "es": "Lo compré por diez dólares.", "en": "I bought it for ten dollars. (exchange)" },
+        { "es": "Hablamos por teléfono.", "en": "We talked on the phone. (means)" },
+        { "es": "dos veces por semana", "en": "twice a week (per)" }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Gracias ___ la ayuda.",
+          "options": ["por", "para"],
+          "answer": 0,
+          "explanation": "The help is the reason for the thanks: por."
+        },
+        {
+          "type": "choice",
+          "prompt": "Este café es ___ ti.",
+          "options": ["por", "para"],
+          "answer": 1,
+          "explanation": "You are the recipient: para."
+        },
+        {
+          "type": "choice",
+          "prompt": "Pasamos ___ el centro.",
+          "options": ["por", "para"],
+          "answer": 0,
+          "explanation": "Going through a place: por."
+        },
+        {
+          "type": "choice",
+          "prompt": "Estudio ___ ser médica.",
+          "options": ["por", "para"],
+          "answer": 1,
+          "explanation": "The goal of studying: para."
+        },
+        {
+          "type": "choice",
+          "prompt": "Lo vendí ___ veinte euros.",
+          "options": ["por", "para"],
+          "answer": 0,
+          "explanation": "An exchange: por."
+        },
+        {
+          "type": "text",
+          "prompt": "Voy al gimnasio tres veces ___ semana.",
+          "answers": ["por"]
+        }
+      ]
+    }
+  ]
+}

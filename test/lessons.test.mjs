@@ -82,9 +82,17 @@ function formsFor(table, person) {
   return Object.fromEntries(table.headers.slice(1).map((verb, i) => [verb, row[i + 1]]));
 }
 
-test("the forms-of-you lesson sits in A2, after the preterite", () => {
+test("A2 runs from ser and estar through the past tenses to comparisons", () => {
   const a2 = lessons.filter((l) => l.level === "A2").map((l) => l.id);
-  assert.deepEqual(a2, ["ser-vs-estar", "preterite", "forms-of-you"]);
+  assert.deepEqual(a2, [
+    "ser-vs-estar",
+    "preterite",
+    "forms-of-you",
+    "imperfect-preterite",
+    "reflexive-routine",
+    "por-para",
+    "comparisons",
+  ]);
 });
 
 test("its vos present forms follow the rule it teaches, with sos for ser", () => {
@@ -110,4 +118,50 @@ test("its tú and plural forms match the present-tense lesson", () => {
     assert.equal(formsFor(plural, "ustedes")[verb], lookup("ellos, ellas, ustedes", verb));
     assert.equal(formsFor(plural, "vosotros, vosotras")[verb], lookup("vosotros, vosotras", verb));
   }
+});
+
+// --- A2 rules ---------------------------------------------------------------
+
+const PERSONS = [
+  "yo",
+  "tú",
+  "él, ella, usted",
+  "nosotros, nosotras",
+  "vosotros, vosotras",
+  "ellos, ellas, ustedes",
+];
+const IMPERFECT = {
+  ar: ["aba", "abas", "aba", "ábamos", "abais", "aban"],
+  er: ["ía", "ías", "ía", "íamos", "íais", "ían"],
+  ir: ["ía", "ías", "ía", "íamos", "íais", "ían"],
+};
+
+test("the regular imperfect table follows -aba for -ar and -ía for -er and -ir", () => {
+  const table = tableByCaption(byId("imperfect-preterite"), "Imperfecto: verbos regulares");
+  for (const verb of ["hablar", "comer", "vivir"]) {
+    const stem = verb.slice(0, -2);
+    const endings = IMPERFECT[verb.slice(-2)];
+    PERSONS.forEach((person, i) => {
+      assert.equal(formsFor(table, person)[verb], stem + endings[i], `${verb}, ${person}`);
+    });
+  }
+});
+
+test("the reflexive table pairs the right pronoun with a regular -ar form", () => {
+  const table = tableByCaption(byId("reflexive-routine"), "Presente: levantarse");
+  const regular = tableByCaption(byId("present-regular"), "Presente: verbos regulares");
+  const pronouns = ["me", "te", "se", "nos", "os", "se"];
+  PERSONS.forEach((person, i) => {
+    const hablar = formsFor(regular, person).hablar;
+    const expected = `${pronouns[i]} ${hablar.replace(/^habl/, "levant")}`;
+    assert.equal(formsFor(table, person).levantarse, expected, person);
+  });
+});
+
+test("the comparisons lesson lists the four irregular comparatives", () => {
+  const table = tableByCaption(byId("comparisons"), "Comparativos irregulares");
+  assert.deepEqual(
+    table.rows.map((r) => r[1]),
+    ["mejor", "peor", "mayor", "menor"],
+  );
 });

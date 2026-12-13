@@ -1,0 +1,109 @@
+{
+  "id": "imperfect-preterite",
+  "level": "A2",
+  "order": 4,
+  "title": "Used to and was doing: the imperfect, and when to use the preterite",
+  "title_es": "El imperfecto y el pretérito",
+  "summary": "Form the imperfect, then choose between it and the preterite: the background and habits of the past against the single events.",
+  "sections": [
+    {
+      "heading": "The imperfect",
+      "body": [
+        "The imperfect is the easiest past tense to form. -ar verbs take -aba; -er and -ir verbs take -ía, both with the same pattern of endings."
+      ],
+      "table": {
+        "caption": "Imperfecto: verbos regulares",
+        "headers": ["", "hablar", "comer", "vivir"],
+        "rows": [
+          ["yo", "hablaba", "comía", "vivía"],
+          ["tú", "hablabas", "comías", "vivías"],
+          ["él, ella, usted", "hablaba", "comía", "vivía"],
+          ["nosotros, nosotras", "hablábamos", "comíamos", "vivíamos"],
+          ["vosotros, vosotras", "hablabais", "comíais", "vivíais"],
+          ["ellos, ellas, ustedes", "hablaban", "comían", "vivían"]
+        ]
+      }
+    },
+    {
+      "heading": "Only three irregular verbs",
+      "table": {
+        "caption": "Imperfecto: ser, ir, ver",
+        "headers": ["", "ser", "ir", "ver"],
+        "rows": [
+          ["yo", "era", "iba", "veía"],
+          ["tú", "eras", "ibas", "veías"],
+          ["él, ella, usted", "era", "iba", "veía"],
+          ["nosotros, nosotras", "éramos", "íbamos", "veíamos"],
+          ["vosotros, vosotras", "erais", "ibais", "veíais"],
+          ["ellos, ellas, ustedes", "eran", "iban", "veían"]
+        ]
+      }
+    },
+    {
+      "heading": "Which past tense?",
+      "body": [
+        "Use the imperfect for the background: what things were like, what used to happen, and what was going on when something else happened.",
+        "Use the preterite for events seen as complete: what happened, once or a set number of times, especially at a stated time.",
+        "In one sentence they often work together: the imperfect sets the scene, the preterite interrupts it. Mientras leía, sonó el teléfono."
+      ],
+      "vocab": [
+        { "es": "siempre", "en": "always", "note": "Usually with the imperfect." },
+        { "es": "todos los días", "en": "every day", "note": "Usually with the imperfect." },
+        { "es": "de niño, de niña", "en": "as a child", "note": "Usually with the imperfect." },
+        { "es": "mientras", "en": "while", "note": "Usually with the imperfect." },
+        { "es": "ayer", "en": "yesterday", "note": "Usually with the preterite." },
+        { "es": "una vez", "en": "once", "note": "Usually with the preterite." },
+        { "es": "de repente", "en": "suddenly", "note": "Usually with the preterite." },
+        { "es": "el lunes pasado", "en": "last Monday", "note": "Usually with the preterite." }
+      ]
+    },
+    {
+      "heading": "In use",
+      "examples": [
+        { "es": "De niño, vivía en Quito.", "en": "As a child, I lived in Quito." },
+        {
+          "es": "Siempre íbamos a la playa en verano.",
+          "en": "We always used to go to the beach in summer."
+        },
+        { "es": "Era tarde y hacía frío.", "en": "It was late and it was cold." },
+        { "es": "Mientras leía, sonó el teléfono.", "en": "While I was reading, the phone rang." },
+        { "es": "Ayer comí con mi abuela.", "en": "Yesterday I had lunch with my grandmother." },
+        { "es": "El lunes pasado hablé con el jefe.", "en": "Last Monday I spoke to the boss." }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "text",
+          "prompt": "Nosotros ___ (hablar) todos los días.",
+          "answers": ["hablábamos"]
+        },
+        {
+          "type": "text",
+          "prompt": "Yo ___ (vivir) en Lima de niño.",
+          "answers": ["vivía"]
+        },
+        {
+          "type": "text",
+          "prompt": "Cuando era pequeña, ella ___ (ir) a la escuela a pie.",
+          "answers": ["iba"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Mientras ___ la cena, llegó mi hermano.",
+          "options": ["preparaba", "preparé"],
+          "answer": 0,
+          "explanation": "The cooking was going on (imperfect) when the arrival happened (preterite)."
+        },
+        {
+          "type": "choice",
+          "prompt": "Ayer ___ una película muy buena.",
+          "options": ["veía", "vi"],
+          "answer": 1,
+          "explanation": "A single, complete event yesterday: preterite."
+        }
+      ]
+    }
+  ]
+}

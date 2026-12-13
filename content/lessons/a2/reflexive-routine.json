@@ -1,0 +1,86 @@
+{
+  "id": "reflexive-routine",
+  "level": "A2",
+  "order": 5,
+  "title": "Reflexive verbs and your daily routine",
+  "title_es": "Los verbos reflexivos y la rutina diaria",
+  "summary": "Talk about your day, from waking up to going to bed, with verbs like levantarse and ducharse.",
+  "sections": [
+    {
+      "heading": "Me, te, se",
+      "body": [
+        "Reflexive verbs describe something you do to yourself. In the dictionary they end in -se: levantarse, 'to get up'. The pronoun matches the person and goes before the conjugated verb.",
+        "With an infinitive, the pronoun can be attached to the end instead: Voy a ducharme or Me voy a duchar."
+      ],
+      "table": {
+        "caption": "Presente: levantarse",
+        "headers": ["", "levantarse"],
+        "rows": [
+          ["yo", "me levanto"],
+          ["tú", "te levantas"],
+          ["él, ella, usted", "se levanta"],
+          ["nosotros, nosotras", "nos levantamos"],
+          ["vosotros, vosotras", "os levantáis"],
+          ["ellos, ellas, ustedes", "se levantan"]
+        ]
+      }
+    },
+    {
+      "heading": "A day",
+      "vocab": [
+        { "es": "despertarse", "en": "to wake up", "note": "e becomes ie: me despierto." },
+        { "es": "levantarse", "en": "to get up" },
+        { "es": "ducharse", "en": "to have a shower" },
+        {
+          "es": "bañarse",
+          "en": "to have a bath; in much of Latin America, also to shower"
+        },
+        { "es": "lavarse los dientes", "en": "to brush your teeth" },
+        { "es": "vestirse", "en": "to get dressed", "note": "e becomes i: me visto." },
+        { "es": "peinarse", "en": "to comb your hair" },
+        { "es": "acostarse", "en": "to go to bed", "note": "o becomes ue: me acuesto." },
+        { "es": "irse", "en": "to leave, to go away" }
+      ]
+    },
+    {
+      "heading": "In use",
+      "examples": [
+        { "es": "Me despierto a las siete.", "en": "I wake up at seven." },
+        { "es": "¿A qué hora te acuestas?", "en": "What time do you go to bed?" },
+        { "es": "Mi hermano se ducha por la noche.", "en": "My brother showers at night." },
+        { "es": "Nos vestimos rápido.", "en": "We get dressed quickly." },
+        { "es": "Voy a ducharme.", "en": "I'm going to have a shower." },
+        { "es": "Me lavo los dientes después de comer.", "en": "I brush my teeth after eating." }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "text",
+          "prompt": "Yo ___ (levantarse) a las seis.",
+          "answers": ["me levanto"]
+        },
+        {
+          "type": "text",
+          "prompt": "Nosotros ___ (levantarse) tarde los domingos.",
+          "answers": ["nos levantamos"]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿A qué hora ___ acuestas?",
+          "options": ["te", "se", "me"],
+          "answer": 0,
+          "explanation": "Acuestas is the tú form, so the pronoun is te."
+        },
+        {
+          "type": "choice",
+          "prompt": "Voy a ___ ahora.",
+          "options": ["ducharme", "me duchar", "ducharse"],
+          "answer": 0,
+          "explanation": "With an infinitive, the pronoun can join the end: ducharme. Me voy a duchar is also right."
+        }
+      ]
+    }
+  ]
+}

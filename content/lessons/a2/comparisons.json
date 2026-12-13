@@ -1,0 +1,96 @@
+{
+  "id": "comparisons",
+  "level": "A2",
+  "order": 7,
+  "title": "Comparing things: more, less, as and the most",
+  "title_es": "Los comparativos y los superlativos",
+  "summary": "Say that something is bigger, better, as good as, or the best, including the four irregular comparatives.",
+  "sections": [
+    {
+      "heading": "More, less, as",
+      "body": [
+        "Más ... que means 'more ... than' and menos ... que 'less ... than'. For equality, use tan ... como with adjectives and adverbs, and tanto ... como with nouns, where tanto agrees with the noun: tanta paciencia, tantos amigos."
+      ],
+      "examples": [
+        { "es": "Mi hermano es más alto que yo.", "en": "My brother is taller than me." },
+        {
+          "es": "Este libro es menos interesante que el otro.",
+          "en": "This book is less interesting than the other one."
+        },
+        { "es": "Ana es tan simpática como su madre.", "en": "Ana is as nice as her mother." },
+        { "es": "Tengo tantos amigos como tú.", "en": "I have as many friends as you." }
+      ]
+    },
+    {
+      "heading": "Four irregular comparatives",
+      "body": [
+        "Bueno and malo have their own forms. Mayor and menor are used for age; for physical size, más grande and más pequeño are usual."
+      ],
+      "table": {
+        "caption": "Comparativos irregulares",
+        "headers": ["adjetivo", "comparativo"],
+        "rows": [
+          ["bueno", "mejor"],
+          ["malo", "peor"],
+          ["grande (edad)", "mayor"],
+          ["pequeño (edad)", "menor"]
+        ]
+      }
+    },
+    {
+      "heading": "The most, and very",
+      "body": [
+        "For 'the most', put the article before más: la ciudad más grande. 'In' the group is de, not en: la más grande del país.",
+        "To say 'very' or 'really', you can add -ísimo to many adjectives: buenísimo, carísima."
+      ],
+      "examples": [
+        {
+          "es": "Es la ciudad más grande del país.",
+          "en": "It's the biggest city in the country."
+        },
+        {
+          "es": "Este café es mejor que el de ayer.",
+          "en": "This coffee is better than yesterday's."
+        },
+        { "es": "La sopa está buenísima.", "en": "The soup is really good." }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Lima es ___ grande que Cusco.",
+          "options": ["más", "tan"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "Mi café es ___ bueno como el tuyo.",
+          "options": ["tan", "tanto"],
+          "answer": 0,
+          "explanation": "With an adjective (bueno), use tan ... como."
+        },
+        {
+          "type": "choice",
+          "prompt": "Este restaurante es ___ que el otro. (better)",
+          "options": ["más bueno", "mejor"],
+          "answer": 1,
+          "explanation": "Bueno has its own comparative: mejor."
+        },
+        {
+          "type": "text",
+          "prompt": "Mi hermana tiene 20 años y yo 25: ella es ___ que yo.",
+          "answers": ["menor"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Es el edificio más alto ___ la ciudad.",
+          "options": ["de", "en"],
+          "answer": 0,
+          "explanation": "After a superlative, 'in' the group is de."
+        }
+      ]
+    }
+  ]
+}
