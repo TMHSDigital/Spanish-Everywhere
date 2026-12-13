@@ -53,11 +53,30 @@
     },
     {
       "heading": "Check yourself",
-      "body": [
-        "Si ___ más dinero, compraría una casa. (tendría / tuviera / tengo) Answer: tuviera.",
-        "Si yo fuera tú, ___ con ella. (hablaría / hablara / hablo) Answer: hablaría. The result clause takes the conditional.",
-        "Si ___ (poder, yo), viajaría por todo el mundo. Answer: pudiera or pudiese.",
-        "¿Qué ___ (hacer, tú) si ganaras la lotería? Answer: harías."
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Si ___ más dinero, compraría una casa.",
+          "options": ["tendría", "tuviera", "tengo"],
+          "answer": 1
+        },
+        {
+          "type": "choice",
+          "prompt": "Si yo fuera tú, ___ con ella.",
+          "options": ["hablaría", "hablara", "hablo"],
+          "answer": 0,
+          "explanation": "The result clause takes the conditional."
+        },
+        {
+          "type": "text",
+          "prompt": "Si ___ (poder, yo), viajaría por todo el mundo.",
+          "answers": ["pudiera", "pudiese"]
+        },
+        {
+          "type": "text",
+          "prompt": "¿Qué ___ (hacer, tú) si ganaras la lotería?",
+          "answers": ["harías"]
+        }
       ]
     }
   ]

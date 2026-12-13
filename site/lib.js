@@ -25,6 +25,24 @@ export function foldText(text) {
   return text.toLocaleLowerCase("es").normalize("NFD").replace(/\p{M}/gu, "");
 }
 
+// Compare a typed answer with the accepted ones. Case, extra spaces and
+// punctuation at either end do not matter. Returns "right", "accents" (right
+// apart from accents or ñ, which a learner should still fix) or "wrong".
+export function checkAnswer(input, answers) {
+  const tidy = (t) =>
+    t
+      .trim()
+      .replace(/^[\s¡¿.,;:!?"'«»]+|[\s.,;:!?"'«»]+$/gu, "")
+      .replace(/\s+/g, " ")
+      .toLocaleLowerCase("es")
+      .normalize("NFC");
+  const given = tidy(input);
+  if (!given) return "wrong";
+  if (answers.some((a) => tidy(a) === given)) return "right";
+  if (answers.some((a) => foldText(tidy(a)) === foldText(given))) return "accents";
+  return "wrong";
+}
+
 // Does a slang entry belong in the list for this country filter and query?
 export function matchesSlang(entry, query, country) {
   if (country && !entry.countries.includes(country)) return false;

@@ -96,7 +96,7 @@ test("a lesson section needs some content", () => {
     { where: "x", levelIds: ["A1"] },
     errors,
   );
-  assert.match(errors.join("\n"), /needs body, vocab, examples or table/);
+  assert.match(errors.join("\n"), /needs body, vocab, examples, table or exercises/);
 });
 
 const tableErrors = (table) => {
@@ -147,4 +147,52 @@ test("table headers and english_columns are checked", () => {
     tableErrors({ headers: ["a", "b"], rows: [["x", "y"]], english_columns: [2] }),
     /english_columns/,
   );
+});
+
+const exerciseErrors = (exercises) => {
+  const errors = [];
+  validateLesson(
+    {
+      id: "a",
+      level: "A1",
+      order: 1,
+      title: "A",
+      summary: "A",
+      sections: [{ heading: "Check yourself", exercises }],
+    },
+    { where: "x", levelIds: ["A1"] },
+    errors,
+  );
+  return errors.join("\n");
+};
+
+test("well-formed choice and text exercises are accepted", () => {
+  assert.equal(
+    exerciseErrors([
+      { type: "choice", prompt: "¿Ser o estar?", options: ["es", "está"], answer: 1 },
+      { type: "text", prompt: "Ojalá ___ (hacer) sol.", answers: ["haga"], explanation: "Ojalá." },
+    ]),
+    "",
+  );
+});
+
+test("exercise answers must point at a real option", () => {
+  assert.match(
+    exerciseErrors([{ type: "choice", prompt: "P", options: ["a", "b"], answer: 2 }]),
+    /answer: must be the number of the right option/,
+  );
+  assert.match(
+    exerciseErrors([{ type: "choice", prompt: "P", options: ["a", "a"], answer: 0 }]),
+    /at least 2 different options/,
+  );
+  assert.match(exerciseErrors([{ type: "text", prompt: "P", answers: [] }]), /accepted answer/);
+});
+
+test("exercise types and fields are checked", () => {
+  assert.match(exerciseErrors([{ type: "essay", prompt: "P" }]), /"choice" or "text"/);
+  assert.match(
+    exerciseErrors([{ type: "text", prompt: "P", answers: ["x"], answer: 0 }]),
+    /unknown field "answer"/,
+  );
+  assert.match(exerciseErrors([]), /at least one exercise/);
 });

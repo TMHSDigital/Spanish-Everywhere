@@ -78,11 +78,31 @@
     },
     {
       "heading": "Check yourself",
-      "body": [
-        "Which connector introduces a contrast? (por lo tanto / sin embargo / dado que) Answer: sin embargo.",
-        "Which connector introduces a cause? (dado que / en cambio / es decir) Answer: dado que.",
-        "We don't know yet whether it will rain. A pesar de que mañana ___, iremos a la playa. (llueve / llueva / llovería) Answer: llueva. The rain is only a possibility, so a pesar de que takes the subjunctive.",
-        "Complete: Era muy caro; sin ___, lo compré. Answer: embargo."
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Which connector introduces a contrast?",
+          "options": ["por lo tanto", "sin embargo", "dado que"],
+          "answer": 1
+        },
+        {
+          "type": "choice",
+          "prompt": "Which connector introduces a cause?",
+          "options": ["dado que", "en cambio", "es decir"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "We don't know yet whether it will rain. A pesar de que mañana ___, iremos a la playa.",
+          "options": ["llueve", "llueva", "llovería"],
+          "answer": 1,
+          "explanation": "The rain is only a possibility, so a pesar de que takes the subjunctive."
+        },
+        {
+          "type": "text",
+          "prompt": "Complete: Era muy caro; sin ___, lo compré.",
+          "answers": ["embargo"]
+        }
       ]
     }
   ]

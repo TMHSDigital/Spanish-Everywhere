@@ -77,11 +77,30 @@
     },
     {
       "heading": "Check yourself",
-      "body": [
-        "Ayer yo ___ (comer) pizza. (comí / comió / como) Answer: comí.",
-        "Which sentence is about the past? (Hablo con Ana. / Hablé con Ana.) Answer: Hablé con Ana.",
-        "Ella ___ (hablar) con el profesor ayer. Answer: habló. Without the accent, hablo means 'I speak'.",
-        "Nosotros ___ (vivir) en Madrid el año pasado. Answer: vivimos."
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Ayer yo ___ (comer) pizza.",
+          "options": ["comí", "comió", "como"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence is about the past?",
+          "options": ["Hablo con Ana.", "Hablé con Ana."],
+          "answer": 1
+        },
+        {
+          "type": "text",
+          "prompt": "Ella ___ (hablar) con el profesor ayer.",
+          "answers": ["habló"],
+          "explanation": "Without the accent, hablo means 'I speak'."
+        },
+        {
+          "type": "text",
+          "prompt": "Nosotros ___ (vivir) en Madrid el año pasado.",
+          "answers": ["vivimos"]
+        }
       ]
     }
   ]

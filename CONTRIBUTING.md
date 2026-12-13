@@ -110,6 +110,26 @@ Use a `table` for conjugations and other grids of Spanish forms, rather than wri
 
 Every row has one cell per header. Only the first header (the corner above the row labels) may be empty. Cells and headers are treated as Spanish. If some columns are in English (for example meanings), list their numbers, counted from 0, in `"english_columns": [1, 2]`.
 
+A section can also hold `exercises` for the learner to answer, such as a "Check yourself" section at the end of a lesson. There are two kinds:
+
+```json
+{
+  "heading": "Check yourself",
+  "exercises": [
+    {
+      "type": "choice",
+      "prompt": "Quiero que tú ___ conmigo.",
+      "options": ["vienes", "vengas", "venir"],
+      "answer": 1,
+      "explanation": "Two different subjects, so the second verb is subjunctive."
+    },
+    { "type": "text", "prompt": "Ojalá ___ (hacer) buen tiempo.", "answers": ["haga"] }
+  ]
+}
+```
+
+For `choice`, `answer` is the number of the right option, counted from 0. For `text`, list every answer to accept in `answers`. Case, extra spaces and punctuation at the ends do not matter, and an answer that is right apart from its accents is flagged as "check the accents" rather than accepted. `explanation` is optional and is shown after checking.
+
 ## Before you open a pull request
 
 ```sh

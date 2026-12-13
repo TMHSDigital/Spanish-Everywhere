@@ -83,11 +83,31 @@
     },
     {
       "heading": "Check yourself",
-      "body": [
-        "Your friend tells you something unbelievable, then starts laughing. Te está... (tomando el pelo / echando una mano / metiendo la pata) Answer: tomando el pelo.",
-        "Which sentence means 'This paella is tasty'? (Esta paella es rica. / Esta paella está rica.) Answer: Esta paella está rica. Rico with estar means tasty; with ser it means rich.",
-        "Which is the colloquial way to say 'Me equivoqué'? (Metí la pata. / Me puse las pilas. / Estuve en las nubes.) Answer: Metí la pata.",
-        "Complete: Este coche cuesta un ojo de la ___. Answer: cara."
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Your friend tells you something unbelievable, then starts laughing. Te está...",
+          "options": ["tomando el pelo", "echando una mano", "metiendo la pata"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "Which sentence means 'This paella is tasty'?",
+          "options": ["Esta paella es rica.", "Esta paella está rica."],
+          "answer": 1,
+          "explanation": "Rico with estar means tasty; with ser it means rich."
+        },
+        {
+          "type": "choice",
+          "prompt": "Which is the colloquial way to say 'Me equivoqué'?",
+          "options": ["Metí la pata.", "Me puse las pilas.", "Estuve en las nubes."],
+          "answer": 0
+        },
+        {
+          "type": "text",
+          "prompt": "Complete: Este coche cuesta un ojo de la ___.",
+          "answers": ["cara"]
+        }
       ]
     }
   ]

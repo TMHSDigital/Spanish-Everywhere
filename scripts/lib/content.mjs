@@ -97,6 +97,44 @@ function checkTable(where, table, errors) {
   }
 }
 
+// Practice questions at the end of a section. A "choice" exercise has
+// options and the index of the right one (counted from 0); a "text" one has
+// the answers to accept.
+function checkExercises(where, list, errors) {
+  if (!Array.isArray(list) || list.length === 0) {
+    errors.push(`${where}: needs at least one exercise`);
+    return;
+  }
+  list.forEach((ex, i) => {
+    const at = `${where}[${i}]`;
+    if (!isObject(ex) || !["choice", "text"].includes(ex.type)) {
+      errors.push(`${at}.type: must be "choice" or "text"`);
+      return;
+    }
+    const fields = ex.type === "choice" ? ["options", "answer"] : ["answers"];
+    if (!checkKeys(at, ex, ["type", "prompt", ...fields], ["explanation"], errors)) return;
+    if (!isText(ex.prompt)) errors.push(`${at}.prompt: must be non-empty text`);
+    if ("explanation" in ex && !isText(ex.explanation)) {
+      errors.push(`${at}.explanation: must be non-empty text`);
+    }
+    if (ex.type === "choice") {
+      const { options, answer } = ex;
+      if (
+        !Array.isArray(options) ||
+        options.length < 2 ||
+        !options.every(isText) ||
+        new Set(options).size !== options.length
+      ) {
+        errors.push(`${at}.options: needs at least 2 different options`);
+      } else if (!Number.isInteger(answer) || answer < 0 || answer >= options.length) {
+        errors.push(`${at}.answer: must be the number of the right option, from 0`);
+      }
+    } else if (!Array.isArray(ex.answers) || ex.answers.length === 0 || !ex.answers.every(isText)) {
+      errors.push(`${at}.answers: needs at least one accepted answer`);
+    }
+  });
+}
+
 export function validateLesson(lesson, { where, levelIds, folderLevel, fileId }, errors) {
   const ok = checkKeys(
     where,
@@ -131,13 +169,14 @@ export function validateLesson(lesson, { where, levelIds, folderLevel, fileId },
   }
   lesson.sections.forEach((section, i) => {
     const at = `${where}.sections[${i}]`;
-    if (!checkKeys(at, section, ["heading"], ["body", "vocab", "examples", "table"], errors))
-      return;
+    const parts = ["body", "vocab", "examples", "table", "exercises"];
+    if (!checkKeys(at, section, ["heading"], parts, errors)) return;
     if (!isText(section.heading)) errors.push(`${at}.heading: must be non-empty text`);
-    if (!("body" in section || "vocab" in section || "examples" in section || "table" in section)) {
-      errors.push(`${at}: needs body, vocab, examples or table`);
+    if (!parts.some((part) => part in section)) {
+      errors.push(`${at}: needs body, vocab, examples, table or exercises`);
     }
     if ("table" in section) checkTable(`${at}.table`, section.table, errors);
+    if ("exercises" in section) checkExercises(`${at}.exercises`, section.exercises, errors);
     if ("body" in section) {
       if (
         !Array.isArray(section.body) ||

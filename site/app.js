@@ -2,7 +2,7 @@
 // Every piece of content is set with textContent, never innerHTML, so text
 // from a contribution can never run as code.
 
-import { matchesSlang, parseRoute } from "./lib.js";
+import { checkAnswer, matchesSlang, parseRoute } from "./lib.js";
 
 // The build sets this to "?v=<hash of the data>", so a browser never reuses
 // data cached from an older version of the site.
@@ -115,6 +115,78 @@ function formTable(table) {
       ),
     ),
   );
+}
+
+// One practice question. The learner answers, presses Check, and gets
+// feedback in a live region; they can change the answer and check again.
+function exercise(ex, id) {
+  const feedback = h("p", { class: "feedback", "aria-live": "polite" });
+  const right = ex.type === "choice" ? ex.options[ex.answer] : ex.answers[0];
+
+  function show(result) {
+    const messages = {
+      right: "Correct.",
+      accents: `Almost: check the accents. The answer is ${right}.`,
+      wrong: `Not quite. The answer is ${right}.`,
+    };
+    feedback.className = `feedback ${result}`;
+    feedback.replaceChildren(messages[result], ex.explanation ? ` ${ex.explanation}` : "");
+  }
+
+  let field;
+  let read;
+  if (ex.type === "choice") {
+    const inputs = ex.options.map((_, i) =>
+      h("input", { type: "radio", name: id, id: `${id}-${i}`, value: String(i) }),
+    );
+    field = h(
+      "div",
+      { class: "options" },
+      ex.options.map((option, i) => h("label", { for: `${id}-${i}` }, inputs[i], " ", es(option))),
+    );
+    read = () => {
+      const picked = inputs.findIndex((input) => input.checked);
+      if (picked < 0) return null;
+      return picked === ex.answer ? "right" : "wrong";
+    };
+  } else {
+    const input = h("input", {
+      type: "text",
+      id: `${id}-answer`,
+      lang: "es",
+      autocomplete: "off",
+      autocapitalize: "off",
+      spellcheck: "false",
+      "aria-labelledby": `${id}-prompt`,
+    });
+    field = h("div", { class: "options" }, input);
+    read = () => (input.value.trim() ? checkAnswer(input.value, ex.answers) : null);
+  }
+
+  const form = h(
+    "form",
+    { class: "exercise", novalidate: true },
+    h(
+      "fieldset",
+      {},
+      h("legend", { class: "prompt", id: `${id}-prompt` }, ex.prompt),
+      field,
+      h("button", { type: "submit", class: "button secondary" }, "Check"),
+    ),
+    feedback,
+  );
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const result = read();
+    if (result === null) {
+      feedback.className = "feedback";
+      feedback.textContent =
+        ex.type === "choice" ? "Pick an answer first." : "Type an answer first.";
+      return;
+    }
+    show(result);
+  });
+  return h("li", {}, form);
 }
 
 // Views
@@ -239,13 +311,20 @@ function lesson(id) {
     h("h1", {}, l.title),
     l.title_es ? h("p", { class: "subtitle" }, es(l.title_es)) : null,
     h("p", { class: "lede" }, l.summary),
-    l.sections.map((s) =>
+    l.sections.map((s, si) =>
       h(
         "section",
         {},
         h("h2", {}, s.heading),
         (s.body ?? []).map((p) => h("p", {}, p)),
         s.table ? formTable(s.table) : null,
+        s.exercises
+          ? h(
+              "ol",
+              { class: "exercises" },
+              s.exercises.map((ex, ei) => exercise(ex, `ex-${si}-${ei}`)),
+            )
+          : null,
         s.vocab ? pairTable(s.vocab) : null,
         s.examples ? pairTable(s.examples) : null,
       ),

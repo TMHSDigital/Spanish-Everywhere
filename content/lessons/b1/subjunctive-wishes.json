@@ -53,11 +53,31 @@
     },
     {
       "heading": "Check yourself",
-      "body": [
-        "Quiero que tú ___ conmigo. (vienes / vengas / venir) Answer: vengas. Two different subjects (yo, tú), so the second verb is subjunctive.",
-        "Quiero ___ al cine. (I want to go to the cinema.) (vaya / ir / voy) Answer: ir. Same subject, so use the infinitive.",
-        "Ojalá ___ (hacer) buen tiempo mañana. Answer: haga.",
-        "Te recomiendo que ___ (hablar) con ella. Answer: hables."
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Quiero que tú ___ conmigo.",
+          "options": ["vienes", "vengas", "venir"],
+          "answer": 1,
+          "explanation": "Two different subjects (yo, tú), so the second verb is subjunctive."
+        },
+        {
+          "type": "choice",
+          "prompt": "Quiero ___ al cine. (I want to go to the cinema.)",
+          "options": ["vaya", "ir", "voy"],
+          "answer": 1,
+          "explanation": "Same subject, so use the infinitive."
+        },
+        {
+          "type": "text",
+          "prompt": "Ojalá ___ (hacer) buen tiempo mañana.",
+          "answers": ["haga"]
+        },
+        {
+          "type": "text",
+          "prompt": "Te recomiendo que ___ (hablar) con ella.",
+          "answers": ["hables"]
+        }
       ]
     }
   ]
