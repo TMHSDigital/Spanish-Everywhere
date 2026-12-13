@@ -493,7 +493,13 @@ function slangCard(entry) {
   return h(
     "article",
     { class: "slang", id: `slang-${entry.id}` },
-    h("h2", {}, es(entry.term), " ", listenButton(entry.term.split(",")[0], lang)),
+    h(
+      "h2",
+      {},
+      h("a", { href: `#/word/${entry.id}` }, es(entry.term)),
+      " ",
+      listenButton(entry.term.split(",")[0], lang),
+    ),
     h(
       "p",
       { class: "tags" },
@@ -531,7 +537,7 @@ function slangCard(entry) {
               i > 0 ? ", " : null,
               h(
                 "a",
-                { href: `#/slang#slang-${id}` },
+                { href: `#/word/${id}` },
                 other ? `${other.term} (${other.meaning_en.split(".")[0]})` : id,
               ),
             ];
@@ -550,6 +556,16 @@ function slangCard(entry) {
   );
 }
 
+function word(id) {
+  const entry = data.slang.find((item) => item.id === id);
+  if (!entry) return notFound();
+  return [
+    h("p", { class: "crumbs" }, h("a", { href: "#/slang" }, "Slang by country")),
+    h("h1", {}, es(entry.term)),
+    slangCard(entry),
+  ];
+}
+
 function slang(code) {
   const country = code ? data.countries.find((c) => c.code === code) : undefined;
   if (code && !country) return notFound();
@@ -558,7 +574,7 @@ function slang(code) {
   const search = h("input", {
     type: "search",
     id: "slang-search",
-    placeholder: "Search a word or meaning",
+    placeholder: "Search a word, meaning or example",
     autocomplete: "off",
   });
   const select = h(
@@ -680,6 +696,7 @@ function route() {
     lesson: () => lesson(arg),
     practice: () => practice(arg),
     slang: () => slang(arg),
+    word: () => word(arg),
     about,
   };
   // Own keys only, so "#/constructor" or "#/__proto__" is not a page.
@@ -688,6 +705,7 @@ function route() {
   for (const link of document.querySelectorAll("[data-nav]")) {
     const active =
       link.dataset.nav === page ||
+      (page === "word" && link.dataset.nav === "slang") ||
       (page === "level" || page === "lesson" || page === "practice"
         ? link.dataset.nav === "levels"
         : false);

@@ -59,7 +59,24 @@ const chido = {
   term: "chido, chida",
   meaning_en: "Cool, great, really good.",
   countries: ["MX"],
+  examples: [{ es: "El concierto estuvo muy chido.", en: "The concert was really great." }],
 };
+
+test("matchesSlang searches examples in both languages with accent and case folding", () => {
+  const entry = { ...chido, examples: [{ es: "¡Qué canción!", en: "What a song!" }] };
+  assert.equal(matchesSlang(entry, "  QUE CANCION  ", undefined), true);
+  assert.equal(matchesSlang(entry, "what a song", "MX"), true);
+  assert.equal(matchesSlang(entry, "what a song", "ES"), false);
+  assert.equal(matchesSlang({ ...entry, examples: [] }, "song", undefined), false);
+});
+
+test("parseRoute reads individual slang permalinks", () => {
+  assert.deepEqual(parseRoute("#/word/guagua-bus"), {
+    page: "word",
+    arg: "guagua-bus",
+    anchor: undefined,
+  });
+});
 
 test("matchesSlang combines the country filter and the query", () => {
   assert.equal(matchesSlang(chido, "", undefined), true);
