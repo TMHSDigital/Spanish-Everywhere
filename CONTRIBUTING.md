@@ -104,6 +104,10 @@ npm run verify
 
 This is what CI runs. Keep changes focused: one lesson or a few related entries per pull request is easiest to review.
 
+## Licence of contributions
+
+By sending a pull request, you agree that your contribution is published under this repository's licences: content in `content/` (lessons, slang entries, examples) under [CC BY-SA 4.0](LICENSE-CONTENT), and everything else under the [MIT licence](LICENSE). Only contribute work you wrote yourself or are free to share under those terms.
+
 ## Never commit
 
 This is a public repository. Do not commit personal details, email addresses, passwords, tokens, `.env` files, or anything copied from a private source.

@@ -27,6 +27,8 @@ npm run serve
 
 Then open http://127.0.0.1:8080. After you edit content, run `npm run build` again.
 
+To use a different port, set `PORT`: `PORT=3000 npm run serve` in a POSIX shell, or `$env:PORT=3000; npm run serve` in PowerShell.
+
 | Command              | What it does                                      |
 | -------------------- | ------------------------------------------------- |
 | `npm run validate`   | Checks every content file against the rules       |
@@ -42,11 +44,12 @@ Then open http://127.0.0.1:8080. After you edit content, run `npm run build` aga
 content/
   levels.json          CEFR levels A1 to C2
   countries.json       The 21 Spanish-speaking countries
-  lessons/a1/*.json    One file per lesson, in the folder for its level
+  lessons/<level>/     One file per lesson, in the folder for its level (a1 to c2)
   slang/*.json         One file per slang entry
 site/                  The web app: plain HTML, CSS and JavaScript, no framework
+  lib.js               The app's logic that does not touch the page, unit tested
 scripts/               Validation, build, local preview
-test/                  Unit tests for the content rules
+test/                  Unit tests: content rules, app logic, and the build
 ```
 
 The site is static. `npm run build` copies `site/` to `_site/` and bundles the content into `_site/data/*.json`, which the app loads in the browser. GitHub Pages serves `_site/` on every push to `main`.
