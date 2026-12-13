@@ -11,6 +11,7 @@ import {
   previousCard,
   shuffled,
   startDeck,
+  uniqueCards,
 } from "../site/lib.js";
 
 test("parseRoute reads the page, its argument and an anchor", () => {
@@ -160,4 +161,15 @@ test("correctionUrl keeps accents, commas and spaces in the term intact", () => 
   const url = new URL(correctionUrl({ id: "tinto-de-verano", term: "tinto de verano, ñoño" }));
   assert.equal(url.searchParams.get("title"), "Correction: tinto de verano, ñoño");
   assert.match(url.searchParams.get("where"), /^tinto de verano, ñoño \(/);
+});
+
+test("uniqueCards drops exact repeats and keeps the first", () => {
+  const cards = [
+    { es: "el agua", en: "water" },
+    { es: "hola", en: "hello" },
+    { es: "el agua", en: "water", note: "repeated" },
+    { es: "el agua", en: "the water" },
+  ];
+  assert.deepEqual(uniqueCards(cards), [cards[0], cards[1], cards[3]]);
+  assert.deepEqual(uniqueCards([]), []);
 });

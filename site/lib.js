@@ -80,6 +80,19 @@ export function previousCard(deck) {
 
 export const deckDone = (deck) => deck.pos >= deck.order.length;
 
+// Cards with the same Spanish and English appear once, keeping the first.
+// Lessons in a level often repeat a word (el agua, por favor); a level
+// deck should not ask it twice.
+export function uniqueCards(cards) {
+  const seen = new Set();
+  return cards.filter((card) => {
+    const key = `${card.es}\u0000${card.en}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 // A link to the "Correction" issue form on GitHub, already filled in with
 // the entry's term and a link back to its page, so a native speaker can
 // confirm or correct it in one step.

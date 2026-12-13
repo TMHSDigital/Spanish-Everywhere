@@ -11,6 +11,7 @@ import {
   parseRoute,
   previousCard,
   startDeck,
+  uniqueCards,
 } from "./lib.js";
 
 // The build sets this to "?v=<hash of the data>", so a browser never reuses
@@ -274,6 +275,17 @@ function level(id) {
     h("p", { class: "crumbs" }, h("a", { href: "#/levels" }, "Lessons"), " / ", lvl.id),
     h("h1", {}, `${lvl.id} ${lvl.name}`),
     h("p", {}, lvl.summary),
+    levelCards(lvl.id).length > 0
+      ? h(
+          "p",
+          {},
+          h(
+            "a",
+            { class: "button", href: `#/practice-level/${lvl.id}` },
+            `Practise all ${lvl.id} words (${levelCards(lvl.id).length})`,
+          ),
+        )
+      : null,
     lessons.length === 0
       ? h(
           "p",
@@ -348,18 +360,38 @@ function lesson(id) {
 function practice(id) {
   const l = data.lessons.find((x) => x.id === id);
   if (!l) return notFound();
-  const cards = lessonVocab(l);
+  return practiceDeck(lessonVocab(l), {
+    crumbs: [h("a", { href: `#/lesson/${l.id}` }, l.title), " / Practice"],
+    heading: "Practice",
+    backLink: h("a", { href: `#/lesson/${l.id}` }, "Back to the lesson"),
+    empty: "This lesson has no words to practise yet. ",
+  });
+}
+
+// Every word from one level's lessons in a single deck: #/practice-level/A1.
+function practiceLevel(id) {
+  const lvl = data.levels.find((l) => l.id === id);
+  if (!lvl) return notFound();
+  return practiceDeck(levelCards(lvl.id), {
+    crumbs: [
+      h("a", { href: "#/levels" }, "Lessons"),
+      " / ",
+      h("a", { href: `#/level/${lvl.id}` }, lvl.id),
+      " / Practice",
+    ],
+    heading: `Practice: all ${lvl.id} words`,
+    backLink: h("a", { href: `#/level/${lvl.id}` }, `Back to ${lvl.id}`),
+    empty: "This level has no words to practise yet. ",
+  });
+}
+
+const levelCards = (levelId) =>
+  uniqueCards(data.lessons.filter((l) => l.level === levelId).flatMap(lessonVocab));
+
+// The flashcard deck for a list of cards, shared by lessons and levels.
+function practiceDeck(cards, { crumbs, heading, backLink, empty }) {
   if (cards.length === 0) {
-    return [
-      h("h1", {}, "Practice"),
-      h(
-        "p",
-        { class: "notice" },
-        "This lesson has no words to practise yet. ",
-        h("a", { href: `#/lesson/${l.id}` }, "Back to the lesson"),
-        ".",
-      ),
-    ];
+    return [h("h1", {}, heading), h("p", { class: "notice" }, empty, backLink, ".")];
   }
   // `pool` is the list of card numbers this round uses: every card, or only
   // the ones missed last round.
@@ -470,8 +502,8 @@ function practice(id) {
   restart(pool);
 
   return [
-    h("p", { class: "crumbs" }, h("a", { href: `#/lesson/${l.id}` }, l.title), " / Practice"),
-    h("h1", {}, "Practice"),
+    h("p", { class: "crumbs" }, crumbs),
+    h("h1", {}, heading),
     h(
       "p",
       { class: "muted" },
@@ -720,6 +752,7 @@ function route() {
     level: () => level(arg),
     lesson: () => lesson(arg),
     practice: () => practice(arg),
+    "practice-level": () => practiceLevel(arg),
     slang: () => slang(arg),
     word: () => word(arg),
     about,
@@ -730,7 +763,7 @@ function route() {
   for (const link of document.querySelectorAll("[data-nav]")) {
     const active =
       link.dataset.nav === page ||
-      (page === "level" || page === "lesson" || page === "practice"
+      (page === "level" || page === "lesson" || page === "practice" || page === "practice-level"
         ? link.dataset.nav === "levels"
         : false) ||
       (page === "word" && link.dataset.nav === "slang");

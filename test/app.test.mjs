@@ -338,3 +338,64 @@ test("each slang card links to a prefilled correction form", () => {
     "every card in the list has the link",
   );
 });
+
+// --- Practising a whole level -------------------------------------------------
+
+function levelDeck(levelId) {
+  const seen = new Set();
+  const all = data.lessons
+    .filter((l) => l.level === levelId)
+    .flatMap((l) => l.sections.flatMap((s) => [...(s.vocab ?? []), ...(s.examples ?? [])]));
+  return all.filter((c) => {
+    const key = `${c.es}|${c.en}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+test("each level page offers to practise all its words, with the count", () => {
+  for (const { id } of data.levels) {
+    page.go(`#/level/${id}`);
+    const link = page.main.querySelector("a.button");
+    assert.equal(link.getAttribute("href"), `#/practice-level/${id}`);
+    assert.equal(link.textContent, `Practise all ${id} words (${levelDeck(id).length})`);
+  }
+});
+
+test("the level deck holds every word from the level's lessons once, in lesson order", () => {
+  const cards = levelDeck("A1");
+  page.go("#/practice-level/A1");
+  assert.equal(h1().textContent, "Practice: all A1 words");
+  $("#practice-shuffle").click(); // in order
+  assert.equal(counter(), `Card 1 of ${cards.length}`);
+  const seen = [];
+  while (buttonNamed("Show answer")) {
+    seen.push(front());
+    buttonNamed("Show answer").click();
+    buttonNamed("Got it").click();
+  }
+  assert.deepEqual(
+    seen,
+    cards.map((c) => c.es),
+  );
+  const cafe = data.lessons.find((l) => l.id === "cafe-ordering");
+  assert.ok(seen.includes(cafe.sections[0].vocab[0].es), "includes the café lesson");
+});
+
+test("the level deck links back to its level and keeps Lessons current in the menu", () => {
+  page.go("#/practice-level/B1");
+  const crumbs = $("main p.crumbs")
+    .querySelectorAll("a")
+    .map((a) => a.getAttribute("href"));
+  assert.deepEqual(crumbs, ["#/levels", "#/level/B1"]);
+  assert.deepEqual(
+    $$("[aria-current=page]").map((a) => a.dataset.nav),
+    ["levels"],
+  );
+});
+
+test("an unknown level has no deck", () => {
+  page.go("#/practice-level/Z9");
+  assert.equal(h1().textContent, "Page not found");
+});
