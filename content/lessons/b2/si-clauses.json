@@ -7,15 +7,19 @@
   "summary": "Talk about unlikely or imaginary situations. Combine the imperfect subjunctive with the conditional.",
   "sections": [
     {
-      "heading": "Imperfecto de subjuntivo y condicional",
-      "body": [
-        "yo: tuviera (tener (subjuntivo)), viajaría (viajar (condicional))",
-        "tú: tuvieras (tener (subjuntivo)), viajarías (viajar (condicional))",
-        "él, ella, usted: tuviera (tener (subjuntivo)), viajaría (viajar (condicional))",
-        "nosotros, nosotras: tuviéramos (tener (subjuntivo)), viajaríamos (viajar (condicional))",
-        "vosotros, vosotras: tuvierais (tener (subjuntivo)), viajaríais (viajar (condicional))",
-        "ellos, ellas, ustedes: tuvieran (tener (subjuntivo)), viajarían (viajar (condicional))"
-      ]
+      "heading": "Imperfect subjunctive and conditional",
+      "table": {
+        "caption": "Imperfecto de subjuntivo y condicional",
+        "headers": ["", "tener (subjuntivo)", "viajar (condicional)"],
+        "rows": [
+          ["yo", "tuviera", "viajaría"],
+          ["tú", "tuvieras", "viajarías"],
+          ["él, ella, usted", "tuviera", "viajaría"],
+          ["nosotros, nosotras", "tuviéramos", "viajaríamos"],
+          ["vosotros, vosotras", "tuvierais", "viajaríais"],
+          ["ellos, ellas, ustedes", "tuvieran", "viajarían"]
+        ]
+      }
     },
     {
       "heading": "Useful phrases",

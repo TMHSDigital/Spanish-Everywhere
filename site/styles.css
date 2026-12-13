@@ -224,6 +224,17 @@ table.pairs {
   font-weight: 600;
 }
 
+.forms caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.25rem;
+}
+
+.forms tbody th {
+  font-size: inherit;
+  color: inherit;
+}
+
 button,
 .button {
   font: inherit;

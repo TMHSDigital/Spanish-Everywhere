@@ -59,6 +59,44 @@ function checkPairs(where, list, errors, { min = 1 } = {}) {
   });
 }
 
+// A table of Spanish forms, such as a conjugation. The first header may be
+// empty (the corner above the row labels). english_columns lists the
+// columns, counted from 0, whose cells are English rather than Spanish.
+function checkTable(where, table, errors) {
+  if (!checkKeys(where, table, ["headers", "rows"], ["caption", "english_columns"], errors)) {
+    return;
+  }
+  if ("caption" in table && !isText(table.caption)) {
+    errors.push(`${where}.caption: must be non-empty text`);
+  }
+  const { headers, rows } = table;
+  const width = Array.isArray(headers) ? headers.length : 0;
+  if (width < 2 || !headers.every((x, i) => (i === 0 ? typeof x === "string" : isText(x)))) {
+    errors.push(`${where}.headers: needs at least 2 column names (only the first may be empty)`);
+  }
+  if (!Array.isArray(rows) || rows.length === 0) {
+    errors.push(`${where}.rows: needs at least one row`);
+  } else {
+    rows.forEach((row, r) => {
+      if (!Array.isArray(row) || row.length !== width) {
+        errors.push(`${where}.rows[${r}]: must have ${width} cells, one per header`);
+      } else if (!row.every(isText)) {
+        errors.push(`${where}.rows[${r}]: every cell must be non-empty text`);
+      }
+    });
+  }
+  if ("english_columns" in table) {
+    const cols = table.english_columns;
+    if (
+      !Array.isArray(cols) ||
+      !cols.every((c) => Number.isInteger(c) && c >= 0 && c < width) ||
+      new Set(cols).size !== cols.length
+    ) {
+      errors.push(`${where}.english_columns: must list column numbers from 0 to ${width - 1}`);
+    }
+  }
+}
+
 export function validateLesson(lesson, { where, levelIds, folderLevel, fileId }, errors) {
   const ok = checkKeys(
     where,
@@ -93,11 +131,13 @@ export function validateLesson(lesson, { where, levelIds, folderLevel, fileId },
   }
   lesson.sections.forEach((section, i) => {
     const at = `${where}.sections[${i}]`;
-    if (!checkKeys(at, section, ["heading"], ["body", "vocab", "examples"], errors)) return;
+    if (!checkKeys(at, section, ["heading"], ["body", "vocab", "examples", "table"], errors))
+      return;
     if (!isText(section.heading)) errors.push(`${at}.heading: must be non-empty text`);
-    if (!("body" in section || "vocab" in section || "examples" in section)) {
-      errors.push(`${at}: needs body, vocab or examples`);
+    if (!("body" in section || "vocab" in section || "examples" in section || "table" in section)) {
+      errors.push(`${at}: needs body, vocab, examples or table`);
     }
+    if ("table" in section) checkTable(`${at}.table`, section.table, errors);
     if ("body" in section) {
       if (
         !Array.isArray(section.body) ||

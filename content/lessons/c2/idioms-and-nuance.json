@@ -40,13 +40,18 @@
       ]
     },
     {
-      "heading": "Ser y estar: el significado cambia",
-      "body": [
-        "listo: clever (con ser), ready (con estar)",
-        "rico: rich (con ser), tasty (con estar)",
-        "aburrido: boring (con ser), bored (con estar)",
-        "verde: green (con ser), unripe; inexperienced (con estar)"
-      ]
+      "heading": "Ser and estar change the meaning",
+      "table": {
+        "caption": "Ser y estar: el significado cambia",
+        "headers": ["adjetivo", "con ser", "con estar"],
+        "rows": [
+          ["listo", "clever", "ready"],
+          ["rico", "rich", "tasty"],
+          ["aburrido", "boring", "bored"],
+          ["verde", "green", "unripe; inexperienced"]
+        ],
+        "english_columns": [1, 2]
+      }
     },
     {
       "heading": "Useful phrases",

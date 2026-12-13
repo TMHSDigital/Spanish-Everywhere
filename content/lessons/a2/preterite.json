@@ -32,15 +32,19 @@
       ]
     },
     {
-      "heading": "Pretérito: verbos regulares",
-      "body": [
-        "yo: hablé (hablar), comí (comer), viví (vivir)",
-        "tú: hablaste (hablar), comiste (comer), viviste (vivir)",
-        "él, ella, usted: habló (hablar), comió (comer), vivió (vivir)",
-        "nosotros, nosotras: hablamos (hablar), comimos (comer), vivimos (vivir)",
-        "vosotros, vosotras: hablasteis (hablar), comisteis (comer), vivisteis (vivir)",
-        "ellos, ellas, ustedes: hablaron (hablar), comieron (comer), vivieron (vivir)"
-      ]
+      "heading": "Regular verbs in the preterite",
+      "table": {
+        "caption": "Pretérito: verbos regulares",
+        "headers": ["", "hablar", "comer", "vivir"],
+        "rows": [
+          ["yo", "hablé", "comí", "viví"],
+          ["tú", "hablaste", "comiste", "viviste"],
+          ["él, ella, usted", "habló", "comió", "vivió"],
+          ["nosotros, nosotras", "hablamos", "comimos", "vivimos"],
+          ["vosotros, vosotras", "hablasteis", "comisteis", "vivisteis"],
+          ["ellos, ellas, ustedes", "hablaron", "comieron", "vivieron"]
+        ]
+      }
     },
     {
       "heading": "Useful phrases",

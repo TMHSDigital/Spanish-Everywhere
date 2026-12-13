@@ -93,7 +93,25 @@ Create `content/lessons/<level>/<id>.json`, where `<level>` is `a1` to `c2`. Les
 }
 ```
 
-Each section needs a `heading` and at least one of `body`, `vocab` or `examples`. A vocab or example pair can have a `note`. When a word or form is regional (for example `vosotros` in Spain), say so in a note.
+Each section needs a `heading` and at least one of `body`, `vocab`, `examples` or `table`. A vocab or example pair can have a `note`. When a word or form is regional (for example `vosotros` in Spain), say so in a note.
+
+Use a `table` for conjugations and other grids of Spanish forms, rather than writing them out as text, so they display as a table and screen readers pronounce them as Spanish:
+
+```json
+{
+  "heading": "The present subjunctive",
+  "table": {
+    "caption": "Presente de subjuntivo",
+    "headers": ["", "hablar", "comer"],
+    "rows": [
+      ["yo", "hable", "coma"],
+      ["tú", "hables", "comas"]
+    ]
+  }
+}
+```
+
+Every row has one cell per header. Only the first header (the corner above the row labels) may be empty. Cells and headers are treated as Spanish. If some columns are in English (for example meanings), list their numbers, counted from 0, in `"english_columns": [1, 2]`.
 
 ## Before you open a pull request
 

@@ -7,15 +7,19 @@
   "summary": "Say what you want or recommend that someone else does. Form the present subjunctive of regular verbs and verbs like tener. Use ojalá.",
   "sections": [
     {
-      "heading": "Presente de subjuntivo",
-      "body": [
-        "yo: hable (hablar), coma (comer), tenga (tener)",
-        "tú: hables (hablar), comas (comer), tengas (tener)",
-        "él, ella, usted: hable (hablar), coma (comer), tenga (tener)",
-        "nosotros, nosotras: hablemos (hablar), comamos (comer), tengamos (tener)",
-        "vosotros, vosotras: habléis (hablar), comáis (comer), tengáis (tener)",
-        "ellos, ellas, ustedes: hablen (hablar), coman (comer), tengan (tener)"
-      ]
+      "heading": "The present subjunctive",
+      "table": {
+        "caption": "Presente de subjuntivo",
+        "headers": ["", "hablar", "comer", "tener"],
+        "rows": [
+          ["yo", "hable", "coma", "tenga"],
+          ["tú", "hables", "comas", "tengas"],
+          ["él, ella, usted", "hable", "coma", "tenga"],
+          ["nosotros, nosotras", "hablemos", "comamos", "tengamos"],
+          ["vosotros, vosotras", "habléis", "comáis", "tengáis"],
+          ["ellos, ellas, ustedes", "hablen", "coman", "tengan"]
+        ]
+      }
     },
     {
       "heading": "Useful phrases",

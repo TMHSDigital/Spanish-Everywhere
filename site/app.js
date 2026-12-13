@@ -77,6 +77,42 @@ function pairTable(pairs, { lang } = {}) {
   );
 }
 
+// A lesson table such as a conjugation. Cells are Spanish unless their column
+// is listed in english_columns; the first column labels each row.
+function formTable(table) {
+  const english = new Set(table.english_columns ?? []);
+  const cellLang = (i) => (english.has(i) ? "en" : "es");
+  return h(
+    "table",
+    { class: "pairs forms" },
+    table.caption ? h("caption", { lang: "es" }, table.caption) : null,
+    h(
+      "thead",
+      {},
+      h(
+        "tr",
+        {},
+        table.headers.map((text) => h("th", { scope: "col", lang: "es" }, text || null)),
+      ),
+    ),
+    h(
+      "tbody",
+      {},
+      table.rows.map((row) =>
+        h(
+          "tr",
+          {},
+          row.map((text, i) =>
+            i === 0
+              ? h("th", { scope: "row", lang: cellLang(i) }, text)
+              : h("td", { lang: cellLang(i) }, text),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 // Views
 
 function home() {
@@ -205,6 +241,7 @@ function lesson(id) {
         {},
         h("h2", {}, s.heading),
         (s.body ?? []).map((p) => h("p", {}, p)),
+        s.table ? formTable(s.table) : null,
         s.vocab ? pairTable(s.vocab) : null,
         s.examples ? pairTable(s.examples) : null,
       ),

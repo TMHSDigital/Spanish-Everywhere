@@ -96,5 +96,55 @@ test("a lesson section needs some content", () => {
     { where: "x", levelIds: ["A1"] },
     errors,
   );
-  assert.match(errors.join("\n"), /needs body, vocab or examples/);
+  assert.match(errors.join("\n"), /needs body, vocab, examples or table/);
+});
+
+const tableErrors = (table) => {
+  const errors = [];
+  validateLesson(
+    {
+      id: "a",
+      level: "A1",
+      order: 1,
+      title: "A",
+      summary: "A",
+      sections: [{ heading: "T", table }],
+    },
+    { where: "x", levelIds: ["A1"] },
+    errors,
+  );
+  return errors.join("\n");
+};
+
+test("a well-formed table is accepted, with an empty corner header", () => {
+  const table = {
+    caption: "Presente",
+    headers: ["", "hablar", "comer"],
+    rows: [
+      ["yo", "hablo", "como"],
+      ["tú", "hablas", "comes"],
+    ],
+  };
+  assert.equal(tableErrors(table), "");
+  assert.equal(tableErrors({ ...table, english_columns: [2] }), "");
+});
+
+test("a table row must have one cell per header", () => {
+  assert.match(
+    tableErrors({ headers: ["", "hablar"], rows: [["yo", "hablo", "extra"]] }),
+    /rows\[0\]: must have 2 cells/,
+  );
+  assert.match(tableErrors({ headers: ["", "hablar"], rows: [["yo", ""]] }), /non-empty text/);
+});
+
+test("table headers and english_columns are checked", () => {
+  assert.match(tableErrors({ headers: ["solo"], rows: [["x"]] }), /at least 2 column names/);
+  assert.match(
+    tableErrors({ headers: ["a", ""], rows: [["x", "y"]] }),
+    /only the first may be empty/,
+  );
+  assert.match(
+    tableErrors({ headers: ["a", "b"], rows: [["x", "y"]], english_columns: [2] }),
+    /english_columns/,
+  );
 });
