@@ -15,8 +15,15 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint, validate, test, build
-    runs-on: ubuntu-latest
+    name: Lint, validate, test, build (${{ matrix.os }})
+    # Contributors work on Windows as well as Linux, and some behaviour
+    # differs (a backslash is a folder separator only on Windows), so the
+    # whole check runs on both.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
