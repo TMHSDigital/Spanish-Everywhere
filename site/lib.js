@@ -43,6 +43,43 @@ export function checkAnswer(input, answers) {
   return "wrong";
 }
 
+// Flashcard decks. A deck holds card numbers (not the cards themselves):
+// `order` is the play order, `pos` the current place in it, and `missed`
+// the cards marked "Again" at least once. Each function returns a new deck.
+
+// The numbers 0..count-1 in random order (Fisher-Yates).
+export function shuffled(count, random = Math.random) {
+  const list = Array.from({ length: count }, (_, i) => i);
+  for (let i = count - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+export function startDeck(count, { shuffle = true, random } = {}) {
+  const order = shuffle ? shuffled(count, random) : Array.from({ length: count }, (_, i) => i);
+  return { order, pos: 0, missed: [] };
+}
+
+// "Got it" (knew = true) moves on. "Again" also puts the card back at the
+// end of the deck, unless it is already coming up again.
+export function markCard(deck, knew) {
+  const card = deck.order[deck.pos];
+  const comingUp = deck.order.slice(deck.pos + 1).includes(card);
+  return {
+    order: knew || comingUp ? deck.order : [...deck.order, card],
+    pos: deck.pos + 1,
+    missed: knew || deck.missed.includes(card) ? deck.missed : [...deck.missed, card],
+  };
+}
+
+export function previousCard(deck) {
+  return { ...deck, pos: Math.max(0, deck.pos - 1) };
+}
+
+export const deckDone = (deck) => deck.pos >= deck.order.length;
+
 // Does a slang entry belong in the list for this country filter and query?
 export function matchesSlang(entry, query, country) {
   if (country && !entry.countries.includes(country)) return false;

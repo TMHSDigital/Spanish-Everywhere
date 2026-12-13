@@ -2,7 +2,15 @@
 // Every piece of content is set with textContent, never innerHTML, so text
 // from a contribution can never run as code.
 
-import { checkAnswer, matchesSlang, parseRoute } from "./lib.js";
+import {
+  checkAnswer,
+  deckDone,
+  markCard,
+  matchesSlang,
+  parseRoute,
+  previousCard,
+  startDeck,
+} from "./lib.js";
 
 // The build sets this to "?v=<hash of the data>", so a browser never reuses
 // data cached from an older version of the site.
@@ -351,50 +359,132 @@ function practice(id) {
       ),
     ];
   }
-  let index = 0;
+  // `pool` is the list of card numbers this round uses: every card, or only
+  // the ones missed last round.
+  let pool = cards.map((_, i) => i);
+  let deck;
   let revealed = false;
 
-  const front = h("p", { class: "flash-front", lang: "es" });
+  const shuffleBox = h("input", { type: "checkbox", id: "practice-shuffle", checked: true });
+  const englishBox = h("input", { type: "checkbox", id: "practice-english" });
+  const front = h("p", { class: "flash-front" });
   const back = h("p", { class: "flash-back" });
   const counter = h("p", { class: "muted" });
-  const revealBtn = h("button", { type: "button", class: "button" }, "Show English");
-  const nextBtn = h("button", { type: "button", class: "button secondary" }, "Next card");
-  const sayBtn =
-    "speechSynthesis" in window
-      ? h(
-          "button",
-          { type: "button", class: "listen", onclick: () => speak(cards[index].es) },
-          "Listen",
-        )
-      : null;
-
-  function render() {
-    const card = cards[index];
-    front.textContent = card.es;
-    back.textContent = revealed ? card.en : "";
-    back.hidden = !revealed;
-    revealBtn.disabled = revealed;
-    counter.textContent = `Card ${index + 1} of ${cards.length}`;
-    if (sayBtn) sayBtn.setAttribute("aria-label", `Listen: ${card.es}`);
-  }
-  revealBtn.addEventListener("click", () => {
+  const card = h("div", { class: "flash", "aria-live": "polite" }, front, back);
+  const btn = (label, cls, onclick) => h("button", { type: "button", class: cls, onclick }, label);
+  const revealBtn = btn("Show answer", "button", () => {
     revealed = true;
     render();
+    gotBtn.focus();
   });
-  nextBtn.addEventListener("click", () => {
-    index = (index + 1) % cards.length;
+  const gotBtn = btn("Got it", "button", () => answer(true));
+  const againBtn = btn("Again", "button secondary", () => answer(false));
+  const prevBtn = btn("Previous", "button secondary", () => {
+    deck = previousCard(deck);
     revealed = false;
     render();
   });
-  render();
+  const sayBtn =
+    "speechSynthesis" in window
+      ? btn("Listen", "listen", () => speak(cards[pool[deck.order[deck.pos]]].es))
+      : null;
+  const actions = h("div", { class: "actions" });
+  const summary = h("div", { class: "summary", "aria-live": "polite" });
+
+  function restart(newPool) {
+    pool = newPool;
+    deck = startDeck(pool.length, { shuffle: shuffleBox.checked });
+    revealed = false;
+    render();
+  }
+  function answer(knew) {
+    deck = markCard(deck, knew);
+    revealed = false;
+    render();
+    (deckDone(deck) ? summary.querySelector("button") : revealBtn)?.focus();
+  }
+
+  function render() {
+    const done = deckDone(deck);
+    card.hidden = done;
+    counter.hidden = done;
+    summary.hidden = !done;
+    if (done) {
+      actions.replaceChildren();
+      const missed = deck.missed.map((n) => pool[n]);
+      summary.replaceChildren(
+        h("h2", {}, "Deck finished"),
+        h(
+          "p",
+          {},
+          `${pool.length - missed.length} of ${pool.length} right the first time.`,
+          missed.length ? ` Words to go over again: ${missed.length}.` : "",
+        ),
+        missed.length
+          ? h(
+              "ul",
+              { class: "examples" },
+              missed.map((n) =>
+                h("li", {}, es(cards[n].es), h("span", { class: "muted" }, ` ${cards[n].en}`)),
+              ),
+            )
+          : "",
+        h(
+          "div",
+          { class: "actions" },
+          missed.length ? btn("Practise these again", "button", () => restart(missed)) : null,
+          btn("Start over with all cards", "button secondary", () =>
+            restart(cards.map((_, i) => i)),
+          ),
+        ),
+      );
+      return;
+    }
+    const current = cards[pool[deck.order[deck.pos]]];
+    const englishFirst = englishBox.checked;
+    front.textContent = englishFirst ? current.en : current.es;
+    front.lang = englishFirst ? "en" : "es";
+    back.textContent = revealed ? (englishFirst ? current.es : current.en) : "";
+    back.lang = englishFirst ? "es" : "en";
+    back.hidden = !revealed;
+    prevBtn.disabled = deck.pos === 0;
+    if (sayBtn) sayBtn.setAttribute("aria-label", `Listen: ${current.es}`);
+    // Listen would give the answer away while the English side is showing.
+    const listen = englishFirst && !revealed ? null : sayBtn;
+    actions.replaceChildren(
+      ...[...(revealed ? [gotBtn, againBtn] : [revealBtn]), prevBtn, listen].filter(Boolean),
+    );
+    const repeats = deck.order.length - pool.length;
+    counter.textContent = `Card ${deck.pos + 1} of ${deck.order.length}${
+      repeats ? ` (${repeats} to repeat)` : ""
+    }`;
+  }
+
+  shuffleBox.addEventListener("change", () => restart(pool));
+  englishBox.addEventListener("change", () => {
+    revealed = false;
+    render();
+  });
+  restart(pool);
 
   return [
     h("p", { class: "crumbs" }, h("a", { href: `#/lesson/${l.id}` }, l.title), " / Practice"),
     h("h1", {}, "Practice"),
-    h("p", { class: "muted" }, "Read the Spanish, say what it means, then check."),
-    h("div", { class: "flash", "aria-live": "polite" }, front, back),
-    h("div", { class: "actions" }, revealBtn, nextBtn, sayBtn),
+    h(
+      "p",
+      { class: "muted" },
+      "Say what each card means, then check. Cards you mark Again come back before the end.",
+    ),
+    h(
+      "div",
+      { class: "filters" },
+      h("label", { for: "practice-shuffle" }, shuffleBox, " Shuffle"),
+      h("label", { for: "practice-english" }, englishBox, " Show English first"),
+    ),
+    card,
+    actions,
     counter,
+    summary,
   ];
 }
 

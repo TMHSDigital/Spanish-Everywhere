@@ -1,6 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkAnswer, foldText, matchesSlang, parseRoute } from "../site/lib.js";
+import {
+  checkAnswer,
+  deckDone,
+  foldText,
+  markCard,
+  matchesSlang,
+  parseRoute,
+  previousCard,
+  shuffled,
+  startDeck,
+} from "../site/lib.js";
 
 test("parseRoute reads the page, its argument and an anchor", () => {
   assert.deepEqual(parseRoute(""), { page: undefined, arg: undefined, anchor: undefined });
@@ -75,4 +85,44 @@ test("checkAnswer flags missing accents separately from wrong answers", () => {
   assert.equal(checkAnswer("hablo", ["hablé"]), "wrong");
   assert.equal(checkAnswer("", ["haga"]), "wrong");
   assert.equal(checkAnswer(" ? ", ["haga"]), "wrong");
+});
+
+test("shuffled returns every card once", () => {
+  const order = shuffled(20);
+  assert.deepEqual(
+    [...order].sort((a, b) => a - b),
+    Array.from({ length: 20 }, (_, i) => i),
+  );
+  // A fixed random source gives a fixed order, so the shuffle can be tested.
+  assert.deepEqual(
+    shuffled(3, () => 0),
+    [1, 2, 0],
+  );
+});
+
+test("a deck in order plays every card, then is done", () => {
+  let deck = startDeck(3, { shuffle: false });
+  assert.deepEqual(deck.order, [0, 1, 2]);
+  deck = markCard(markCard(markCard(deck, true), true), true);
+  assert.equal(deckDone(deck), true);
+  assert.deepEqual(deck.missed, []);
+});
+
+test("Again puts a card back at the end, once", () => {
+  let deck = startDeck(2, { shuffle: false });
+  deck = markCard(deck, false); // card 0: again
+  assert.deepEqual(deck.order, [0, 1, 0]);
+  assert.deepEqual(deck.missed, [0]);
+  deck = previousCard(deck);
+  deck = markCard(deck, false); // card 0 again: already coming up, not added twice
+  assert.deepEqual(deck.order, [0, 1, 0]);
+  assert.deepEqual(deck.missed, [0]);
+  deck = markCard(markCard(deck, true), true); // card 1, then card 0 the second time
+  assert.equal(deckDone(deck), true);
+  assert.deepEqual(deck.missed, [0]);
+});
+
+test("previousCard stops at the first card", () => {
+  assert.equal(previousCard(startDeck(3)).pos, 0);
+  assert.equal(previousCard(markCard(startDeck(3), true)).pos, 0);
 });
