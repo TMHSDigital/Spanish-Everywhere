@@ -1,0 +1,123 @@
+{
+  "id": "future-conditional",
+  "level": "B1",
+  "order": 2,
+  "title": "Will and would: the future and the conditional",
+  "title_es": "El futuro y el condicional",
+  "summary": "Talk about what will happen and what would happen, make polite requests and give advice. Both tenses add endings to the whole infinitive.",
+  "sections": [
+    {
+      "heading": "The future",
+      "body": [
+        "Add the endings to the whole infinitive, the same for -ar, -er and -ir verbs.",
+        "In everyday speech, ir a + infinitive is more common for plans: Voy a viajar. The future tense is also used to guess about the present: ¿Dónde estará Pedro? ('I wonder where Pedro is.')"
+      ],
+      "table": {
+        "caption": "Futuro: verbos regulares",
+        "headers": ["", "hablar", "comer", "vivir"],
+        "rows": [
+          ["yo", "hablaré", "comeré", "viviré"],
+          ["tú", "hablarás", "comerás", "vivirás"],
+          ["él, ella, usted", "hablará", "comerá", "vivirá"],
+          ["nosotros, nosotras", "hablaremos", "comeremos", "viviremos"],
+          ["vosotros, vosotras", "hablaréis", "comeréis", "viviréis"],
+          ["ellos, ellas, ustedes", "hablarán", "comerán", "vivirán"]
+        ]
+      }
+    },
+    {
+      "heading": "The conditional",
+      "body": [
+        "The conditional adds the imperfect -ía endings to the infinitive. It means 'would', makes requests softer (¿Podría...?) and gives advice (Yo que tú...)."
+      ],
+      "table": {
+        "caption": "Condicional: verbos regulares",
+        "headers": ["", "hablar", "comer", "vivir"],
+        "rows": [
+          ["yo", "hablaría", "comería", "viviría"],
+          ["tú", "hablarías", "comerías", "vivirías"],
+          ["él, ella, usted", "hablaría", "comería", "viviría"],
+          ["nosotros, nosotras", "hablaríamos", "comeríamos", "viviríamos"],
+          ["vosotros, vosotras", "hablaríais", "comeríais", "viviríais"],
+          ["ellos, ellas, ustedes", "hablarían", "comerían", "vivirían"]
+        ]
+      }
+    },
+    {
+      "heading": "Irregular stems",
+      "body": [
+        "Some common verbs change their stem, but the endings stay regular, and the future and the conditional always share the same stem."
+      ],
+      "table": {
+        "caption": "Raíces irregulares",
+        "headers": ["verbo", "futuro (yo)", "condicional (yo)"],
+        "rows": [
+          ["tener", "tendré", "tendría"],
+          ["poder", "podré", "podría"],
+          ["salir", "saldré", "saldría"],
+          ["venir", "vendré", "vendría"],
+          ["poner", "pondré", "pondría"],
+          ["hacer", "haré", "haría"],
+          ["decir", "diré", "diría"],
+          ["querer", "querré", "querría"],
+          ["saber", "sabré", "sabría"]
+        ]
+      }
+    },
+    {
+      "heading": "In use",
+      "examples": [
+        { "es": "Mañana lloverá.", "en": "It will rain tomorrow." },
+        {
+          "es": "El año que viene viviremos en Valencia.",
+          "en": "Next year we'll live in Valencia."
+        },
+        { "es": "¿Dónde estará Pedro?", "en": "I wonder where Pedro is." },
+        { "es": "¿Podría ayudarme, por favor?", "en": "Could you help me, please?" },
+        { "es": "Me gustaría un café.", "en": "I'd like a coffee." },
+        { "es": "Yo que tú, no diría nada.", "en": "If I were you, I wouldn't say anything." }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "text",
+          "prompt": "Yo ___ (hablar) con ella mañana.",
+          "answers": ["hablaré"]
+        },
+        {
+          "type": "text",
+          "prompt": "El domingo nosotros ___ (comer) con mis padres.",
+          "answers": ["comeremos"]
+        },
+        {
+          "type": "text",
+          "prompt": "El año que viene ___ (tener) más tiempo. (I)",
+          "answers": ["tendré"]
+        },
+        {
+          "type": "choice",
+          "prompt": "¿___ abrir la ventana, por favor?",
+          "options": ["Podría", "Podré"],
+          "answer": 0,
+          "explanation": "The conditional makes a request polite."
+        },
+        {
+          "type": "choice",
+          "prompt": "Yo que tú, ___ más.",
+          "options": ["estudiaría", "estudiaré"],
+          "answer": 0,
+          "explanation": "Advice, 'if I were you': conditional."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Qué hora es? —No sé, ___ las tres.",
+          "options": ["serán", "son"],
+          "answer": 0,
+          "explanation": "The future can express a guess about now: 'it must be about three'."
+        }
+      ]
+    }
+  ]
+}

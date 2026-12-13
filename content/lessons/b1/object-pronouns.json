@@ -1,0 +1,88 @@
+{
+  "id": "object-pronouns",
+  "level": "B1",
+  "order": 3,
+  "title": "Object pronouns: lo, le, se lo",
+  "title_es": "Los pronombres de objeto",
+  "summary": "Replace nouns with pronouns, put two of them together in the right order, and attach them to infinitives and commands.",
+  "sections": [
+    {
+      "heading": "Direct and indirect",
+      "body": [
+        "A direct object receives the action (I see it). An indirect object is who it is for or to (I give it to her). The two sets only differ in the third person.",
+        "In much of Spain, le is also used for a man or boy as a direct object: Le vi ayer ('I saw him yesterday'). This leísmo is accepted for people; for things, use lo."
+      ],
+      "table": {
+        "caption": "Pronombres de objeto",
+        "headers": ["", "directo", "indirecto"],
+        "rows": [
+          ["yo", "me", "me"],
+          ["tú", "te", "te"],
+          ["él, ella, usted", "lo, la", "le"],
+          ["nosotros, nosotras", "nos", "nos"],
+          ["vosotros, vosotras", "os", "os"],
+          ["ellos, ellas, ustedes", "los, las", "les"]
+        ]
+      }
+    },
+    {
+      "heading": "Two pronouns together",
+      "body": [
+        "The indirect pronoun comes first: Me lo das ('you give it to me').",
+        "Le and les become se before lo, la, los and las: Se lo doy, never le lo doy."
+      ]
+    },
+    {
+      "heading": "Where they go",
+      "body": [
+        "Before a conjugated verb: Lo tengo. With an infinitive or a gerund, either before the conjugated verb or attached to the end: Lo voy a comprar or Voy a comprarlo. With an affirmative command they must be attached: Dímelo. Attaching can add a written accent to keep the stress in place."
+      ],
+      "examples": [
+        { "es": "¿El libro? Lo tengo yo.", "en": "The book? I've got it." },
+        { "es": "Le escribí a mi madre.", "en": "I wrote to my mother." },
+        { "es": "Te lo explico.", "en": "I'll explain it to you." },
+        { "es": "Se lo di a Juan.", "en": "I gave it to Juan." },
+        { "es": "Voy a comprarla mañana.", "en": "I'm going to buy it tomorrow." },
+        { "es": "¡Dímelo!", "en": "Tell me!" }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿Las llaves? ___ tengo yo.",
+          "options": ["Las", "Les", "La"],
+          "answer": 0,
+          "explanation": "Llaves is feminine plural and the direct object: las."
+        },
+        {
+          "type": "choice",
+          "prompt": "Le doy el libro a Ana. → ___ doy.",
+          "options": ["Se lo", "Le lo", "Lo le"],
+          "answer": 0,
+          "explanation": "Le becomes se before lo, and the indirect pronoun comes first."
+        },
+        {
+          "type": "text",
+          "prompt": "¿Me pasas la sal? —Sí, ahora ___ paso.",
+          "answers": ["te la"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Voy a ___ mañana. (call him)",
+          "options": ["llamarlo", "lo llamar"],
+          "answer": 0,
+          "explanation": "Attach it to the infinitive (llamarlo) or put it first: Lo voy a llamar."
+        },
+        {
+          "type": "choice",
+          "prompt": "Escribí a mis abuelos. → ___ escribí.",
+          "options": ["Les", "Los", "Las"],
+          "answer": 0,
+          "explanation": "You write to someone: indirect object, les."
+        }
+      ]
+    }
+  ]
+}

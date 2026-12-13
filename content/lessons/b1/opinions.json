@@ -1,0 +1,93 @@
+{
+  "id": "opinions",
+  "level": "B1",
+  "order": 4,
+  "title": "Giving opinions: creo que and no creo que",
+  "title_es": "Dar tu opinión",
+  "summary": "Agree, disagree and say what you think. Believing takes the indicative; doubting and denying take the subjunctive.",
+  "sections": [
+    {
+      "heading": "Saying what you think",
+      "vocab": [
+        { "es": "Creo que...", "en": "I think that..." },
+        { "es": "Me parece que...", "en": "It seems to me that..." },
+        { "es": "En mi opinión...", "en": "In my opinion..." },
+        { "es": "Estoy de acuerdo.", "en": "I agree." },
+        { "es": "No estoy de acuerdo.", "en": "I disagree." },
+        { "es": "Tienes razón.", "en": "You're right." },
+        { "es": "Depende.", "en": "It depends." },
+        { "es": "Dudo que...", "en": "I doubt that..." }
+      ]
+    },
+    {
+      "heading": "Indicative or subjunctive?",
+      "body": [
+        "After creo que, pienso que and me parece que, you state something you hold true, so the verb is in the indicative: Creo que es verdad.",
+        "After no creo que, dudo que and no me parece que, you are doubting it, so the verb is in the subjunctive: No creo que sea verdad.",
+        "Phrases such as es importante que and es mejor que also take the subjunctive. In questions (¿Crees que...?), both are heard."
+      ],
+      "table": {
+        "caption": "Creo que / No creo que",
+        "headers": ["verbo", "creo que", "no creo que"],
+        "rows": [
+          ["ser", "es", "sea"],
+          ["tener", "tiene", "tenga"],
+          ["poder", "puede", "pueda"],
+          ["haber", "hay", "haya"],
+          ["ir", "va", "vaya"],
+          ["llover", "llueve", "llueva"]
+        ]
+      }
+    },
+    {
+      "heading": "In use",
+      "examples": [
+        { "es": "Creo que tienes razón.", "en": "I think you're right." },
+        { "es": "No creo que sea tan difícil.", "en": "I don't think it's that hard." },
+        { "es": "Me parece que va a llover.", "en": "It looks like it's going to rain." },
+        { "es": "Dudo que lleguen a tiempo.", "en": "I doubt they'll arrive on time." },
+        { "es": "Es importante que lo sepas.", "en": "It's important that you know." }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Creo que ___ razón.",
+          "options": ["tienes", "tengas"],
+          "answer": 0,
+          "explanation": "Believing: indicative."
+        },
+        {
+          "type": "choice",
+          "prompt": "No creo que ___ verdad.",
+          "options": ["es", "sea"],
+          "answer": 1,
+          "explanation": "Doubting: subjunctive."
+        },
+        {
+          "type": "choice",
+          "prompt": "Dudo que ___ mañana.",
+          "options": ["llueve", "llueva"],
+          "answer": 1,
+          "explanation": "Dudo que takes the subjunctive."
+        },
+        {
+          "type": "choice",
+          "prompt": "Me parece que el tren ___ tarde.",
+          "options": ["llega", "llegue"],
+          "answer": 0,
+          "explanation": "Me parece que states what you think is true: indicative."
+        },
+        {
+          "type": "choice",
+          "prompt": "Es importante que ___ temprano.",
+          "options": ["llegas", "llegues"],
+          "answer": 1,
+          "explanation": "Es importante que takes the subjunctive."
+        }
+      ]
+    }
+  ]
+}

@@ -165,3 +165,56 @@ test("the comparisons lesson lists the four irregular comparatives", () => {
     ["mejor", "peor", "mayor", "menor"],
   );
 });
+
+// --- B1 rules ---------------------------------------------------------------
+
+test("B1 runs from wishes to the future, pronouns and opinions", () => {
+  assert.deepEqual(
+    lessons.filter((l) => l.level === "B1").map((l) => l.id),
+    ["subjunctive-wishes", "future-conditional", "object-pronouns", "opinions"],
+  );
+});
+
+test("the regular future and conditional are the infinitive plus their endings", () => {
+  const lesson = byId("future-conditional");
+  const endings = {
+    "Futuro: verbos regulares": ["é", "ás", "á", "emos", "éis", "án"],
+    "Condicional: verbos regulares": ["ía", "ías", "ía", "íamos", "íais", "ían"],
+  };
+  for (const [caption, list] of Object.entries(endings)) {
+    const table = tableByCaption(lesson, caption);
+    for (const verb of ["hablar", "comer", "vivir"]) {
+      PERSONS.forEach((person, i) => {
+        assert.equal(
+          formsFor(table, person)[verb],
+          verb + list[i],
+          `${caption}: ${verb}, ${person}`,
+        );
+      });
+    }
+  }
+});
+
+test("each irregular stem is shared by the future and the conditional", () => {
+  const table = tableByCaption(byId("future-conditional"), "Raíces irregulares");
+  for (const [verb, future, conditional] of table.rows) {
+    assert.match(future, /é$/, verb);
+    assert.equal(conditional, future.replace(/é$/, "ía"), verb);
+    assert.notEqual(future, `${verb}é`, `${verb} is listed as irregular`);
+  }
+});
+
+test("third-person object pronouns: lo and la direct, le indirect", () => {
+  const table = tableByCaption(byId("object-pronouns"), "Pronombres de objeto");
+  assert.deepEqual(formsFor(table, "él, ella, usted"), { directo: "lo, la", indirecto: "le" });
+  assert.deepEqual(formsFor(table, "ellos, ellas, ustedes"), {
+    directo: "los, las",
+    indirecto: "les",
+  });
+});
+
+test("in the opinions table, the doubting form always differs from the believing one", () => {
+  const table = tableByCaption(byId("opinions"), "Creo que / No creo que");
+  for (const [verb, believe, doubt] of table.rows) assert.notEqual(believe, doubt, verb);
+  assert.deepEqual(table.rows.find((r) => r[0] === "ser").slice(1), ["es", "sea"]);
+});
