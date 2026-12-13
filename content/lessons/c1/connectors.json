@@ -1,0 +1,89 @@
+{
+  "id": "connectors",
+  "level": "C1",
+  "order": 1,
+  "title": "Discourse connectors",
+  "title_es": "Conectores del discurso",
+  "summary": "Link ideas to show contrast, cause, consequence and clarification. Choose connectors that fit a formal or informal register.",
+  "sections": [
+    {
+      "heading": "Vocabulary",
+      "vocab": [
+        {
+          "es": "sin embargo",
+          "en": "however"
+        },
+        {
+          "es": "no obstante",
+          "en": "nevertheless (more formal)"
+        },
+        {
+          "es": "en cambio",
+          "en": "on the other hand, by contrast"
+        },
+        {
+          "es": "por lo tanto",
+          "en": "therefore"
+        },
+        {
+          "es": "por ende",
+          "en": "hence, therefore (formal, mostly written)"
+        },
+        {
+          "es": "dado que",
+          "en": "given that"
+        },
+        {
+          "es": "a pesar de que",
+          "en": "even though, despite the fact that"
+        },
+        {
+          "es": "es decir",
+          "en": "that is, in other words"
+        },
+        {
+          "es": "en definitiva",
+          "en": "in short, ultimately"
+        }
+      ]
+    },
+    {
+      "heading": "Useful phrases",
+      "examples": [
+        {
+          "es": "Estudió mucho; sin embargo, no aprobó el examen.",
+          "en": "He studied a lot; however, he didn't pass the exam."
+        },
+        {
+          "es": "Dado que no hay quórum, se suspende la reunión.",
+          "en": "Given that there's no quorum, the meeting is called off."
+        },
+        {
+          "es": "A pesar de que estaba cansada, terminó el informe.",
+          "en": "Even though she was tired, she finished the report."
+        },
+        {
+          "es": "El plan es ambicioso, es decir, necesitará más recursos.",
+          "en": "The plan is ambitious, that is, it will need more resources."
+        }
+      ]
+    },
+    {
+      "heading": "Notes",
+      "body": [
+        "A pesar de que takes the indicative for facts and the subjunctive for things that are only possible or not yet known: A pesar de que llovía, salimos. / A pesar de que llueva, saldremos.",
+        "Sin embargo and no obstante are usually set off with commas: Era caro; sin embargo, lo compré.",
+        "Por ende sounds formal. In conversation, por eso or así que are more natural."
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "body": [
+        "Which connector introduces a contrast? (por lo tanto / sin embargo / dado que) Answer: sin embargo.",
+        "Which connector introduces a cause? (dado que / en cambio / es decir) Answer: dado que.",
+        "We don't know yet whether it will rain. A pesar de que mañana ___, iremos a la playa. (llueve / llueva / llovería) Answer: llueva. The rain is only a possibility, so a pesar de que takes the subjunctive.",
+        "Complete: Era muy caro; sin ___, lo compré. Answer: embargo."
+      ]
+    }
+  ]
+}

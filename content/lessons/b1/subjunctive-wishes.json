@@ -1,0 +1,60 @@
+{
+  "id": "subjunctive-wishes",
+  "level": "B1",
+  "order": 1,
+  "title": "Wishes and recommendations: the present subjunctive",
+  "title_es": "Deseos y recomendaciones: el presente de subjuntivo",
+  "summary": "Say what you want or recommend that someone else does. Form the present subjunctive of regular verbs and verbs like tener. Use ojalá.",
+  "sections": [
+    {
+      "heading": "Presente de subjuntivo",
+      "body": [
+        "yo: hable (hablar), coma (comer), tenga (tener)",
+        "tú: hables (hablar), comas (comer), tengas (tener)",
+        "él, ella, usted: hable (hablar), coma (comer), tenga (tener)",
+        "nosotros, nosotras: hablemos (hablar), comamos (comer), tengamos (tener)",
+        "vosotros, vosotras: habléis (hablar), comáis (comer), tengáis (tener)",
+        "ellos, ellas, ustedes: hablen (hablar), coman (comer), tengan (tener)"
+      ]
+    },
+    {
+      "heading": "Useful phrases",
+      "examples": [
+        {
+          "es": "Quiero que me llames mañana.",
+          "en": "I want you to call me tomorrow."
+        },
+        {
+          "es": "Te recomiendo que pruebes el café.",
+          "en": "I recommend you try the coffee."
+        },
+        {
+          "es": "Ojalá tengas un buen viaje.",
+          "en": "I hope you have a good trip."
+        },
+        {
+          "es": "Mis padres quieren que estudie medicina.",
+          "en": "My parents want me to study medicine."
+        }
+      ]
+    },
+    {
+      "heading": "Notes",
+      "body": [
+        "When one person wants, asks or recommends that a different person does something, the second verb goes in the subjunctive: Quiero que vengas.",
+        "When the subject is the same, use the infinitive instead: Quiero venir (I want to come).",
+        "Ojalá (I hope, if only) is followed by the subjunctive: Ojalá llueva mañana.",
+        "To form it, take the yo form of the present, drop the -o and add the 'opposite' vowel: -ar verbs take -e (hable), -er and -ir verbs take -a (coma, viva). This also works for tener: tengo, tenga."
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "body": [
+        "Quiero que tú ___ conmigo. (vienes / vengas / venir) Answer: vengas. Two different subjects (yo, tú), so the second verb is subjunctive.",
+        "Quiero ___ al cine. (I want to go to the cinema.) (vaya / ir / voy) Answer: ir. Same subject, so use the infinitive.",
+        "Ojalá ___ (hacer) buen tiempo mañana. Answer: haga.",
+        "Te recomiendo que ___ (hablar) con ella. Answer: hables."
+      ]
+    }
+  ]
+}

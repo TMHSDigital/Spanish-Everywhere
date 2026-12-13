@@ -1,0 +1,24 @@
+{
+  "id": "padre",
+  "term": "padre",
+  "part_of_speech": "adjective",
+  "meaning_en": "Great, awesome (as an adjective, not 'father').",
+  "countries": ["MX"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "La fiesta estuvo muy padre.",
+      "en": "The party was really great."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/padre",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

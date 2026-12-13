@@ -1,0 +1,84 @@
+{
+  "id": "preterite",
+  "level": "A2",
+  "order": 2,
+  "title": "Yesterday: the preterite of regular verbs",
+  "title_es": "Ayer: el pretérito de los verbos regulares",
+  "summary": "Talk about finished actions in the past. Conjugate regular -ar, -er and -ir verbs in the preterite.",
+  "sections": [
+    {
+      "heading": "Vocabulary",
+      "vocab": [
+        {
+          "es": "ayer",
+          "en": "yesterday"
+        },
+        {
+          "es": "anoche",
+          "en": "last night"
+        },
+        {
+          "es": "la semana pasada",
+          "en": "last week"
+        },
+        {
+          "es": "el año pasado",
+          "en": "last year"
+        },
+        {
+          "es": "hace dos días",
+          "en": "two days ago"
+        }
+      ]
+    },
+    {
+      "heading": "Pretérito: verbos regulares",
+      "body": [
+        "yo: hablé (hablar), comí (comer), viví (vivir)",
+        "tú: hablaste (hablar), comiste (comer), viviste (vivir)",
+        "él, ella, usted: habló (hablar), comió (comer), vivió (vivir)",
+        "nosotros, nosotras: hablamos (hablar), comimos (comer), vivimos (vivir)",
+        "vosotros, vosotras: hablasteis (hablar), comisteis (comer), vivisteis (vivir)",
+        "ellos, ellas, ustedes: hablaron (hablar), comieron (comer), vivieron (vivir)"
+      ]
+    },
+    {
+      "heading": "Useful phrases",
+      "examples": [
+        {
+          "es": "Ayer hablé con mi madre.",
+          "en": "Yesterday I talked to my mother."
+        },
+        {
+          "es": "Anoche comimos en casa.",
+          "en": "Last night we ate at home."
+        },
+        {
+          "es": "¿Viviste en otro país?",
+          "en": "Did you live in another country?"
+        },
+        {
+          "es": "Mis amigos llegaron tarde.",
+          "en": "My friends arrived late."
+        }
+      ]
+    },
+    {
+      "heading": "Notes",
+      "body": [
+        "The written accent changes the meaning: hablo is 'I speak' (present), habló is 'he or she spoke' (past).",
+        "For -ar and -ir verbs, the nosotros form is the same in the present and the preterite (hablamos, vivimos). Context tells you which one is meant.",
+        "Vosotros forms are used mainly in Spain. In Latin America, people use ustedes for plural 'you'."
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "body": [
+        "Ayer yo ___ (comer) pizza. (comí / comió / como) Answer: comí.",
+        "Which sentence is about the past? (Hablo con Ana. / Hablé con Ana.) Answer: Hablé con Ana.",
+        "Ella ___ (hablar) con el profesor ayer. Answer: habló. Without the accent, hablo means 'I speak'.",
+        "Nosotros ___ (vivir) en Madrid el año pasado. Answer: vivimos."
+      ]
+    }
+  ]
+}

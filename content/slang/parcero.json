@@ -1,0 +1,24 @@
+{
+  "id": "parcero",
+  "term": "parcero",
+  "part_of_speech": "noun",
+  "meaning_en": "Close friend, buddy; also used to address a friend. Often shortened to 'parce'.",
+  "countries": ["CO", "EC"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "¿Qué más, parcero? ¿Todo bien?",
+      "en": "What's up, buddy? All good?"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/parcero",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

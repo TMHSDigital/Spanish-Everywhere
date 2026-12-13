@@ -57,4 +57,7 @@ Corrections from native speakers are the most valuable thing this project can ge
 
 ## Licence
 
-Not yet chosen. Until a licence is added, all rights are reserved by the copyright holder.
+- **Code** (everything outside `content/`): [MIT](LICENSE)
+- **Content** (lessons, slang entries and everything else in `content/`): [CC BY-SA 4.0](LICENSE-CONTENT)
+
+Dictionary entries linked from the site belong to their publishers and are cited, not copied.

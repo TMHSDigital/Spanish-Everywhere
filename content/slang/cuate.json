@@ -1,0 +1,24 @@
+{
+  "id": "cuate",
+  "term": "cuate",
+  "part_of_speech": "noun",
+  "meaning_en": "Close friend, buddy.",
+  "countries": ["MX", "SV", "GT", "HN"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Voy a ver el partido con mis cuates.",
+      "en": "I'm going to watch the game with my buddies."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/cuate",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "bondi",
+  "term": "bondi",
+  "part_of_speech": "noun",
+  "meaning_en": "City bus.",
+  "countries": ["AR", "UY", "PY"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Me tomé el bondi para ir al centro.",
+      "en": "I took the bus downtown."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/bondi",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}
