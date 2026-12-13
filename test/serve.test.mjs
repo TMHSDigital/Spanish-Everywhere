@@ -40,8 +40,11 @@ const status = async (path) => (await fetch(base + path)).status;
 
 test("paths that leave _site/ are refused, including sibling folders", async () => {
   assert.equal(await status("/..%2f_site-serve-test%2fx.txt"), 403);
-  assert.equal(await status("/..%5c_site-serve-test%5cx.txt"), 403);
   assert.equal(await status("/..%2f..%2fpackage.json"), 403);
+  // A backslash separates folders only on Windows. Elsewhere it is part of
+  // a file name, so this asks for a file inside _site/ that does not exist.
+  const backslash = await status("/..%5c_site-serve-test%5cx.txt");
+  assert.equal(backslash, process.platform === "win32" ? 403 : 404);
 });
 
 test("a malformed escape gets 400 and the server keeps running", async () => {
