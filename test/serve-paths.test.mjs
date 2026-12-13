@@ -2,41 +2,18 @@
 // on Windows, and a NUL byte. Each must be refused or not found, and the
 // server must keep answering afterwards.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { createServer } from "node:net";
-import { join } from "node:path";
 import { after, before, test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { startServer } from "./helpers/serve.mjs";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
 let base;
 let server;
 
-async function freePort() {
-  const probe = createServer();
-  await new Promise((resolve) => probe.listen(0, "127.0.0.1", resolve));
-  const { port } = probe.address();
-  await new Promise((resolve) => probe.close(resolve));
-  return port;
-}
-
 before(async () => {
-  const port = await freePort();
-  base = `http://127.0.0.1:${port}`;
-  server = spawn(process.execPath, [join(root, "scripts", "serve.mjs")], {
-    cwd: root,
-    env: { ...process.env, PORT: String(port) },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  await new Promise((resolve, reject) => {
-    server.stdout.on("data", (chunk) => {
-      if (String(chunk).includes("Serving")) resolve();
-    });
-    server.once("exit", (code) => reject(new Error(`server exited early (${code})`)));
-  });
+  server = await startServer();
+  base = server.base;
 });
 
-after(() => server?.kill());
+after(() => server?.stop());
 
 const status = async (path) => (await fetch(base + path)).status;
 const stillAnswers = async () =>

@@ -2,12 +2,11 @@
 // paths. None of these depend on what is in _site/, so this test does not
 // race the build test, which rewrites _site/.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { createServer } from "node:net";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { startServer } from "./helpers/serve.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 // A folder next to _site/ whose name starts with "_site".
@@ -15,37 +14,15 @@ const sibling = join(root, "_site-serve-test");
 let base;
 let server;
 
-// Ask the operating system for a port nobody is using, then release it for
-// the server. serve.mjs reads PORT=0 as "use 8080", so it cannot pick a free
-// port itself.
-async function freePort() {
-  const probe = createServer();
-  await new Promise((resolve) => probe.listen(0, "127.0.0.1", resolve));
-  const { port } = probe.address();
-  await new Promise((resolve) => probe.close(resolve));
-  return port;
-}
-
 before(async () => {
-  const port = await freePort();
-  base = `http://127.0.0.1:${port}`;
   mkdirSync(sibling, { recursive: true });
   writeFileSync(join(sibling, "x.txt"), "outside");
-  server = spawn(process.execPath, [join(root, "scripts", "serve.mjs")], {
-    cwd: root,
-    env: { ...process.env, PORT: String(port) },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  await new Promise((resolve, reject) => {
-    server.stdout.on("data", (chunk) => {
-      if (String(chunk).includes("Serving")) resolve();
-    });
-    server.once("exit", (code) => reject(new Error(`server exited early (${code})`)));
-  });
+  server = await startServer();
+  base = server.base;
 });
 
 after(() => {
-  server?.kill();
+  server?.stop();
   rmSync(sibling, { recursive: true, force: true });
 });
 
@@ -63,4 +40,12 @@ test("paths that leave _site/ are refused, including sibling folders", async () 
 test("a malformed escape gets 400 and the server keeps running", async () => {
   assert.equal(await status("/%E0"), 400);
   assert.ok([200, 404].includes(await status("/")), "server should still answer");
+});
+
+test("with PORT=0 the server takes a free port and reports the one it got", async () => {
+  assert.ok(server.port > 0 && server.port <= 65535, `reported port ${server.port}`);
+  // Free ports come from the system's high range, never the 8080 default.
+  assert.notEqual(server.port, 8080, "PORT=0 must not fall back to 8080");
+  const response = await fetch(`${base}/`);
+  assert.ok([200, 404].includes(response.status), "the reported port answers");
 });

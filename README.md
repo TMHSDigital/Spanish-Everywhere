@@ -27,7 +27,7 @@ npm run serve
 
 Then open http://127.0.0.1:8080. After you edit content, run `npm run build` again.
 
-To use a different port, set `PORT`: `PORT=3000 npm run serve` in a POSIX shell, or `$env:PORT=3000; npm run serve` in PowerShell.
+To use a different port, set `PORT`: `PORT=3000 npm run serve` in a POSIX shell, or `$env:PORT=3000; npm run serve` in PowerShell. `PORT=0` takes any free port; the line the server prints shows which one.
 
 | Command              | What it does                                      |
 | -------------------- | ------------------------------------------------- |
