@@ -218,3 +218,37 @@ test("in the opinions table, the doubting form always differs from the believing
   for (const [verb, believe, doubt] of table.rows) assert.notEqual(believe, doubt, verb);
   assert.deepEqual(table.rows.find((r) => r[0] === "ser").slice(1), ["es", "sea"]);
 });
+
+// --- B2 rules ---------------------------------------------------------------
+
+test("B2 runs from si clauses to reported speech and se", () => {
+  assert.deepEqual(
+    lessons.filter((l) => l.level === "B2").map((l) => l.id),
+    ["si-clauses", "reported-speech", "se-passive-impersonal"],
+  );
+});
+
+test("every reported sentence is introduced with dijo que", () => {
+  const table = tableByCaption(byId("reported-speech"), "Estilo indirecto: los tiempos");
+  for (const [direct, reported] of table.rows) {
+    assert.match(direct, /^«.+»$/, direct);
+    assert.match(reported, /^Dijo que /, reported);
+  }
+});
+
+test("reported speech moves the future to the conditional and ir a to iba a", () => {
+  const table = tableByCaption(byId("reported-speech"), "Estilo indirecto: los tiempos");
+  const reportedOf = (direct) => table.rows.find((r) => r[0] === direct)[1];
+  assert.match(reportedOf("«Llegaré mañana.»"), /llegaría al día siguiente/);
+  assert.match(reportedOf("«Voy a salir.»"), /iba a salir/);
+  assert.match(reportedOf("«Comí tarde.»"), /había comido/);
+});
+
+test("in the se passive table, the plural verb is the singular plus -n", () => {
+  const table = tableByCaption(byId("se-passive-impersonal"), "Se pasiva");
+  for (const [singular, plural] of table.rows) {
+    const verb = (phrase) => phrase.split(" ")[1];
+    assert.match(singular, /^se /);
+    assert.equal(verb(plural), `${verb(singular)}n`, singular);
+  }
+});

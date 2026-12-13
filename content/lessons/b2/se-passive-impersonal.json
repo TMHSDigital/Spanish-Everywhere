@@ -1,0 +1,90 @@
+{
+  "id": "se-passive-impersonal",
+  "level": "B2",
+  "order": 3,
+  "title": "Se: passive, impersonal and unplanned events",
+  "title_es": "La pasiva y el se impersonal",
+  "summary": "Say what is done without saying who does it: se vende, se dice, se vive bien, and the se of things that just happen, se me olvidó.",
+  "sections": [
+    {
+      "heading": "The passive with se",
+      "body": [
+        "Spanish has a passive with ser (El puente fue construido en 1890), but it is mainly used in writing and the news. In everyday speech, the passive is made with se. The verb agrees with the thing: se vende una casa, se venden casas."
+      ],
+      "table": {
+        "caption": "Se pasiva",
+        "headers": ["singular", "plural"],
+        "rows": [
+          ["se vende una casa", "se venden casas"],
+          ["se habla español", "se hablan varios idiomas"],
+          ["se necesita camarero", "se necesitan camareros"],
+          ["se alquila piso", "se alquilan pisos"]
+        ]
+      }
+    },
+    {
+      "heading": "Impersonal se",
+      "body": [
+        "With no thing to agree with, se means 'people', 'you' or 'one' in general, and the verb stays singular: Se vive bien aquí. With people as the object, the verb is also singular and the people take a: Se busca a los responsables."
+      ],
+      "examples": [
+        { "es": "Aquí se habla español.", "en": "Spanish is spoken here." },
+        { "es": "Se alquilan habitaciones.", "en": "Rooms to let." },
+        { "es": "¿Cómo se dice 'window' en español?", "en": "How do you say 'window' in Spanish?" },
+        { "es": "Se come muy bien en Lima.", "en": "You eat very well in Lima." },
+        {
+          "es": "El edificio fue diseñado por una arquitecta chilena.",
+          "en": "The building was designed by a Chilean architect."
+        }
+      ]
+    },
+    {
+      "heading": "Things that just happen",
+      "body": [
+        "For accidents and things nobody planned, Spanish uses se plus a pronoun for the person affected, and the verb agrees with the thing: Se me olvidó la llave, se me olvidaron las llaves. It sounds less like your fault."
+      ],
+      "examples": [
+        { "es": "Se me olvidaron las llaves.", "en": "I forgot my keys." },
+        { "es": "Se le cayó el vaso.", "en": "He dropped the glass." },
+        { "es": "Se nos acabó la leche.", "en": "We've run out of milk." }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Se ___ pisos.",
+          "options": ["alquila", "alquilan"],
+          "answer": 1,
+          "explanation": "The verb agrees with pisos: alquilan."
+        },
+        {
+          "type": "text",
+          "prompt": "Se ___ (necesitar) camareros.",
+          "answers": ["necesitan"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Aquí se ___ bien.",
+          "options": ["vive", "viven"],
+          "answer": 0,
+          "explanation": "Impersonal se, with nothing to agree with: singular."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo se ___ 'thank you' en español?",
+          "options": ["dice", "dicen"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "Se me ___ las llaves.",
+          "options": ["olvidó", "olvidaron"],
+          "answer": 1,
+          "explanation": "The verb agrees with las llaves."
+        }
+      ]
+    }
+  ]
+}
