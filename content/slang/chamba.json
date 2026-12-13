@@ -1,0 +1,24 @@
+{
+  "id": "chamba",
+  "term": "chamba",
+  "part_of_speech": "noun",
+  "meaning_en": "Job, work.",
+  "countries": ["MX", "CR", "EC", "SV", "GT", "HN", "NI", "PA"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Encontré una chamba nueva en el centro.",
+      "en": "I found a new job downtown."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/chamba",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

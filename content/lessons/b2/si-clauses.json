@@ -1,0 +1,60 @@
+{
+  "id": "si-clauses",
+  "level": "B2",
+  "order": 1,
+  "title": "If I had time...: hypotheticals with si",
+  "title_es": "Si tuviera tiempo...: las hipótesis",
+  "summary": "Talk about unlikely or imaginary situations. Combine the imperfect subjunctive with the conditional.",
+  "sections": [
+    {
+      "heading": "Imperfecto de subjuntivo y condicional",
+      "body": [
+        "yo: tuviera (tener (subjuntivo)), viajaría (viajar (condicional))",
+        "tú: tuvieras (tener (subjuntivo)), viajarías (viajar (condicional))",
+        "él, ella, usted: tuviera (tener (subjuntivo)), viajaría (viajar (condicional))",
+        "nosotros, nosotras: tuviéramos (tener (subjuntivo)), viajaríamos (viajar (condicional))",
+        "vosotros, vosotras: tuvierais (tener (subjuntivo)), viajaríais (viajar (condicional))",
+        "ellos, ellas, ustedes: tuvieran (tener (subjuntivo)), viajarían (viajar (condicional))"
+      ]
+    },
+    {
+      "heading": "Useful phrases",
+      "examples": [
+        {
+          "es": "Si tuviera más tiempo, aprendería a tocar la guitarra.",
+          "en": "If I had more time, I'd learn to play the guitar."
+        },
+        {
+          "es": "Si fuera tú, no lo haría.",
+          "en": "If I were you, I wouldn't do it."
+        },
+        {
+          "es": "¿Qué harías si ganaras la lotería?",
+          "en": "What would you do if you won the lottery?"
+        },
+        {
+          "es": "Si llueve mañana, nos quedamos en casa.",
+          "en": "If it rains tomorrow, we'll stay home."
+        }
+      ]
+    },
+    {
+      "heading": "Notes",
+      "body": [
+        "For unlikely or imaginary situations, use si + imperfect subjunctive, then the conditional: Si tuviera dinero, viajaría.",
+        "Don't put the conditional or the present subjunctive right after si. Say si tuviera, not si tendría or si tenga.",
+        "The imperfect subjunctive has two forms, tuviera and tuviese. Both are correct; the -ra form is more common in speech.",
+        "For real or likely conditions, use si + present, then the present or the future: Si llueve, me quedo en casa."
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "body": [
+        "Si ___ más dinero, compraría una casa. (tendría / tuviera / tengo) Answer: tuviera.",
+        "Si yo fuera tú, ___ con ella. (hablaría / hablara / hablo) Answer: hablaría. The result clause takes the conditional.",
+        "Si ___ (poder, yo), viajaría por todo el mundo. Answer: pudiera or pudiese.",
+        "¿Qué ___ (hacer, tú) si ganaras la lotería? Answer: harías."
+      ]
+    }
+  ]
+}

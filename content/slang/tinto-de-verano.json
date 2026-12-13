@@ -1,0 +1,24 @@
+{
+  "id": "tinto-de-verano",
+  "term": "tinto de verano",
+  "part_of_speech": "phrase",
+  "meaning_en": "A drink of red wine mixed with lemon soda.",
+  "countries": ["ES"],
+  "register": "neutral",
+  "examples": [
+    {
+      "es": "En la terraza pedimos dos tintos de verano.",
+      "en": "On the terrace we ordered two tintos de verano."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/tinto",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

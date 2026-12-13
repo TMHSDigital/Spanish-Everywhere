@@ -1,0 +1,24 @@
+{
+  "id": "currar",
+  "term": "currar",
+  "part_of_speech": "verb",
+  "meaning_en": "To work.",
+  "countries": ["ES"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Mañana curro hasta las ocho.",
+      "en": "Tomorrow I'm working until eight."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/currar",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pana",
+  "term": "pana",
+  "part_of_speech": "noun",
+  "meaning_en": "Friend, buddy.",
+  "countries": ["PR", "DO", "VE", "EC"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Fui a la playa con mis panas.",
+      "en": "I went to the beach with my buddies."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/pana",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "idioms-and-nuance",
+  "level": "C2",
+  "order": 1,
+  "title": "Nuance: idioms and shifts in meaning",
+  "title_es": "Matices: modismos y cambios de significado",
+  "summary": "Understand and use common idioms. Know how ser and estar change the meaning of some adjectives.",
+  "sections": [
+    {
+      "heading": "Vocabulary",
+      "vocab": [
+        {
+          "es": "tomarle el pelo a alguien",
+          "en": "to pull someone's leg"
+        },
+        {
+          "es": "meter la pata",
+          "en": "to put your foot in it, to blunder"
+        },
+        {
+          "es": "estar en las nubes",
+          "en": "to have your head in the clouds"
+        },
+        {
+          "es": "costar un ojo de la cara",
+          "en": "to cost an arm and a leg"
+        },
+        {
+          "es": "no tener pelos en la lengua",
+          "en": "to be outspoken, not to mince words"
+        },
+        {
+          "es": "echar una mano",
+          "en": "to lend a hand"
+        },
+        {
+          "es": "ponerse las pilas",
+          "en": "to get your act together, to get going"
+        }
+      ]
+    },
+    {
+      "heading": "Ser y estar: el significado cambia",
+      "body": [
+        "listo: clever (con ser), ready (con estar)",
+        "rico: rich (con ser), tasty (con estar)",
+        "aburrido: boring (con ser), bored (con estar)",
+        "verde: green (con ser), unripe; inexperienced (con estar)"
+      ]
+    },
+    {
+      "heading": "Useful phrases",
+      "examples": [
+        {
+          "es": "No te creo, me estás tomando el pelo.",
+          "en": "I don't believe you, you're pulling my leg."
+        },
+        {
+          "es": "Metí la pata y le conté la sorpresa.",
+          "en": "I put my foot in it and told her about the surprise."
+        },
+        {
+          "es": "¿Me echas una mano con la mudanza?",
+          "en": "Will you give me a hand with the move?"
+        },
+        {
+          "es": "Esta paella está riquísima.",
+          "en": "This paella is delicious."
+        }
+      ]
+    },
+    {
+      "heading": "Notes",
+      "body": [
+        "Register is about choosing words for the situation. Me equivoqué is neutral; metí la pata is colloquial and fits conversation better than a report.",
+        "These idioms are understood in most Spanish-speaking countries. For regional alternatives, see the slang section."
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "body": [
+        "Your friend tells you something unbelievable, then starts laughing. Te está... (tomando el pelo / echando una mano / metiendo la pata) Answer: tomando el pelo.",
+        "Which sentence means 'This paella is tasty'? (Esta paella es rica. / Esta paella está rica.) Answer: Esta paella está rica. Rico with estar means tasty; with ser it means rich.",
+        "Which is the colloquial way to say 'Me equivoqué'? (Metí la pata. / Me puse las pilas. / Estuve en las nubes.) Answer: Metí la pata.",
+        "Complete: Este coche cuesta un ojo de la ___. Answer: cara."
+      ]
+    }
+  ]
+}

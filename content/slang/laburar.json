@@ -1,0 +1,24 @@
+{
+  "id": "laburar",
+  "term": "laburar",
+  "part_of_speech": "verb",
+  "meaning_en": "To work. The noun laburo means 'job'.",
+  "countries": ["AR", "UY"],
+  "register": "informal",
+  "examples": [
+    {
+      "es": "Laburo de lunes a viernes.",
+      "en": "I work Monday to Friday."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/laburar",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

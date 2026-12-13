@@ -1,0 +1,24 @@
+{
+  "id": "zafacon",
+  "term": "zafacón",
+  "part_of_speech": "noun",
+  "meaning_en": "Trash can, garbage bin.",
+  "countries": ["PR", "DO"],
+  "register": "neutral",
+  "examples": [
+    {
+      "es": "Echa la botella en el zafacón.",
+      "en": "Throw the bottle in the trash can."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/zafacón",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

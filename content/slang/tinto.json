@@ -1,0 +1,24 @@
+{
+  "id": "tinto",
+  "term": "tinto",
+  "part_of_speech": "noun",
+  "meaning_en": "A cup of black coffee (not red wine).",
+  "countries": ["CO", "EC"],
+  "register": "neutral",
+  "examples": [
+    {
+      "es": "¿Te tomas un tinto conmigo?",
+      "en": "Will you have a coffee with me?"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/tinto",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": {
+    "native_speaker": false
+  }
+}

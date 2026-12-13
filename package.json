@@ -1,6 +1,7 @@
 {
   "name": "spanish-everywhere",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "description": "Learn Spanish at every level, plus sourced slang from each Spanish-speaking country.",
   "type": "module",
