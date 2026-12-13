@@ -84,5 +84,8 @@ export const deckDone = (deck) => deck.pos >= deck.order.length;
 export function matchesSlang(entry, query, country) {
   if (country && !entry.countries.includes(country)) return false;
   const q = foldText(query.trim());
-  return !q || foldText(`${entry.term} ${entry.meaning_en}`).includes(q);
+  if (!q) return true;
+  // Search the term, its meaning, and both sides of every example.
+  const examples = (entry.examples ?? []).map((ex) => `${ex.es} ${ex.en}`);
+  return foldText([entry.term, entry.meaning_en, ...examples].join(" ")).includes(q);
 }

@@ -126,3 +126,17 @@ test("previousCard stops at the first card", () => {
   assert.equal(previousCard(startDeck(3)).pos, 0);
   assert.equal(previousCard(markCard(startDeck(3), true)).pos, 0);
 });
+
+test("matchesSlang also searches both sides of the examples", () => {
+  const entry = {
+    term: "chido, chida",
+    meaning_en: "Cool.",
+    countries: ["MX"],
+    examples: [{ es: "El concierto estuvo muy chido.", en: "The concert was really great." }],
+  };
+  assert.equal(matchesSlang(entry, "concierto", undefined), true);
+  assert.equal(matchesSlang(entry, "concert", undefined), true);
+  assert.equal(matchesSlang(entry, "CONCIÉRTO", "MX"), true);
+  assert.equal(matchesSlang(entry, "concierto", "ES"), false);
+  assert.equal(matchesSlang(entry, "playa", undefined), false);
+});

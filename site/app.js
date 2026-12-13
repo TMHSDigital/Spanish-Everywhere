@@ -489,12 +489,21 @@ function practice(id) {
   ];
 }
 
-function slangCard(entry) {
+// One slang entry. In the list its heading links to the entry's own page
+// (#/word/<id>); on that page the heading is the page's h1.
+function slangCard(entry, { page = false } = {}) {
   const lang = countryLang(entry.countries[0]);
+  const term = es(entry.term);
   return h(
     "article",
     { class: "slang", id: `slang-${entry.id}` },
-    h("h2", {}, es(entry.term), " ", listenButton(entry.term.split(",")[0], lang)),
+    h(
+      page ? "h1" : "h2",
+      {},
+      page ? term : h("a", { href: `#/word/${entry.id}` }, term),
+      " ",
+      listenButton(entry.term.split(",")[0], lang),
+    ),
     h(
       "p",
       { class: "tags" },
@@ -532,7 +541,7 @@ function slangCard(entry) {
               i > 0 ? ", " : null,
               h(
                 "a",
-                { href: `#/slang#slang-${id}` },
+                { href: `#/word/${id}` },
                 other ? `${other.term} (${other.meaning_en.split(".")[0]})` : id,
               ),
             ];
@@ -559,7 +568,7 @@ function slang(code) {
   const search = h("input", {
     type: "search",
     id: "slang-search",
-    placeholder: "Search a word or meaning",
+    placeholder: "Search words, meanings and examples",
     autocomplete: "off",
   });
   const select = h(
@@ -608,6 +617,25 @@ function slang(code) {
       search,
     ),
     list,
+  ];
+}
+
+// The page for one slang entry: #/word/<id>, for sharing and "See also" links.
+function word(id) {
+  const entry = data.slang.find((s) => s.id === id);
+  if (!entry) return notFound();
+  return [
+    h(
+      "p",
+      { class: "crumbs" },
+      h("a", { href: "#/slang" }, "Slang"),
+      " / ",
+      entry.countries.map((code, i) => [
+        i > 0 ? ", " : null,
+        h("a", { href: `#/slang/${code}` }, countryName(code)),
+      ]),
+    ),
+    slangCard(entry, { page: true }),
   ];
 }
 
@@ -681,6 +709,7 @@ function route() {
     lesson: () => lesson(arg),
     practice: () => practice(arg),
     slang: () => slang(arg),
+    word: () => word(arg),
     about,
   };
   // Own keys only, so "#/constructor" or "#/__proto__" is not a page.
@@ -691,11 +720,20 @@ function route() {
       link.dataset.nav === page ||
       (page === "level" || page === "lesson" || page === "practice"
         ? link.dataset.nav === "levels"
-        : false);
+        : false) ||
+      (page === "word" && link.dataset.nav === "slang");
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  const title = main.querySelector("h1")?.textContent;
+  // The heading's text without any button in it (such as Listen).
+  const h1 = main.querySelector("h1");
+  const title = h1
+    ? [...h1.childNodes]
+        .filter((node) => node.nodeName !== "BUTTON")
+        .map((node) => node.textContent)
+        .join("")
+        .trim()
+    : undefined;
   document.title = title && page ? `${title} | Spanish Everywhere` : "Spanish Everywhere";
   // After navigating, put focus on the new heading so keyboard and screen
   // reader users land on the new page. Not on first load: that would
