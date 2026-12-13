@@ -103,10 +103,7 @@ Use a `table` for conjugations and other grids of Spanish forms, rather than wri
   "table": {
     "caption": "Presente de subjuntivo",
     "headers": ["", "hablar", "comer"],
-    "rows": [
-      ["yo", "hable", "coma"],
-      ["tú", "hables", "comas"]
-    ]
+    "rows": [["yo", "hable", "coma"], ["tú", "hables", "comas"]]
   }
 }
 ```
