@@ -7,7 +7,14 @@
 export function parseRoute(hash) {
   if (hash.length > 1 && !hash.startsWith("#/")) return { inPage: true, anchor: hash.slice(1) };
   const [path = "", anchor] = hash.replace(/^#/, "").split("#");
-  const [page, arg] = path.split("/").filter(Boolean).map(decodeURIComponent);
+  let parts;
+  try {
+    parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  } catch {
+    // A malformed escape such as "%E0": no page can match null.
+    return { page: null, arg: undefined, anchor };
+  }
+  const [page, arg] = parts;
   return { page, arg, anchor };
 }
 

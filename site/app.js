@@ -219,6 +219,18 @@ function practice(id) {
   const l = data.lessons.find((x) => x.id === id);
   if (!l) return notFound();
   const cards = lessonVocab(l);
+  if (cards.length === 0) {
+    return [
+      h("h1", {}, "Practice"),
+      h(
+        "p",
+        { class: "notice" },
+        "This lesson has no words to practise yet. ",
+        h("a", { href: `#/lesson/${l.id}` }, "Back to the lesson"),
+        ".",
+      ),
+    ];
+  }
   let index = 0;
   let revealed = false;
 
@@ -459,7 +471,8 @@ function route() {
     slang: () => slang(arg),
     about,
   };
-  const view = views[page] ?? notFound;
+  // Own keys only, so "#/constructor" or "#/__proto__" is not a page.
+  const view = Object.hasOwn(views, String(page)) ? views[page] : notFound;
   main.replaceChildren(...[view()].flat(Infinity).filter(Boolean));
   for (const link of document.querySelectorAll("[data-nav]")) {
     const active =

@@ -28,6 +28,16 @@ test("parseRoute decodes escaped path parts", () => {
   assert.equal(parseRoute("#/lesson/a%20b").arg, "a b");
 });
 
+test("parseRoute does not throw on a malformed escape", () => {
+  assert.deepEqual(parseRoute("#/lesson/%E0"), { page: null, arg: undefined, anchor: undefined });
+});
+
+test("parseRoute passes inherited property names through as plain page names", () => {
+  // app.js looks these up with Object.hasOwn, so they end up at "Page not found".
+  assert.equal(parseRoute("#/constructor").page, "constructor");
+  assert.equal(parseRoute("#/__proto__").page, "__proto__");
+});
+
 test("foldText ignores case and accents", () => {
   assert.equal(foldText("Chévere"), foldText("chevere"));
   assert.equal(foldText("ZAFACÓN"), "zafacon");
