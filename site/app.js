@@ -446,6 +446,7 @@ function notFound() {
 
 // The hash of the view on screen, so an in-page link can be undone.
 let shownHash;
+let firstRender = true;
 
 function route() {
   const target = parseRoute(location.hash);
@@ -485,6 +486,15 @@ function route() {
   }
   const title = main.querySelector("h1")?.textContent;
   document.title = title && page ? `${title} | Spanish Everywhere` : "Spanish Everywhere";
+  // After navigating, put focus on the new heading so keyboard and screen
+  // reader users land on the new page. Not on first load: that would
+  // steal focus from the browser.
+  const heading = main.querySelector("h1");
+  if (!firstRender && heading) {
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  }
+  firstRender = false;
   if (anchor) document.getElementById(anchor)?.scrollIntoView();
   else window.scrollTo(0, 0);
 }

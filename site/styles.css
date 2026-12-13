@@ -110,6 +110,11 @@ h1 {
   line-height: 1.2;
 }
 
+/* The app focuses the new heading after navigation; it is not a control. */
+main h1:focus {
+  outline: none;
+}
+
 .lede {
   font-size: 1.15rem;
 }
