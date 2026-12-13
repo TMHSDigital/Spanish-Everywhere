@@ -25,10 +25,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run validate
-      - run: npm test
-      - run: npm run build
-      - run: npm run check:site
+      # The same checks as CI and as contributors run locally: lint,
+      # validate, test, build and the site link check.
+      - run: npm run verify
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
