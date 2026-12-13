@@ -1,0 +1,133 @@
+{
+  "id": "forms-of-you",
+  "level": "A2",
+  "order": 3,
+  "title": "Tú, vos and usted: saying 'you' across the Spanish-speaking world",
+  "title_es": "Tú, vos y usted",
+  "summary": "How 'you' changes by country: tú or usted for one person, vosotros or ustedes for several, and the vos forms used every day in Argentina, Uruguay, Paraguay and much of Central America.",
+  "sections": [
+    {
+      "heading": "One person: tú or usted",
+      "body": [
+        "Tú is informal: friends, family, children, people your age in relaxed settings. Usted is polite: strangers, older people, customers, officials. When unsure, start with usted and switch if the other person uses tú with you.",
+        "The balance changes from place to place. In Colombia, Costa Rica and parts of Central America, many people use usted even with friends and family, as a sign of closeness as much as distance."
+      ],
+      "vocab": [
+        { "es": "¿Cómo estás?", "en": "How are you? (tú)" },
+        { "es": "¿Cómo está usted?", "en": "How are you? (usted)" },
+        { "es": "¿De dónde eres?", "en": "Where are you from? (tú)" },
+        { "es": "¿De dónde es usted?", "en": "Where are you from? (usted)" }
+      ]
+    },
+    {
+      "heading": "More than one person: vosotros or ustedes",
+      "body": [
+        "In the Americas, ustedes is the plural for everyone, friends and strangers alike. In most of Spain, vosotros is the informal plural and ustedes the polite one. The Canary Islands and parts of western Andalusia use ustedes for both, like the Americas."
+      ],
+      "table": {
+        "caption": "Plural: vosotros y ustedes",
+        "headers": ["", "hablar", "comer", "vivir"],
+        "rows": [
+          ["vosotros, vosotras", "habláis", "coméis", "vivís"],
+          ["ustedes", "hablan", "comen", "viven"]
+        ]
+      }
+    },
+    {
+      "heading": "Vos",
+      "body": [
+        "Vos is an informal 'you' for one person, used instead of tú. It is the everyday form in Argentina, Uruguay and Paraguay, and very common in Central America: Guatemala, Honduras, El Salvador, Nicaragua and Costa Rica. It is also heard regionally in Colombia, Venezuela, Bolivia and Ecuador.",
+        "In the present tense, most vos forms come from the infinitive: drop the -r, add -s, and stress the last vowel. Hablar gives hablás, comer gives comés, vivir gives vivís. Ser is irregular: vos sos.",
+        "Only the subject and the verb change. The other pronouns stay as with tú: te llamás, tu casa. After a preposition, use vos: con vos, para vos (not contigo).",
+        "Informal Chilean Spanish has its own verb forms with tú, such as ¿cómo estái? and ¿cachái?, which you will hear but are not covered here."
+      ],
+      "table": {
+        "caption": "Presente: tú y vos",
+        "headers": ["", "hablar", "comer", "vivir", "ser"],
+        "rows": [
+          ["tú", "hablas", "comes", "vives", "eres"],
+          ["vos", "hablás", "comés", "vivís", "sos"]
+        ]
+      }
+    },
+    {
+      "heading": "Telling someone to do something",
+      "body": [
+        "The vos command is the infinitive without its final -r, with the stress on the last vowel. It works even for verbs that are irregular with tú: ven becomes vení, and sal becomes salí."
+      ],
+      "table": {
+        "caption": "Imperativo: tú y vos",
+        "headers": ["", "hablar", "comer", "venir", "salir"],
+        "rows": [["tú", "habla", "come", "ven", "sal"], ["vos", "hablá", "comé", "vení", "salí"]]
+      }
+    },
+    {
+      "heading": "The same question in different places",
+      "examples": [
+        {
+          "es": "¿Vos sabés dónde queda la estación?",
+          "en": "Do you know where the station is? (Argentina)"
+        },
+        { "es": "Sos muy amable.", "en": "You're very kind. (vos)" },
+        { "es": "Vení, sentate acá.", "en": "Come and sit here. (vos)" },
+        { "es": "¿Vosotros venís a la fiesta?", "en": "Are you all coming to the party? (Spain)" },
+        {
+          "es": "¿Ustedes vienen a la fiesta?",
+          "en": "Are you all coming to the party? (the Americas)"
+        },
+        {
+          "es": "¿Usted quiere un tinto?",
+          "en": "Would you like a coffee? (Colombia, even among friends)"
+        }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "A friend in Buenos Aires asks: ¿De dónde ___?",
+          "options": ["sos", "eres", "es"],
+          "answer": 0,
+          "explanation": "With vos, ser becomes sos."
+        },
+        {
+          "type": "text",
+          "prompt": "Vos ___ (hablar) muy bien.",
+          "answers": ["hablás"]
+        },
+        {
+          "type": "text",
+          "prompt": "Vos ___ (comer) mucho.",
+          "answers": ["comés"]
+        },
+        {
+          "type": "choice",
+          "prompt": "In Mexico, to two friends: ¿___ vienen a la fiesta?",
+          "options": ["Vosotros", "Ustedes"],
+          "answer": 1,
+          "explanation": "In the Americas, ustedes is the plural for everyone."
+        },
+        {
+          "type": "choice",
+          "prompt": "In Madrid, to two friends: ¿Vosotros ___ a la fiesta?",
+          "options": ["venís", "vienen"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "The vos command for venir (come):",
+          "options": ["ven", "vení", "venid"],
+          "answer": 1,
+          "explanation": "Drop the -r and stress the last vowel: vení. Venid is the vosotros command."
+        },
+        {
+          "type": "choice",
+          "prompt": "'With you' when you use vos:",
+          "options": ["contigo", "con vos"],
+          "answer": 1
+        }
+      ]
+    }
+  ]
+}

@@ -35,13 +35,16 @@ test("a fill-in exercise naming a verb in a lesson table expects the right form"
     const tables = lesson.sections.map((s) => s.table).filter(Boolean);
     for (const ex of exercisesOf(lesson)) {
       const verb = ex.type === "text" ? ex.prompt.match(/\(([a-záéíóúñ]+)\)/)?.[1] : undefined;
-      const table = tables.find((t) => t.headers.includes(verb));
-      if (!table) continue;
-      const column = table.headers.indexOf(verb);
       // When the prompt starts with a subject ("Tú ___ (comer)"), the answer
       // must be that person's form; otherwise any form of the verb will do.
+      // Prefer a table that has both the verb and that person.
       const subject = ex.prompt.split(/\s/)[0].toLocaleLowerCase("es");
-      const row = table.rows.find((r) => r[0].split(/,\s*/).includes(subject));
+      const personRow = (t) => t.rows.find((r) => r[0].split(/,\s*/).includes(subject));
+      const withVerb = tables.filter((t) => t.headers.includes(verb));
+      const table = withVerb.find(personRow) ?? withVerb[0];
+      if (!table) continue;
+      const column = table.headers.indexOf(verb);
+      const row = personRow(table);
       const allowed = row ? [row[column]] : table.rows.map((r) => r[column]);
       if (row) byPerson++;
       assert.ok(
@@ -62,5 +65,49 @@ test("every typed answer a lesson lists is accepted as right", () => {
         assert.equal(checkAnswer(answer, ex.answers), "right", `${lesson.id}: ${answer}`);
       }
     }
+  }
+});
+
+// The rule the forms-of-you lesson teaches: vos forms come from the
+// infinitive, so the table can be checked against the rule itself.
+const STRESS = { a: "á", e: "é", i: "í" };
+const vosPresent = (inf) => `${inf.slice(0, -2)}${STRESS[inf.at(-2)]}s`;
+const vosCommand = (inf) => `${inf.slice(0, -2)}${STRESS[inf.at(-2)]}`;
+
+function tableByCaption(lesson, caption) {
+  return lesson.sections.map((s) => s.table).find((t) => t?.caption === caption);
+}
+function formsFor(table, person) {
+  const row = table.rows.find((r) => r[0] === person);
+  return Object.fromEntries(table.headers.slice(1).map((verb, i) => [verb, row[i + 1]]));
+}
+
+test("the forms-of-you lesson sits in A2, after the preterite", () => {
+  const a2 = lessons.filter((l) => l.level === "A2").map((l) => l.id);
+  assert.deepEqual(a2, ["ser-vs-estar", "preterite", "forms-of-you"]);
+});
+
+test("its vos present forms follow the rule it teaches, with sos for ser", () => {
+  const vos = formsFor(tableByCaption(byId("forms-of-you"), "Presente: tú y vos"), "vos");
+  for (const [verb, form] of Object.entries(vos)) {
+    assert.equal(form, verb === "ser" ? "sos" : vosPresent(verb), verb);
+  }
+});
+
+test("its vos commands follow the rule it teaches", () => {
+  const vos = formsFor(tableByCaption(byId("forms-of-you"), "Imperativo: tú y vos"), "vos");
+  for (const [verb, form] of Object.entries(vos)) assert.equal(form, vosCommand(verb), verb);
+});
+
+test("its tú and plural forms match the present-tense lesson", () => {
+  const regular = tableByCaption(byId("present-regular"), "Presente: verbos regulares");
+  const lookup = (person, verb) =>
+    regular.rows.find((r) => r[0] === person)[regular.headers.indexOf(verb)];
+  const tu = formsFor(tableByCaption(byId("forms-of-you"), "Presente: tú y vos"), "tú");
+  for (const verb of ["hablar", "comer", "vivir"]) assert.equal(tu[verb], lookup("tú", verb), verb);
+  const plural = tableByCaption(byId("forms-of-you"), "Plural: vosotros y ustedes");
+  for (const verb of ["hablar", "comer", "vivir"]) {
+    assert.equal(formsFor(plural, "ustedes")[verb], lookup("ellos, ellas, ustedes", verb));
+    assert.equal(formsFor(plural, "vosotros, vosotras")[verb], lookup("vosotros, vosotras", verb));
   }
 });
