@@ -1,0 +1,104 @@
+{
+  "id": "register",
+  "level": "C1",
+  "order": 2,
+  "title": "Register: from conversation to formal writing",
+  "title_es": "El registro: del habla a la escritura formal",
+  "summary": "Write a formal email or letter: the words, connectors and polite structures that replace everyday ones, and how to open and close.",
+  "sections": [
+    {
+      "heading": "Everyday words and their formal versions",
+      "body": [
+        "Formal Spanish prefers longer, more precise verbs and connectors. The everyday words are not wrong, but in a letter, a report or an application they sound too casual."
+      ],
+      "table": {
+        "caption": "Del habla a la escritura",
+        "headers": ["habla", "escritura formal"],
+        "rows": [
+          ["empezar", "iniciar, comenzar"],
+          ["pedir", "solicitar"],
+          ["decir", "señalar, afirmar"],
+          ["conseguir", "obtener"],
+          ["arreglar", "solucionar, resolver"],
+          ["pero", "sin embargo, no obstante"],
+          ["porque", "ya que, dado que"],
+          ["también", "asimismo"],
+          ["sobre", "acerca de, en relación con"]
+        ]
+      }
+    },
+    {
+      "heading": "Polite structures",
+      "body": [
+        "Formal writing uses usted and softens requests with the conditional: Le agradecería que... ('I would be grateful if you...') takes the imperfect subjunctive. It also prefers nouns to verbs: Tras su llegada rather than Cuando llegó."
+      ]
+    },
+    {
+      "heading": "Opening and closing",
+      "vocab": [
+        {
+          "es": "Estimado señor, Estimada señora:",
+          "en": "Dear Sir, Dear Madam,",
+          "note": "Spanish uses a colon after the greeting."
+        },
+        { "es": "Le escribo para...", "en": "I am writing to..." },
+        { "es": "Quedo a la espera de su respuesta.", "en": "I look forward to your reply." },
+        { "es": "Atentamente,", "en": "Yours sincerely, / Kind regards," },
+        { "es": "Un abrazo,", "en": "Best wishes, (informal: 'a hug')" }
+      ]
+    },
+    {
+      "heading": "The same request, two ways",
+      "examples": [
+        {
+          "es": "Te escribo para preguntarte por el curso.",
+          "en": "I'm writing to ask you about the course. (informal)"
+        },
+        {
+          "es": "Le escribo para solicitar información acerca del curso.",
+          "en": "I am writing to request information about the course. (formal)"
+        },
+        { "es": "¿Me mandas el formulario?", "en": "Can you send me the form? (informal)" },
+        {
+          "es": "Le agradecería que me enviara el formulario.",
+          "en": "I would be grateful if you could send me the form. (formal)"
+        }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Formal: Le escribo para ___ información.",
+          "options": ["pedir", "solicitar"],
+          "answer": 1
+        },
+        {
+          "type": "choice",
+          "prompt": "Which closes a formal email?",
+          "options": ["Atentamente,", "Un abrazo,", "Besos,"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "A formal alternative to pero:",
+          "options": ["sin embargo", "o sea"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "Le agradecería que me ___ el documento.",
+          "options": ["enviara", "envía"],
+          "answer": 0,
+          "explanation": "Le agradecería que takes the imperfect subjunctive."
+        },
+        {
+          "type": "text",
+          "prompt": "The formal word for conseguir: ___",
+          "answers": ["obtener"]
+        }
+      ]
+    }
+  ]
+}

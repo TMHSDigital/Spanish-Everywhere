@@ -1,0 +1,100 @@
+{
+  "id": "pronunciation-by-region",
+  "level": "C2",
+  "order": 2,
+  "title": "Hearing where someone is from: pronunciation by region",
+  "title_es": "La pronunciación según la región",
+  "summary": "The sounds that tell Spanish speakers apart: seseo and distinción, yeísmo and the 'sh' of the River Plate, the aspirated s, and more.",
+  "sections": [
+    {
+      "heading": "The main differences",
+      "body": [
+        "None of these is more correct than another: each is the standard where it is spoken. Recognising them makes it much easier to follow speakers from different countries."
+      ],
+      "table": {
+        "caption": "Rasgos por región",
+        "headers": ["rasgo", "dónde", "ejemplo"],
+        "rows": [
+          ["seseo", "América, Canarias y partes de Andalucía", "caza suena como casa"],
+          ["distinción", "la mayor parte de España", "caza y casa suenan distinto"],
+          ["yeísmo", "casi todo el mundo hispanohablante", "pollo suena como poyo"],
+          ["sheísmo, zheísmo", "Argentina y Uruguay", "yo suena como «sho»"],
+          [
+            "s aspirada",
+            "el Caribe, Andalucía, Canarias, Chile y otras zonas",
+            "estás suena como «ehtáh»"
+          ],
+          ["r como l", "Puerto Rico y otras zonas del Caribe", "puerta suena como «puelta»"]
+        ]
+      }
+    },
+    {
+      "heading": "Seseo and distinción",
+      "body": [
+        "In most of Spain, z, and c before e or i, sound like the 'th' in English 'think', so caza ('hunt') and casa ('house') sound different. In the Americas, the Canary Islands and parts of Andalusia, they sound like s, and the two words are pronounced the same. This is not a lisp: it is the standard pronunciation of central and northern Spain."
+      ],
+      "vocab": [
+        { "es": "casa, caza", "en": "house, hunt" },
+        { "es": "cocer, coser", "en": "to cook, to sew" },
+        { "es": "cerveza", "en": "beer" }
+      ]
+    },
+    {
+      "heading": "Ll and y",
+      "body": [
+        "Almost everywhere, ll and y sound the same: this is yeísmo. In Argentina and Uruguay, both sound like the 'sh' in 'show' or the 's' in 'measure': calle sounds like 'cashe' and yo like 'sho'. A few areas, including parts of the Andes and Paraguay, still keep a separate sound for ll."
+      ],
+      "vocab": [
+        { "es": "calle", "en": "street" },
+        { "es": "llover", "en": "to rain" },
+        { "es": "pollo, poyo", "en": "chicken, stone bench" }
+      ]
+    },
+    {
+      "heading": "S, j and r",
+      "body": [
+        "In the Caribbean, Andalusia, the Canary Islands, Chile, much of Argentina and other coastal areas, an s at the end of a syllable often becomes a soft h or disappears: ¿Cómo estás? sounds like '¿cómo ehtáh?'. Central Mexico and much of the Andes keep a clear s.",
+        "The j is a strong, rough sound in Spain; in the Caribbean, Central America and Colombia it is often a soft h, as in English 'hat'.",
+        "In Puerto Rico and other parts of the Caribbean, an r at the end of a syllable can sound like l: puerta becomes 'puelta'."
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "In Buenos Aires, calle usually sounds like:",
+          "options": ["'caye'", "'cashe'", "'calye'"],
+          "answer": 1,
+          "explanation": "In Argentina and Uruguay, ll and y sound like 'sh' or 'zh'."
+        },
+        {
+          "type": "choice",
+          "prompt": "In Madrid, the c in cerveza sounds like:",
+          "options": ["an s", "the 'th' in 'think'"],
+          "answer": 1,
+          "explanation": "This is distinción, standard in most of Spain."
+        },
+        {
+          "type": "choice",
+          "prompt": "Where do casa and caza sound the same?",
+          "options": ["Most of Spain", "Mexico"],
+          "answer": 1,
+          "explanation": "Seseo: the Americas, the Canary Islands and parts of Andalusia."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Cómo estás? heard as '¿cómo ehtáh?' is typical of:",
+          "options": ["the Caribbean", "central Mexico"],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "Yeísmo means:",
+          "options": ["ll and y sound the same", "s sounds like h"],
+          "answer": 0
+        }
+      ]
+    }
+  ]
+}

@@ -252,3 +252,31 @@ test("in the se passive table, the plural verb is the singular plus -n", () => {
     assert.equal(verb(plural), `${verb(singular)}n`, singular);
   }
 });
+
+// --- C1 and C2 ----------------------------------------------------------------
+
+test("C1 and C2 each gain a second lesson", () => {
+  const ids = (level) => lessons.filter((l) => l.level === level).map((l) => l.id);
+  assert.deepEqual(ids("C1"), ["connectors", "register"]);
+  assert.deepEqual(ids("C2"), ["idioms-and-nuance", "pronunciation-by-region"]);
+});
+
+test("every formal word in the register table differs from the everyday one", () => {
+  const table = tableByCaption(byId("register"), "Del habla a la escritura");
+  for (const [spoken, formal] of table.rows) {
+    assert.ok(!formal.split(/,\s*/).includes(spoken), spoken);
+  }
+  // The fill-in exercise's answer comes from this table.
+  const fill = exercisesOf(byId("register")).find((e) => e.type === "text");
+  const conseguir = table.rows.find((r) => r[0] === "conseguir")[1].split(/,\s*/);
+  assert.ok(fill.answers.every((a) => conseguir.includes(a)));
+});
+
+test("the pronunciation table places each feature in the right region", () => {
+  const table = tableByCaption(byId("pronunciation-by-region"), "Rasgos por región");
+  const where = (feature) => table.rows.find((r) => r[0] === feature)[1];
+  assert.match(where("seseo"), /América/);
+  assert.match(where("distinción"), /España/);
+  assert.match(where("sheísmo, zheísmo"), /Argentina y Uruguay/);
+  assert.equal(new Set(table.rows.map((r) => r[0])).size, table.rows.length);
+});
