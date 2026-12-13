@@ -1,0 +1,50 @@
+name: Suggest slang
+description: Suggest a word or phrase used in a Spanish-speaking country.
+title: "Slang: "
+labels: ["slang", "needs-native-review"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Word or phrase
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What it means, in your own words
+    validations:
+      required: true
+  - type: input
+    id: countries
+    attributes:
+      label: Countries where it is used
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: An example sentence or two, with English
+    validations:
+      required: true
+  - type: dropdown
+    id: register
+    attributes:
+      label: Register
+      options:
+        - neutral
+        - informal
+        - vulgar
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Published source
+      description: Every slang entry needs one, such as a dictionary link. Forum posts and AI answers do not count.
+  - type: checkboxes
+    id: native
+    attributes:
+      label: Native speaker
+      options:
+        - label: I am a native speaker from one of the countries above.

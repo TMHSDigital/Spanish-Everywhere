@@ -1,0 +1,20 @@
+{
+  "id": "chido",
+  "term": "chido, chida",
+  "part_of_speech": "adjective",
+  "meaning_en": "Cool, great, really good. Also used for something nice-looking.",
+  "countries": ["MX"],
+  "register": "informal",
+  "examples": [
+    { "es": "¡Qué chida está tu playera!", "en": "Your T-shirt is so cool!" },
+    { "es": "El concierto estuvo muy chido.", "en": "The concert was really great." }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/chido",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": { "native_speaker": false }
+}

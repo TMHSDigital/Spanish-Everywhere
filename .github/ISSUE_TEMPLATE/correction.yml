@@ -1,0 +1,28 @@
+name: Correction
+description: Something in a lesson or slang entry is wrong or incomplete.
+title: "Correction: "
+labels: ["correction"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which lesson or word?
+      description: The word, or a link to the lesson or entry.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Which country do you speak for?
+      description: Optional, but it helps us know where usage differs.
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A dictionary or other published reference, if you have one.

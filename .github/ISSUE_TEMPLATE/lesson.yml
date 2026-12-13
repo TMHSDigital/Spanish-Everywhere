@@ -1,0 +1,18 @@
+name: Lesson idea
+description: Suggest a lesson or a topic that is missing.
+title: "Lesson: "
+labels: ["lesson"]
+body:
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options: [A1, A2, B1, B2, C1, C2, "Not sure"]
+    validations:
+      required: true
+  - type: textarea
+    id: topic
+    attributes:
+      label: What should the lesson teach?
+    validations:
+      required: true

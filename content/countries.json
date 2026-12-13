@@ -1,0 +1,23 @@
+[
+  { "code": "AR", "name": "Argentina", "group": "Southern Cone", "speech_lang": "es-AR" },
+  { "code": "BO", "name": "Bolivia", "group": "Andes", "speech_lang": "es-BO" },
+  { "code": "CL", "name": "Chile", "group": "Southern Cone", "speech_lang": "es-CL" },
+  { "code": "CO", "name": "Colombia", "group": "Andes", "speech_lang": "es-CO" },
+  { "code": "CR", "name": "Costa Rica", "group": "Central America", "speech_lang": "es-CR" },
+  { "code": "CU", "name": "Cuba", "group": "Caribbean", "speech_lang": "es-CU" },
+  { "code": "DO", "name": "Dominican Republic", "group": "Caribbean", "speech_lang": "es-DO" },
+  { "code": "EC", "name": "Ecuador", "group": "Andes", "speech_lang": "es-EC" },
+  { "code": "SV", "name": "El Salvador", "group": "Central America", "speech_lang": "es-SV" },
+  { "code": "GQ", "name": "Equatorial Guinea", "group": "Africa", "speech_lang": "es-GQ" },
+  { "code": "GT", "name": "Guatemala", "group": "Central America", "speech_lang": "es-GT" },
+  { "code": "HN", "name": "Honduras", "group": "Central America", "speech_lang": "es-HN" },
+  { "code": "MX", "name": "Mexico", "group": "North America", "speech_lang": "es-MX" },
+  { "code": "NI", "name": "Nicaragua", "group": "Central America", "speech_lang": "es-NI" },
+  { "code": "PA", "name": "Panama", "group": "Central America", "speech_lang": "es-PA" },
+  { "code": "PY", "name": "Paraguay", "group": "Southern Cone", "speech_lang": "es-PY" },
+  { "code": "PE", "name": "Peru", "group": "Andes", "speech_lang": "es-PE" },
+  { "code": "PR", "name": "Puerto Rico", "group": "Caribbean", "speech_lang": "es-PR" },
+  { "code": "ES", "name": "Spain", "group": "Europe", "speech_lang": "es-ES" },
+  { "code": "UY", "name": "Uruguay", "group": "Southern Cone", "speech_lang": "es-UY" },
+  { "code": "VE", "name": "Venezuela", "group": "Andes", "speech_lang": "es-VE" }
+]

@@ -1,0 +1,52 @@
+{
+  "id": "ser-vs-estar",
+  "level": "A2",
+  "order": 1,
+  "title": "Ser and estar",
+  "title_es": "Ser y estar",
+  "summary": "Two verbs for \"to be\", and how to choose between them.",
+  "sections": [
+    {
+      "heading": "The short version",
+      "body": [
+        "Use ser for what something is: identity, origin, profession, time, and lasting characteristics.",
+        "Use estar for where something is and how it is right now: location, feelings, and temporary states."
+      ]
+    },
+    {
+      "heading": "Present tense",
+      "vocab": [
+        { "es": "yo soy / yo estoy", "en": "I am" },
+        { "es": "tú eres / tú estás", "en": "you are (informal)" },
+        { "es": "él, ella, usted es / está", "en": "he, she is; you are (formal)" },
+        { "es": "nosotros somos / estamos", "en": "we are" },
+        {
+          "es": "vosotros sois / estáis",
+          "en": "you all are",
+          "note": "Used in most of Spain. Latin America uses ustedes for all \"you all\"."
+        },
+        { "es": "ellos, ellas, ustedes son / están", "en": "they are; you all are" }
+      ]
+    },
+    {
+      "heading": "Side by side",
+      "examples": [
+        { "es": "Soy de México.", "en": "I'm from Mexico. (origin: ser)" },
+        { "es": "Estoy en México.", "en": "I'm in Mexico. (location: estar)" },
+        { "es": "Ella es profesora.", "en": "She is a teacher. (profession: ser)" },
+        { "es": "Ella está cansada.", "en": "She is tired. (temporary state: estar)" },
+        { "es": "Son las tres.", "en": "It's three o'clock. (time: ser)" }
+      ]
+    },
+    {
+      "heading": "Same adjective, different meaning",
+      "body": ["Some adjectives change meaning with the verb."],
+      "examples": [
+        { "es": "Es aburrido.", "en": "He is boring." },
+        { "es": "Está aburrido.", "en": "He is bored." },
+        { "es": "Es listo.", "en": "He is clever." },
+        { "es": "Está listo.", "en": "He is ready." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "guay",
+  "term": "guay",
+  "part_of_speech": "adjective, adverb",
+  "meaning_en": "Great, cool; as an adverb, really well.",
+  "countries": ["ES"],
+  "register": "informal",
+  "examples": [
+    { "es": "¡Qué guay!", "en": "How cool!" },
+    { "es": "La película es muy guay.", "en": "The film is really good." }
+  ],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/guay",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": { "native_speaker": false }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "che",
+  "term": "che",
+  "part_of_speech": "interjection",
+  "meaning_en": "Hey. Used to call someone, get their attention, or show surprise. Also heard in Valencia, Spain.",
+  "countries": ["AR", "BO", "PY", "UY"],
+  "register": "informal",
+  "examples": [{ "es": "Che, ¿venís a comer?", "en": "Hey, are you coming to eat?" }],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/che",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": { "native_speaker": false }
+}

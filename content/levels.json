@@ -1,0 +1,28 @@
+[
+  {
+    "id": "A1",
+    "name": "Beginner",
+    "summary": "First words: greetings, numbers, introducing yourself."
+  },
+  {
+    "id": "A2",
+    "name": "Elementary",
+    "summary": "Everyday situations: describing people and places, simple past."
+  },
+  {
+    "id": "B1",
+    "name": "Intermediate",
+    "summary": "Getting by on your own: opinions, plans, stories."
+  },
+  {
+    "id": "B2",
+    "name": "Upper intermediate",
+    "summary": "Fluent conversation on most topics, the subjunctive in use."
+  },
+  { "id": "C1", "name": "Advanced", "summary": "Nuance, register, idioms and complex texts." },
+  {
+    "id": "C2",
+    "name": "Proficient",
+    "summary": "Near-native precision across styles and regions."
+  }
+]

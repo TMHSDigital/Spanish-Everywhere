@@ -1,0 +1,18 @@
+{
+  "id": "guagua-baby",
+  "term": "guagua",
+  "part_of_speech": "noun",
+  "meaning_en": "Baby, a child who is still nursing. From Quechua. In the Caribbean the same word means bus.",
+  "countries": ["AR", "BO", "CL", "CO", "EC", "PE"],
+  "register": "neutral",
+  "examples": [{ "es": "La guagua está durmiendo.", "en": "The baby is sleeping." }],
+  "see_also": ["guagua-bus"],
+  "sources": [
+    {
+      "name": "Diccionario de la lengua española (RAE and ASALE)",
+      "url": "https://dle.rae.es/guagua",
+      "checked": "2026-12-13"
+    }
+  ],
+  "review": { "native_speaker": false }
+}

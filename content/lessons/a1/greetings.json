@@ -1,0 +1,70 @@
+{
+  "id": "greetings",
+  "level": "A1",
+  "order": 1,
+  "title": "Greetings and introductions",
+  "title_es": "Saludos y presentaciones",
+  "summary": "Say hello, ask someone's name, and say goodbye.",
+  "sections": [
+    {
+      "heading": "Saying hello",
+      "body": [
+        "\"Hola\" works any time of day, with anyone. The h is silent.",
+        "The time-of-day greetings are a little more polite: buenos días in the morning, buenas tardes in the afternoon, and buenas noches in the evening and at night."
+      ],
+      "vocab": [
+        { "es": "hola", "en": "hello, hi" },
+        { "es": "buenos días", "en": "good morning" },
+        { "es": "buenas tardes", "en": "good afternoon" },
+        { "es": "buenas noches", "en": "good evening, good night" }
+      ]
+    },
+    {
+      "heading": "Names",
+      "body": [
+        "Use tú with friends, family and people your age, and usted with people you should be formal with. The question changes to match."
+      ],
+      "vocab": [
+        { "es": "¿Cómo te llamas?", "en": "What's your name? (informal)" },
+        { "es": "¿Cómo se llama usted?", "en": "What's your name? (formal)" },
+        { "es": "Me llamo Ana.", "en": "My name is Ana." },
+        { "es": "Mucho gusto.", "en": "Nice to meet you." },
+        {
+          "es": "Encantado. / Encantada.",
+          "en": "Pleased to meet you.",
+          "note": "Encantado if you are a man, encantada if you are a woman."
+        }
+      ]
+    },
+    {
+      "heading": "How are you?",
+      "vocab": [
+        { "es": "¿Cómo estás?", "en": "How are you? (informal)" },
+        { "es": "¿Cómo está usted?", "en": "How are you? (formal)" },
+        { "es": "Bien, gracias. ¿Y tú?", "en": "Fine, thanks. And you?" },
+        { "es": "Más o menos.", "en": "So-so." }
+      ]
+    },
+    {
+      "heading": "Saying goodbye",
+      "vocab": [
+        { "es": "adiós", "en": "goodbye" },
+        { "es": "hasta luego", "en": "see you later" },
+        { "es": "hasta mañana", "en": "see you tomorrow" },
+        {
+          "es": "chao",
+          "en": "bye",
+          "note": "Informal. Also spelled chau in Argentina and Uruguay."
+        }
+      ]
+    },
+    {
+      "heading": "Putting it together",
+      "examples": [
+        { "es": "Hola, ¿cómo te llamas?", "en": "Hi, what's your name?" },
+        { "es": "Me llamo Luis. ¿Y tú?", "en": "My name is Luis. And you?" },
+        { "es": "Me llamo Ana. Mucho gusto.", "en": "My name is Ana. Nice to meet you." }
+      ]
+    }
+  ]
+}

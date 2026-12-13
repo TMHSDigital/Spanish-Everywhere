@@ -1,0 +1,23 @@
+{
+  "name": "spanish-everywhere",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learn Spanish at every level, plus sourced slang from each Spanish-speaking country.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "check:site": "node scripts/check-site.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "lint": "biome ci .",
+    "format": "biome check --write .",
+    "verify": "npm run lint && npm run validate && npm test && npm run build && npm run check:site"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11"
+  }
+}

@@ -1,1 +1,60 @@
-# Spanish-Everywhere
+# Spanish Everywhere
+
+Learn Spanish at every level, plus the everyday words that change from country to country.
+
+**Live site:** https://tmhsdigital.github.io/Spanish-Everywhere/
+
+[![CI](https://github.com/TMHSDigital/Spanish-Everywhere/actions/workflows/ci.yml/badge.svg)](https://github.com/TMHSDigital/Spanish-Everywhere/actions/workflows/ci.yml)
+[![Deploy](https://github.com/TMHSDigital/Spanish-Everywhere/actions/workflows/pages.yml/badge.svg)](https://github.com/TMHSDigital/Spanish-Everywhere/actions/workflows/pages.yml)
+
+## What it is
+
+- **Lessons by level.** Short lessons grouped by CEFR level (A1 to C2), each with vocabulary, examples, and a flashcard practice mode.
+- **Slang by country.** Everyday words from each of the 21 Spanish-speaking countries. Every entry lists the countries where it is used, gives real examples, and cites a published source.
+- **Honest about accuracy.** Slang is hard to get right from a search engine. Each entry shows whether a native speaker has reviewed it, and native speakers can correct anything through a pull request.
+
+This is an early starter: the structure is in place and the content is just beginning. Contributions are welcome.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 22 or newer.
+
+```sh
+npm install
+npm run build
+npm run serve
+```
+
+Then open http://127.0.0.1:8080. After you edit content, run `npm run build` again.
+
+| Command              | What it does                                      |
+| -------------------- | ------------------------------------------------- |
+| `npm run validate`   | Checks every content file against the rules       |
+| `npm test`           | Runs the unit tests                               |
+| `npm run lint`       | Lint and format check (Biome)                     |
+| `npm run build`      | Validates content and writes the site to `_site/` |
+| `npm run check:site` | Checks the built site for broken local links      |
+| `npm run verify`     | All of the above, in the same order as CI         |
+
+## How it is organised
+
+```
+content/
+  levels.json          CEFR levels A1 to C2
+  countries.json       The 21 Spanish-speaking countries
+  lessons/a1/*.json    One file per lesson, in the folder for its level
+  slang/*.json         One file per slang entry
+site/                  The web app: plain HTML, CSS and JavaScript, no framework
+scripts/               Validation, build, local preview
+test/                  Unit tests for the content rules
+```
+
+The site is static. `npm run build` copies `site/` to `_site/` and bundles the content into `_site/data/*.json`, which the app loads in the browser. GitHub Pages serves `_site/` on every push to `main`.
+
+## Contributing
+
+Corrections from native speakers are the most valuable thing this project can get. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a lesson, add or correct a slang entry, and the source rule every slang entry must follow.
+
+## Licence
+
+Not yet chosen. Until a licence is added, all rights are reserved by the copyright holder.

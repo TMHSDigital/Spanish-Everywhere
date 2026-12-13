@@ -1,0 +1,493 @@
+// Spanish Everywhere: a small hash-routed app over the JSON in data/.
+// Every piece of content is set with textContent, never innerHTML, so text
+// from a contribution can never run as code.
+
+const main = document.getElementById("main");
+const data = {};
+
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === undefined || value === false) continue;
+    if (key === "class") el.className = value;
+    else if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+    else el.setAttribute(key, value === true ? "" : value);
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    el.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return el;
+}
+
+const es = (text) => h("span", { lang: "es" }, text);
+
+function speak(text, lang = "es-ES") {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang;
+  const voices = window.speechSynthesis.getVoices();
+  utterance.voice =
+    voices.find((v) => v.lang === lang) ?? voices.find((v) => v.lang.startsWith("es")) ?? null;
+  window.speechSynthesis.speak(utterance);
+}
+
+function listenButton(text, lang) {
+  if (!("speechSynthesis" in window)) return null;
+  return h(
+    "button",
+    {
+      type: "button",
+      class: "listen",
+      "aria-label": `Listen: ${text}`,
+      title: "Listen",
+      onclick: () => speak(text, lang),
+    },
+    "Listen",
+  );
+}
+
+const countryName = (code) => data.countries.find((c) => c.code === code)?.name ?? code;
+const countryLang = (code) => data.countries.find((c) => c.code === code)?.speech_lang ?? "es-ES";
+
+function pairTable(pairs, { lang } = {}) {
+  return h(
+    "table",
+    { class: "pairs" },
+    h(
+      "thead",
+      {},
+      h("tr", {}, h("th", { scope: "col" }, "Spanish"), h("th", { scope: "col" }, "English")),
+    ),
+    h(
+      "tbody",
+      {},
+      pairs.map((p) =>
+        h(
+          "tr",
+          {},
+          h("td", {}, es(p.es), " ", listenButton(p.es, lang)),
+          h("td", {}, p.en, p.note ? h("div", { class: "note" }, p.note) : null),
+        ),
+      ),
+    ),
+  );
+}
+
+// Views
+
+function home() {
+  return [
+    h("h1", {}, "Learn Spanish, everywhere it is spoken"),
+    h(
+      "p",
+      { class: "lede" },
+      "Lessons for every level, plus the everyday words that change from country to country.",
+    ),
+    h(
+      "div",
+      { class: "cards" },
+      h(
+        "a",
+        { class: "card", href: "#/levels" },
+        h("h2", {}, "Lessons by level"),
+        h("p", {}, `${data.lessons.length} lessons so far, from A1 to C2.`),
+      ),
+      h(
+        "a",
+        { class: "card", href: "#/slang" },
+        h("h2", {}, "Slang by country"),
+        h(
+          "p",
+          {},
+          `${data.slang.length} entries across ${new Set(data.slang.flatMap((s) => s.countries)).size} countries, each with a source.`,
+        ),
+      ),
+    ),
+    h(
+      "p",
+      { class: "notice" },
+      "Slang changes fast and varies even inside a country. Every entry cites a published source and shows whether a native speaker has reviewed it yet.",
+    ),
+  ];
+}
+
+function levels() {
+  return [
+    h("h1", {}, "Lessons by level"),
+    h(
+      "p",
+      { class: "muted" },
+      "Levels follow the Common European Framework of Reference (CEFR), from A1 to C2.",
+    ),
+    h(
+      "ul",
+      { class: "levels" },
+      data.levels.map((level) => {
+        const count = data.lessons.filter((l) => l.level === level.id).length;
+        return h(
+          "li",
+          {},
+          h(
+            "a",
+            { href: `#/level/${level.id}` },
+            h("strong", {}, `${level.id} ${level.name}`),
+            h("span", { class: "muted" }, count === 1 ? "1 lesson" : `${count} lessons`),
+          ),
+          h("p", {}, level.summary),
+        );
+      }),
+    ),
+  ];
+}
+
+function level(id) {
+  const lvl = data.levels.find((l) => l.id === id);
+  if (!lvl) return notFound();
+  const lessons = data.lessons.filter((l) => l.level === id);
+  return [
+    h("p", { class: "crumbs" }, h("a", { href: "#/levels" }, "Lessons"), " / ", lvl.id),
+    h("h1", {}, `${lvl.id} ${lvl.name}`),
+    h("p", {}, lvl.summary),
+    lessons.length === 0
+      ? h(
+          "p",
+          { class: "notice" },
+          "No lessons at this level yet. ",
+          h(
+            "a",
+            { href: "https://github.com/TMHSDigital/Spanish-Everywhere/blob/main/CONTRIBUTING.md" },
+            "Help write one",
+          ),
+          ".",
+        )
+      : h(
+          "ol",
+          { class: "lessons" },
+          lessons.map((l) =>
+            h(
+              "li",
+              {},
+              h("a", { href: `#/lesson/${l.id}` }, l.title),
+              l.title_es ? h("span", { class: "muted" }, " ", es(l.title_es)) : null,
+              h("p", {}, l.summary),
+            ),
+          ),
+        ),
+  ];
+}
+
+function lessonVocab(lesson) {
+  return lesson.sections.flatMap((s) => [...(s.vocab ?? []), ...(s.examples ?? [])]);
+}
+
+function lesson(id) {
+  const l = data.lessons.find((x) => x.id === id);
+  if (!l) return notFound();
+  const hasCards = lessonVocab(l).length > 0;
+  return [
+    h(
+      "p",
+      { class: "crumbs" },
+      h("a", { href: "#/levels" }, "Lessons"),
+      " / ",
+      h("a", { href: `#/level/${l.level}` }, l.level),
+    ),
+    h("h1", {}, l.title),
+    l.title_es ? h("p", { class: "subtitle" }, es(l.title_es)) : null,
+    h("p", { class: "lede" }, l.summary),
+    l.sections.map((s) =>
+      h(
+        "section",
+        {},
+        h("h2", {}, s.heading),
+        (s.body ?? []).map((p) => h("p", {}, p)),
+        s.vocab ? pairTable(s.vocab) : null,
+        s.examples ? pairTable(s.examples) : null,
+      ),
+    ),
+    hasCards
+      ? h("p", {}, h("a", { class: "button", href: `#/practice/${l.id}` }, "Practice this lesson"))
+      : null,
+  ];
+}
+
+function practice(id) {
+  const l = data.lessons.find((x) => x.id === id);
+  if (!l) return notFound();
+  const cards = lessonVocab(l);
+  let index = 0;
+  let revealed = false;
+
+  const front = h("p", { class: "flash-front", lang: "es" });
+  const back = h("p", { class: "flash-back" });
+  const counter = h("p", { class: "muted" });
+  const revealBtn = h("button", { type: "button", class: "button" }, "Show English");
+  const nextBtn = h("button", { type: "button", class: "button secondary" }, "Next card");
+  const sayBtn =
+    "speechSynthesis" in window
+      ? h(
+          "button",
+          { type: "button", class: "listen", onclick: () => speak(cards[index].es) },
+          "Listen",
+        )
+      : null;
+
+  function render() {
+    const card = cards[index];
+    front.textContent = card.es;
+    back.textContent = revealed ? card.en : "";
+    back.hidden = !revealed;
+    revealBtn.disabled = revealed;
+    counter.textContent = `Card ${index + 1} of ${cards.length}`;
+    if (sayBtn) sayBtn.setAttribute("aria-label", `Listen: ${card.es}`);
+  }
+  revealBtn.addEventListener("click", () => {
+    revealed = true;
+    render();
+  });
+  nextBtn.addEventListener("click", () => {
+    index = (index + 1) % cards.length;
+    revealed = false;
+    render();
+  });
+  render();
+
+  return [
+    h("p", { class: "crumbs" }, h("a", { href: `#/lesson/${l.id}` }, l.title), " / Practice"),
+    h("h1", {}, "Practice"),
+    h("p", { class: "muted" }, "Read the Spanish, say what it means, then check."),
+    h("div", { class: "flash", "aria-live": "polite" }, front, back),
+    h("div", { class: "actions" }, revealBtn, nextBtn, sayBtn),
+    counter,
+  ];
+}
+
+function slangCard(entry) {
+  const lang = countryLang(entry.countries[0]);
+  return h(
+    "article",
+    { class: "slang", id: `slang-${entry.id}` },
+    h("h2", {}, es(entry.term), " ", listenButton(entry.term.split(",")[0], lang)),
+    h(
+      "p",
+      { class: "tags" },
+      entry.part_of_speech ? h("span", { class: "tag" }, entry.part_of_speech) : null,
+      h("span", { class: `tag register-${entry.register}` }, entry.register),
+      entry.review.native_speaker
+        ? h("span", { class: "tag reviewed" }, "Reviewed by a native speaker")
+        : h("span", { class: "tag unreviewed" }, "Awaiting native speaker review"),
+    ),
+    h("p", {}, entry.meaning_en),
+    h(
+      "p",
+      { class: "where" },
+      "Used in: ",
+      entry.countries.map((code, i) => [
+        i > 0 ? ", " : null,
+        h("a", { href: `#/slang/${code}` }, countryName(code)),
+      ]),
+    ),
+    h(
+      "ul",
+      { class: "examples" },
+      entry.examples.map((ex) =>
+        h("li", {}, es(ex.es), h("span", { class: "muted" }, ` ${ex.en}`)),
+      ),
+    ),
+    entry.see_also?.length
+      ? h(
+          "p",
+          { class: "muted" },
+          "See also: ",
+          entry.see_also.map((id, i) => {
+            const other = data.slang.find((s) => s.id === id);
+            return [
+              i > 0 ? ", " : null,
+              h(
+                "a",
+                { href: `#/slang#slang-${id}` },
+                other ? `${other.term} (${other.meaning_en.split(".")[0]})` : id,
+              ),
+            ];
+          }),
+        )
+      : null,
+    h(
+      "p",
+      { class: "sources" },
+      "Source: ",
+      entry.sources.map((s, i) => [
+        i > 0 ? "; " : null,
+        h("a", { href: s.url, rel: "noopener noreferrer", target: "_blank" }, s.name),
+      ]),
+    ),
+  );
+}
+
+function slang(code) {
+  const country = code ? data.countries.find((c) => c.code === code) : undefined;
+  if (code && !country) return notFound();
+
+  const list = h("div", { class: "slang-list" });
+  const search = h("input", {
+    type: "search",
+    id: "slang-search",
+    placeholder: "Search a word or meaning",
+    autocomplete: "off",
+  });
+  const select = h(
+    "select",
+    { id: "slang-country" },
+    h("option", { value: "" }, "All countries"),
+    data.countries.map((c) => {
+      const n = data.slang.filter((s) => s.countries.includes(c.code)).length;
+      return h("option", { value: c.code, selected: c.code === code }, `${c.name} (${n})`);
+    }),
+  );
+  select.addEventListener("change", () => {
+    location.hash = select.value ? `#/slang/${select.value}` : "#/slang";
+  });
+
+  function render() {
+    const q = search.value.trim().toLocaleLowerCase("es");
+    const fold = (t) => t.toLocaleLowerCase("es").normalize("NFD").replace(/\p{M}/gu, "");
+    const entries = data.slang.filter(
+      (s) =>
+        (!code || s.countries.includes(code)) &&
+        (!q || fold(`${s.term} ${s.meaning_en}`).includes(fold(q))),
+    );
+    list.replaceChildren(
+      ...(entries.length
+        ? entries.map(slangCard)
+        : [
+            h(
+              "p",
+              { class: "notice" },
+              "Nothing here yet. Know a word that belongs? See the contributing guide on GitHub.",
+            ),
+          ]),
+    );
+  }
+  search.addEventListener("input", render);
+  render();
+
+  return [
+    h("h1", {}, country ? `Slang from ${country.name}` : "Slang by country"),
+    h(
+      "p",
+      { class: "muted" },
+      "Every entry names the countries where it is used and cites a published source. Entries marked as awaiting review have not been checked by a native speaker yet.",
+    ),
+    h(
+      "div",
+      { class: "filters" },
+      h("label", { for: "slang-country" }, "Country"),
+      select,
+      h("label", { for: "slang-search" }, "Search"),
+      search,
+    ),
+    list,
+  ];
+}
+
+function about() {
+  return [
+    h("h1", {}, "About"),
+    h(
+      "p",
+      {},
+      "Spanish Everywhere is a free, open-source way to learn Spanish. Lessons are grouped by CEFR level. Slang is grouped by country, because the same word can mean different things in Mexico, Spain or Argentina.",
+    ),
+    h("h2", {}, "How accuracy works"),
+    h(
+      "ul",
+      {},
+      h(
+        "li",
+        {},
+        "Every slang entry must cite at least one published source, such as a dictionary.",
+      ),
+      h(
+        "li",
+        {},
+        "Native speakers can mark an entry as reviewed, or correct it, through a pull request.",
+      ),
+      h("li", {}, "Automated checks reject entries with a missing source, country or example."),
+    ),
+    h(
+      "p",
+      {},
+      "Found a mistake? ",
+      h(
+        "a",
+        { href: "https://github.com/TMHSDigital/Spanish-Everywhere/issues/new/choose" },
+        "Open an issue",
+      ),
+      " or send a pull request.",
+    ),
+  ];
+}
+
+function notFound() {
+  return [h("h1", {}, "Page not found"), h("p", {}, h("a", { href: "#/" }, "Back to the start"))];
+}
+
+// Router
+
+function route() {
+  const [path, anchor] = location.hash.replace(/^#/, "").split("#");
+  const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  const [page, arg] = parts;
+  const views = {
+    undefined: home,
+    levels,
+    level: () => level(arg),
+    lesson: () => lesson(arg),
+    practice: () => practice(arg),
+    slang: () => slang(arg),
+    about,
+  };
+  const view = views[page] ?? notFound;
+  main.replaceChildren(...[view()].flat(Infinity).filter(Boolean));
+  for (const link of document.querySelectorAll("[data-nav]")) {
+    const active =
+      link.dataset.nav === page ||
+      (page === "level" || page === "lesson" || page === "practice"
+        ? link.dataset.nav === "levels"
+        : false);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  const title = main.querySelector("h1")?.textContent;
+  document.title = title && page ? `${title} | Spanish Everywhere` : "Spanish Everywhere";
+  if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
+async function start() {
+  try {
+    const names = ["levels", "countries", "lessons", "slang"];
+    const loaded = await Promise.all(
+      names.map((name) =>
+        fetch(`data/${name}.json`).then((r) => {
+          if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
+          return r.json();
+        }),
+      ),
+    );
+    names.forEach((name, i) => {
+      data[name] = loaded[i];
+    });
+  } catch (err) {
+    main.replaceChildren(
+      h("p", { class: "notice" }, `Could not load the lessons (${err.message}).`),
+    );
+    return;
+  }
+  window.addEventListener("hashchange", route);
+  route();
+}
+
+start();

@@ -1,0 +1,38 @@
+name: Links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: Check external links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Checks links in the docs, the site, and every slang source URL.
+      # 403 and 429 are accepted because some dictionaries refuse automated
+      # requests while working fine in a browser.
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          fail: true
+          args: >-
+            --no-progress
+            --max-retries 3
+            --accept 200..=299,403,429
+            --exclude "^http://127\.0\.0\.1"
+            --exclude "^https://tmhsdigital\.github\.io/"
+            --exclude "^https://github\.com/TMHSDigital/Spanish-Everywhere/(issues/new|security/advisories/new)"
+            "*.md"
+            "site/**/*.html"
+            "content/**/*.json"
