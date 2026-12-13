@@ -4,6 +4,10 @@
 
 import { matchesSlang, parseRoute } from "./lib.js";
 
+// The build sets this to "?v=<hash of the data>", so a browser never reuses
+// data cached from an older version of the site.
+const DATA_VERSION = "";
+
 const main = document.getElementById("main");
 const data = {};
 
@@ -541,7 +545,7 @@ async function start() {
     const names = ["levels", "countries", "lessons", "slang"];
     const loaded = await Promise.all(
       names.map((name) =>
-        fetch(`data/${name}.json`).then((r) => {
+        fetch(`data/${name}.json${DATA_VERSION}`).then((r) => {
           if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
           return r.json();
         }),

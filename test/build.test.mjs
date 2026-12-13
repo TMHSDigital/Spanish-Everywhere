@@ -19,6 +19,13 @@ test("the build writes every data file and the site check passes", () => {
     assert.ok(Array.isArray(value) && value.length > 0, `${name}.json should be a non-empty list`);
   }
   readFileSync(join(root, "_site", "lib.js"), "utf8");
+  // Asset URLs carry a content hash so a browser never mixes old and new files.
+  const app = readFileSync(join(root, "_site", "app.js"), "utf8");
+  assert.match(app, /from "\.\/lib\.js\?v=[0-9a-f]{10}"/);
+  assert.match(app, /const DATA_VERSION = "\?v=[0-9a-f]{10}";/);
+  const html = readFileSync(join(root, "_site", "index.html"), "utf8");
+  assert.match(html, /src="app\.js\?v=[0-9a-f]{10}"/);
+  assert.match(html, /href="styles\.css\?v=[0-9a-f]{10}"/);
   const check = run("check-site.mjs");
   assert.equal(check.status, 0, check.stderr);
 });
