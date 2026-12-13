@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   checkAnswer,
+  correctionUrl,
   deckDone,
   foldText,
   markCard,
@@ -139,4 +140,24 @@ test("matchesSlang also searches both sides of the examples", () => {
   assert.equal(matchesSlang(entry, "CONCIÉRTO", "MX"), true);
   assert.equal(matchesSlang(entry, "concierto", "ES"), false);
   assert.equal(matchesSlang(entry, "playa", undefined), false);
+});
+
+test("correctionUrl opens the correction form, filled in with the entry", () => {
+  const url = new URL(correctionUrl({ id: "guagua-bus", term: "guagua" }));
+  assert.equal(
+    url.origin + url.pathname,
+    "https://github.com/TMHSDigital/Spanish-Everywhere/issues/new",
+  );
+  assert.equal(url.searchParams.get("template"), "correction.yml");
+  assert.equal(url.searchParams.get("title"), "Correction: guagua");
+  assert.equal(
+    url.searchParams.get("where"),
+    "guagua (https://tmhsdigital.github.io/Spanish-Everywhere/#/word/guagua-bus)",
+  );
+});
+
+test("correctionUrl keeps accents, commas and spaces in the term intact", () => {
+  const url = new URL(correctionUrl({ id: "tinto-de-verano", term: "tinto de verano, ñoño" }));
+  assert.equal(url.searchParams.get("title"), "Correction: tinto de verano, ñoño");
+  assert.match(url.searchParams.get("where"), /^tinto de verano, ñoño \(/);
 });

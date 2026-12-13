@@ -321,3 +321,20 @@ test("the Chile page lists the Chilean entries, including the new ones", () => {
   for (const term of ["fome", "luca", "pata"]) assert.ok(terms.includes(term), term);
   assert.equal(h1().textContent, "Slang from Chile");
 });
+
+test("each slang card links to a prefilled correction form", () => {
+  const entry = data.slang.find((s) => s.id === "fome");
+  page.go(`#/word/${entry.id}`);
+  const link = $("main p.review-link a");
+  const url = new URL(link.getAttribute("href"));
+  assert.equal(url.searchParams.get("template"), "correction.yml");
+  assert.match(url.searchParams.get("where"), /#\/word\/fome\)$/);
+  assert.equal(link.textContent, "Is this right where you're from? Tell us");
+  assert.equal(link.getAttribute("target"), "_blank");
+  page.go("#/slang");
+  assert.equal(
+    page.main.querySelectorAll("p.review-link a").length,
+    data.slang.length,
+    "every card in the list has the link",
+  );
+});

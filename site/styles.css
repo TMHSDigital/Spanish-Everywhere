@@ -364,7 +364,8 @@ button,
 }
 
 .sources,
-.where {
+.where,
+.review-link {
   font-size: 0.9rem;
 }
 

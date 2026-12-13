@@ -4,6 +4,7 @@
 
 import {
   checkAnswer,
+  correctionUrl,
   deckDone,
   markCard,
   matchesSlang,
@@ -556,6 +557,17 @@ function slangCard(entry, { page = false } = {}) {
         i > 0 ? "; " : null,
         h("a", { href: s.url, rel: "noopener noreferrer", target: "_blank" }, s.name),
       ]),
+    ),
+    h(
+      "p",
+      { class: "review-link" },
+      h(
+        "a",
+        { href: correctionUrl(entry), rel: "noopener noreferrer", target: "_blank" },
+        entry.review.native_speaker
+          ? "Spotted a mistake? Tell us"
+          : "Is this right where you're from? Tell us",
+      ),
     ),
   );
 }

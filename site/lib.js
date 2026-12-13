@@ -80,6 +80,21 @@ export function previousCard(deck) {
 
 export const deckDone = (deck) => deck.pos >= deck.order.length;
 
+// A link to the "Correction" issue form on GitHub, already filled in with
+// the entry's term and a link back to its page, so a native speaker can
+// confirm or correct it in one step.
+const REPO_URL = "https://github.com/TMHSDigital/Spanish-Everywhere";
+const SITE_URL = "https://tmhsdigital.github.io/Spanish-Everywhere/";
+
+export function correctionUrl(entry) {
+  const params = new URLSearchParams({
+    template: "correction.yml",
+    title: `Correction: ${entry.term}`,
+    where: `${entry.term} (${SITE_URL}#/word/${entry.id})`,
+  });
+  return `${REPO_URL}/issues/new?${params}`;
+}
+
 // Does a slang entry belong in the list for this country filter and query?
 export function matchesSlang(entry, query, country) {
   if (country && !entry.countries.includes(country)) return false;
