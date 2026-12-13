@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { createServer } from "node:net";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -11,11 +12,23 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("..", import.meta.url));
 // A folder next to _site/ whose name starts with "_site".
 const sibling = join(root, "_site-serve-test");
-const port = 20000 + Math.floor(Math.random() * 20000);
-const base = `http://127.0.0.1:${port}`;
+let base;
 let server;
 
+// Ask the operating system for a port nobody is using, then release it for
+// the server. serve.mjs reads PORT=0 as "use 8080", so it cannot pick a free
+// port itself.
+async function freePort() {
+  const probe = createServer();
+  await new Promise((resolve) => probe.listen(0, "127.0.0.1", resolve));
+  const { port } = probe.address();
+  await new Promise((resolve) => probe.close(resolve));
+  return port;
+}
+
 before(async () => {
+  const port = await freePort();
+  base = `http://127.0.0.1:${port}`;
   mkdirSync(sibling, { recursive: true });
   writeFileSync(join(sibling, "x.txt"), "outside");
   server = spawn(process.execPath, [join(root, "scripts", "serve.mjs")], {
