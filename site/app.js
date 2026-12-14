@@ -5,15 +5,19 @@
 import {
   cardKey,
   checkAnswer,
+  clearDeckState,
   correctionUrl,
   deckDone,
+  deckMinutes,
   forgetProgress,
+  loadDeckState,
   loadProgress,
   markCard,
   matchesSlang,
   parseRoute,
   previousCard,
   recordRound,
+  saveDeckState,
   saveProgress,
   startDeck,
   uniqueCards,
@@ -135,18 +139,21 @@ function formTable(table) {
 
 // One practice question. The learner answers, presses Check, and gets
 // feedback in a live region; they can change the answer and check again.
-function exercise(ex, id) {
+function exercise(ex, id, onResult) {
   const feedback = h("p", { class: "feedback", "aria-live": "polite" });
   const right = ex.type === "choice" ? ex.options[ex.answer] : ex.answers[0];
 
   function show(result) {
+    // End the sentence once: an answer may already end in . ? or !
+    const answer = /[.?!]$/.test(right) ? right : `${right}.`;
     const messages = {
       right: "Correct.",
-      accents: `Almost: check the accents. The answer is ${right}.`,
-      wrong: `Not quite. The answer is ${right}.`,
+      accents: `Almost: check the accents. The answer is ${answer}`,
+      wrong: `Not quite. The answer is ${answer}`,
     };
     feedback.className = `feedback ${result}`;
     feedback.replaceChildren(messages[result], ex.explanation ? ` ${ex.explanation}` : "");
+    onResult?.(result);
   }
 
   let field;
@@ -205,97 +212,327 @@ function exercise(ex, id) {
   return h("li", {}, form);
 }
 
-// Views
+// Lines and stops. Each level is a line with its own colour (the
+// line-a1 ... line-c2 classes in styles.css); each lesson is a stop on it.
 
-function home() {
-  return [
-    h("h1", {}, "Learn Spanish, everywhere it is spoken"),
+const lineClass = (levelId) => `line-${levelId.toLowerCase()}`;
+const lessonsIn = (levelId) => data.lessons.filter((l) => l.level === levelId);
+const practised = () => new Set(loadProgress(store()).done);
+// The first lesson, in level order, not yet practised.
+const nextLesson = (done) => data.lessons.find((l) => !done.has(l.id));
+const lessonAfter = (id) => data.lessons[data.lessons.findIndex((l) => l.id === id) + 1];
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+function badge(levelId, { big = false, link = false } = {}) {
+  return h(
+    link ? "a" : "span",
+    {
+      class: `badge ${lineClass(levelId)}${big ? " big" : ""}`,
+      href: link ? `#/level/${levelId}` : undefined,
+      "aria-label": link ? `Level ${levelId}` : undefined,
+    },
+    levelId,
+  );
+}
+
+// One lesson's stop on a strip: filled once practised, ringed when current.
+function stop(l, { done, current }) {
+  return h(
+    "a",
+    {
+      href: `#/lesson/${l.id}`,
+      class: done.has(l.id) ? "stop done" : "stop",
+      "aria-current": l.id === current ? "step" : undefined,
+      title: l.title,
+    },
     h(
-      "p",
-      { class: "lede" },
-      "Lessons for every level, plus the everyday words that change from country to country.",
+      "span",
+      { class: "sr" },
+      l.title,
+      done.has(l.id) ? " (practised)" : "",
+      l.id === current ? " (you are here)" : "",
     ),
-    h(
-      "div",
-      { class: "cards" },
-      h(
-        "a",
-        { class: "card", href: "#/levels" },
-        h("h2", {}, "Lessons by level"),
-        h("p", {}, `${data.lessons.length} lessons so far, from A1 to C2.`),
-      ),
-      h(
-        "a",
-        { class: "card", href: "#/slang" },
-        h("h2", {}, "Slang by country"),
+  );
+}
+
+// A level's lessons as a horizontal line of stops.
+function lineStrip(levelId, { done, current }) {
+  return h(
+    "ol",
+    { class: `strip ${lineClass(levelId)}`, "aria-label": `${levelId} line` },
+    lessonsIn(levelId).map((l) => h("li", {}, stop(l, { done, current }))),
+  );
+}
+
+// A level's lessons as a vertical route, as on the map inside a train.
+function routeMap(lessons, done, { detail = false } = {}) {
+  return h(
+    "ol",
+    { class: detail ? "route lessons" : "route" },
+    lessons.map((l) => {
+      const words = lessonVocab(l).length;
+      return h(
+        "li",
+        {},
+        h("span", { class: done.has(l.id) ? "stop done" : "stop", "aria-hidden": "true" }),
         h(
           "p",
-          {},
-          `${data.slang.length} entries across ${new Set(data.slang.flatMap((s) => s.countries)).size} countries, each with a source.`,
+          { class: "title" },
+          h("a", { href: `#/lesson/${l.id}` }, l.title),
+          done.has(l.id) ? h("span", { class: "tag practised" }, "Practised") : null,
+        ),
+        l.title_es ? h("p", { class: "title-es" }, es(l.title_es)) : null,
+        detail ? h("p", {}, l.summary) : null,
+        detail && words
+          ? h(
+              "p",
+              { class: "len" },
+              `${plural(words, "word", "words")} to practise, about ${deckMinutes(words)} min`,
+            )
+          : null,
+      );
+    }),
+  );
+}
+
+// Countries grouped by region, each a link to its words.
+const REGIONS = [
+  ["Mexico and Central America", ["North America", "Central America"]],
+  ["Caribbean", ["Caribbean"]],
+  ["Andes", ["Andes"]],
+  ["Southern Cone", ["Southern Cone"]],
+  ["Spain", ["Europe"]],
+  ["Africa", ["Africa"]],
+];
+
+function countryStations(selected) {
+  const count = (code) => data.slang.filter((s) => s.countries.includes(code)).length;
+  const placed = new Set(REGIONS.flatMap(([, groups]) => groups));
+  const regions = [
+    ...REGIONS.map(([label, groups]) => [
+      label,
+      data.countries.filter((c) => groups.includes(c.group)),
+    ]),
+    ["Elsewhere", data.countries.filter((c) => !placed.has(c.group))],
+  ].filter(([, list]) => list.length > 0);
+  return h(
+    "div",
+    { class: "regions" },
+    regions.map(([label, list]) =>
+      h(
+        "div",
+        { class: "region" },
+        h("h3", {}, label),
+        h(
+          "ul",
+          { class: "stations" },
+          list.map((c) => {
+            const n = count(c.code);
+            return h(
+              "li",
+              {},
+              h(
+                "a",
+                {
+                  class: n ? "stn" : "stn empty",
+                  href: `#/slang/${c.code}`,
+                  "aria-current": c.code === selected ? "page" : undefined,
+                  "aria-label": `${c.name}: ${plural(n, "word", "words")}`,
+                  title: c.name,
+                },
+                h("span", { class: "code", "aria-hidden": "true" }, c.code),
+                h("span", { class: "name", "aria-hidden": "true" }, c.name),
+                h("span", { class: "n", "aria-hidden": "true" }, String(n)),
+              ),
+            );
+          }),
         ),
       ),
     ),
+  );
+}
+
+// Views
+
+function home() {
+  const done = practised();
+  const next = nextLesson(done);
+  const toReview = reviewCards().length;
+  const countries = new Set(data.slang.flatMap((s) => s.countries)).size;
+  return h(
+    "div",
+    { class: "home" },
     h(
-      "p",
-      { class: "notice" },
-      "Slang changes fast and varies even inside a country. Every entry cites a published source and shows whether a native speaker has reviewed it yet.",
+      "div",
+      { class: "intro" },
+      h("h1", {}, "Learn Spanish, everywhere it is spoken"),
+      h(
+        "p",
+        { class: "lede" },
+        "Six levels, A1 to C2, drawn as lines: each stop is a lesson. Plus the everyday words that change from country to country.",
+      ),
     ),
-  ];
+    h(
+      "section",
+      { "aria-labelledby": "network-heading" },
+      h("h2", { id: "network-heading", class: "sr" }, "Lessons by level"),
+      h(
+        "ul",
+        { class: "network" },
+        data.levels.map((lv) => {
+          const n = lessonsIn(lv.id).length;
+          return h(
+            "li",
+            { class: `net-row ${lineClass(lv.id)}` },
+            badge(lv.id, { link: true }),
+            h(
+              "div",
+              { class: "net-name" },
+              h("a", { href: `#/level/${lv.id}` }, lv.name),
+              h("span", { class: "muted" }, plural(n, "lesson", "lessons")),
+            ),
+            n
+              ? lineStrip(lv.id, { done, current: next?.id })
+              : h("span", { class: "empty-line" }, "No lessons yet"),
+          );
+        }),
+      ),
+      h(
+        "p",
+        { class: "network-note" },
+        `${data.lessons.length} lessons so far. Filled stops are lessons you have practised; the ringed stop is your next one.`,
+      ),
+    ),
+    h(
+      "aside",
+      {},
+      h(
+        "section",
+        { class: "panel" },
+        nextStop(done, next),
+        toReview
+          ? h(
+              "p",
+              {},
+              h(
+                "a",
+                { class: "button secondary", href: "#/review" },
+                `Words to review (${toReview})`,
+              ),
+            )
+          : null,
+      ),
+      h(
+        "section",
+        { class: "panel" },
+        h("h2", {}, h("a", { href: "#/slang" }, "Words by country")),
+        h(
+          "p",
+          { class: "note" },
+          `${plural(data.slang.length, "word", "words")} across ${plural(countries, "country", "countries")}, each with a published source.`,
+        ),
+        countryStations(),
+      ),
+    ),
+  );
+}
+
+function nextStop(done, next) {
+  if (!next) {
+    return [
+      h("h2", {}, "Every stop visited"),
+      h(
+        "p",
+        {},
+        "You have practised every lesson so far. Go over the words you missed, or explore words by country.",
+      ),
+    ];
+  }
+  const words = lessonVocab(next).length;
+  return h(
+    "div",
+    { class: `next ${lineClass(next.level)}` },
+    h("h2", {}, done.size ? "Next stop" : "Start here"),
+    badge(next.level),
+    h("p", { class: "next-title" }, h("a", { href: `#/lesson/${next.id}` }, next.title)),
+    next.title_es ? h("p", { class: "next-es" }, es(next.title_es)) : null,
+    words
+      ? h(
+          "p",
+          { class: "len" },
+          `${plural(words, "word", "words")}, about ${deckMinutes(words)} min of practice`,
+        )
+      : null,
+    h(
+      "a",
+      { class: "button on-line", href: `#/lesson/${next.id}` },
+      done.size ? "Continue" : "Start the first lesson",
+    ),
+  );
 }
 
 function levels() {
+  const done = practised();
   const toReview = reviewCards().length;
   return [
     h("h1", {}, "Lessons by level"),
     h(
       "p",
-      { class: "muted" },
-      "Levels follow the Common European Framework of Reference (CEFR), from A1 to C2.",
+      { class: "lede" },
+      "Six lines, following the Common European Framework of Reference (CEFR) from A1 to C2. Each stop is a lesson.",
     ),
     toReview > 0
       ? h("p", {}, h("a", { class: "button", href: "#/review" }, `Words to review (${toReview})`))
       : null,
-    h(
-      "ul",
-      { class: "levels" },
-      data.levels.map((level) => {
-        const count = data.lessons.filter((l) => l.level === level.id).length;
-        return h(
-          "li",
+    data.levels.map((lv) => {
+      const lessons = lessonsIn(lv.id);
+      return h(
+        "section",
+        { class: `level-block ${lineClass(lv.id)}` },
+        h(
+          "div",
+          { class: "level-head" },
+          badge(lv.id),
+          h("h2", {}, h("a", { href: `#/level/${lv.id}` }, lv.name)),
+        ),
+        h(
+          "p",
           {},
+          lv.summary,
+          " ",
           h(
-            "a",
-            { href: `#/level/${level.id}` },
-            h("strong", {}, `${level.id} ${level.name}`),
-            h("span", { class: "muted" }, count === 1 ? "1 lesson" : `${count} lessons`),
+            "span",
+            { class: "len" },
+            `${plural(lessons.length, "lesson", "lessons")}, ${plural(levelCards(lv.id).length, "word", "words")}`,
           ),
-          h("p", {}, level.summary),
-        );
-      }),
-    ),
+        ),
+        lessons.length
+          ? routeMap(lessons, done)
+          : h("p", { class: "note" }, "No lessons at this level yet."),
+      );
+    }),
   ];
 }
 
 function level(id) {
   const lvl = data.levels.find((l) => l.id === id);
   if (!lvl) return notFound();
-  const lessons = data.lessons.filter((l) => l.level === id);
-  const done = new Set(loadProgress(store()).done);
-  return [
+  const lessons = lessonsIn(id);
+  const done = practised();
+  const words = levelCards(id).length;
+  const next = lessons.find((l) => !done.has(l.id));
+  const started = lessons.some((l) => done.has(l.id));
+  return h(
+    "div",
+    { class: lineClass(id) },
     h("p", { class: "crumbs" }, h("a", { href: "#/levels" }, "Lessons"), " / ", lvl.id),
-    h("h1", {}, `${lvl.id} ${lvl.name}`),
-    h("p", {}, lvl.summary),
-    levelCards(lvl.id).length > 0
-      ? h(
-          "p",
-          {},
-          h(
-            "a",
-            { class: "button", href: `#/practice-level/${lvl.id}` },
-            `Practise all ${lvl.id} words (${levelCards(lvl.id).length})`,
-          ),
-        )
-      : null,
+    h(
+      "div",
+      { class: "level-head" },
+      badge(id, { big: true }),
+      h("h1", {}, h("span", { class: "sr" }, `${lvl.id} `), lvl.name),
+    ),
+    h("p", { class: "lede" }, lvl.summary),
     lessons.length === 0
       ? h(
           "p",
@@ -308,32 +545,76 @@ function level(id) {
           ),
           ".",
         )
-      : h(
-          "ol",
-          { class: "lessons" },
-          lessons.map((l) =>
-            h(
-              "li",
-              {},
-              h("a", { href: `#/lesson/${l.id}` }, l.title),
-              done.has(l.id) ? h("span", { class: "tag reviewed" }, "Practised") : null,
-              l.title_es ? h("span", { class: "muted" }, " ", es(l.title_es)) : null,
-              h("p", {}, l.summary),
-            ),
+      : [
+          h(
+            "p",
+            { class: "len" },
+            `${plural(lessons.length, "lesson", "lessons")}, ${plural(words, "word", "words")}`,
           ),
-        ),
-  ];
+          h(
+            "div",
+            { class: "actions" },
+            next
+              ? h(
+                  "a",
+                  { class: "button on-line", href: `#/lesson/${next.id}` },
+                  `${started ? "Continue" : "Start"}: ${next.title}`,
+                )
+              : null,
+            words
+              ? h(
+                  "a",
+                  { class: "button secondary", href: `#/practice-level/${id}` },
+                  `Practise all ${id} words (${words})`,
+                )
+              : null,
+          ),
+          routeMap(lessons, done, { detail: true }),
+        ],
+  );
 }
 
 function lessonVocab(lesson) {
   return lesson.sections.flatMap((s) => [...(s.vocab ?? []), ...(s.examples ?? [])]);
 }
 
+// A section's exercises, with a running count of the ones answered right.
+function exerciseList(exercises, si) {
+  const results = new Map();
+  const tally = h("p", { class: "tally" });
+  const record = (ei, result) => {
+    results.set(ei, result === "right");
+    const right = [...results.values()].filter(Boolean).length;
+    tally.textContent = `${right} of ${exercises.length} right so far.`;
+  };
+  return [
+    h(
+      "ol",
+      { class: "exercises" },
+      exercises.map((ex, ei) => exercise(ex, `ex-${si}-${ei}`, (result) => record(ei, result))),
+    ),
+    tally,
+  ];
+}
+
 function lesson(id) {
   const l = data.lessons.find((x) => x.id === id);
   if (!l) return notFound();
-  const hasCards = lessonVocab(l).length > 0;
-  return [
+  const done = practised();
+  const stops = lessonsIn(l.level);
+  const cards = lessonVocab(l).length;
+  const after = lessonAfter(l.id);
+  const practiseLink = () =>
+    cards
+      ? h(
+          "a",
+          { class: "button on-line", href: `#/practice/${l.id}` },
+          `Practise this lesson (${cards} cards)`,
+        )
+      : null;
+  return h(
+    "article",
+    { class: `lesson ${lineClass(l.level)}` },
     h(
       "p",
       { class: "crumbs" },
@@ -341,9 +622,24 @@ function lesson(id) {
       " / ",
       h("a", { href: `#/level/${l.level}` }, l.level),
     ),
+    h(
+      "div",
+      { class: "lesson-head" },
+      badge(l.level),
+      lineStrip(l.level, { done, current: l.id }),
+      h("p", { class: "where-on-line" }, `Stop ${stops.indexOf(l) + 1} of ${stops.length}`),
+    ),
     h("h1", {}, l.title),
     l.title_es ? h("p", { class: "subtitle" }, es(l.title_es)) : null,
     h("p", { class: "lede" }, l.summary),
+    cards
+      ? h(
+          "div",
+          { class: "actions" },
+          practiseLink(),
+          h("span", { class: "len" }, `about ${deckMinutes(cards)} min`),
+        )
+      : null,
     l.sections.map((s, si) =>
       h(
         "section",
@@ -351,21 +647,24 @@ function lesson(id) {
         h("h2", {}, s.heading),
         (s.body ?? []).map((p) => h("p", {}, p)),
         s.table ? formTable(s.table) : null,
-        s.exercises
-          ? h(
-              "ol",
-              { class: "exercises" },
-              s.exercises.map((ex, ei) => exercise(ex, `ex-${si}-${ei}`)),
-            )
-          : null,
+        s.exercises ? exerciseList(s.exercises, si) : null,
         s.vocab ? pairTable(s.vocab) : null,
         s.examples ? pairTable(s.examples) : null,
       ),
     ),
-    hasCards
-      ? h("p", {}, h("a", { class: "button", href: `#/practice/${l.id}` }, "Practice this lesson"))
-      : null,
-  ];
+    h(
+      "div",
+      { class: "actions" },
+      practiseLink(),
+      after
+        ? h(
+            "a",
+            { class: "button secondary", href: `#/lesson/${after.id}` },
+            `Next stop: ${after.title}`,
+          )
+        : null,
+    ),
+  );
 }
 
 function practice(id) {
@@ -377,6 +676,8 @@ function practice(id) {
     backLink: h("a", { href: `#/lesson/${l.id}` }, "Back to the lesson"),
     empty: "This lesson has no words to practise yet. ",
     lessonId: l.id,
+    deckId: `practice/${l.id}`,
+    line: l.level,
   });
 }
 
@@ -392,6 +693,7 @@ function review() {
     heading: "Words to review",
     backLink: h("a", { href: "#/levels" }, "Back to the lessons"),
     empty: "Nothing to review yet: words you mark Again in practice will appear here. ",
+    deckId: "review",
   });
 }
 
@@ -409,21 +711,29 @@ function practiceLevel(id) {
     heading: `Practice: all ${lvl.id} words`,
     backLink: h("a", { href: `#/level/${lvl.id}` }, `Back to ${lvl.id}`),
     empty: "This level has no words to practise yet. ",
+    deckId: `practice-level/${lvl.id}`,
+    line: lvl.id,
   });
 }
 
-const levelCards = (levelId) =>
-  uniqueCards(data.lessons.filter((l) => l.level === levelId).flatMap(lessonVocab));
+const levelCards = (levelId) => uniqueCards(lessonsIn(levelId).flatMap(lessonVocab));
+
+// Decks up to this size show one dot per card; longer ones a filling bar.
+const MAX_DOTS = 30;
 
 // The flashcard deck for a list of cards, shared by lessons and levels.
-function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
+function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId, deckId, line }) {
+  const wrap = (...children) =>
+    h("div", { class: line ? `deck ${lineClass(line)}` : "deck" }, children);
   if (cards.length === 0) {
-    return [h("h1", {}, heading), h("p", { class: "notice" }, empty, backLink, ".")];
+    return wrap(h("h1", {}, heading), h("p", { class: "notice" }, empty, backLink, "."));
   }
   // `pool` is the list of card numbers this round uses: every card, or only
-  // the ones missed last round.
-  let pool = cards.map((_, i) => i);
-  let deck;
+  // the ones missed last round. An unfinished deck from earlier in this tab
+  // carries on where it stopped.
+  const saved = loadDeckState(session(), deckId, cards.length);
+  let pool = saved?.pool ?? cards.map((_, i) => i);
+  let deck = saved?.deck;
   let revealed = false;
 
   const shuffleBox = h("input", { type: "checkbox", id: "practice-shuffle", checked: true });
@@ -431,7 +741,9 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
   const front = h("p", { class: "flash-front" });
   const back = h("p", { class: "flash-back" });
   const counter = h("p", { class: "muted" });
-  const card = h("div", { class: "flash", "aria-live": "polite" }, front, back);
+  const status = h("p", { class: "sr", "aria-live": "polite" });
+  const track = h("div", { class: "deck-track", "aria-hidden": "true" });
+  const card = h("div", { class: "flash" }, front, back);
   const btn = (label, cls, onclick) => h("button", { type: "button", class: cls, onclick }, label);
   const revealBtn = btn("Show answer", "button", () => {
     revealed = true;
@@ -451,6 +763,17 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
       : null;
   const actions = h("div", { class: "actions" });
   const summary = h("div", { class: "summary", "aria-live": "polite" });
+  const resumed = saved
+    ? h(
+        "p",
+        { class: "note" },
+        "Picked up where you left off. ",
+        btn("Start over", "button secondary", () => {
+          resumed.hidden = true;
+          restart(cards.map((_, i) => i));
+        }),
+      )
+    : null;
 
   function restart(newPool) {
     pool = newPool;
@@ -465,13 +788,33 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
     (deckDone(deck) ? summary.querySelector("button") : revealBtn)?.focus();
   }
 
+  function drawTrack() {
+    const total = deck.order.length;
+    if (total <= MAX_DOTS) {
+      track.className = "deck-track stops";
+      track.replaceChildren(
+        ...deck.order.map((_, i) =>
+          h("span", { class: i < deck.pos ? "dot done" : i === deck.pos ? "dot here" : "dot" }),
+        ),
+      );
+    } else {
+      track.className = "deck-track";
+      track.replaceChildren(
+        h("span", { class: "fill", style: `width: ${((deck.pos / total) * 100).toFixed(1)}%` }),
+      );
+    }
+  }
+
   function render() {
     const done = deckDone(deck);
     card.hidden = done;
     counter.hidden = done;
+    track.hidden = done;
     summary.hidden = !done;
     if (done) {
+      clearDeckState(session());
       actions.replaceChildren();
+      status.textContent = "";
       const missed = deck.missed.map((n) => pool[n]);
       // Remember the round in this browser only (see About).
       saveProgress(
@@ -482,12 +825,14 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
           missed: missed.map((n) => cards[n]),
         }),
       );
+      const after = lessonId ? lessonAfter(lessonId) : undefined;
       summary.replaceChildren(
         h("h2", {}, "Deck finished"),
         h(
           "p",
-          {},
-          `${pool.length - missed.length} of ${pool.length} right the first time.`,
+          { class: "score" },
+          h("strong", {}, `${pool.length - missed.length} of ${pool.length}`),
+          " right the first time.",
           missed.length ? ` Words to go over again: ${missed.length}.` : "",
         ),
         missed.length
@@ -503,6 +848,16 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
           "div",
           { class: "actions" },
           missed.length ? btn("Practise these again", "button", () => restart(missed)) : null,
+          after
+            ? h(
+                "a",
+                {
+                  class: `button ${missed.length ? "secondary" : "on-line"}`,
+                  href: `#/lesson/${after.id}`,
+                },
+                `Next stop: ${after.title}`,
+              )
+            : null,
           btn("Start over with all cards", "button secondary", () =>
             restart(cards.map((_, i) => i)),
           ),
@@ -510,6 +865,7 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
       );
       return;
     }
+    saveDeckState(session(), deckId, { cardCount: cards.length, pool, deck });
     const current = cards[pool[deck.order[deck.pos]]];
     const englishFirst = englishBox.checked;
     front.textContent = englishFirst ? current.en : current.es;
@@ -524,26 +880,54 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
     actions.replaceChildren(
       ...[...(revealed ? [gotBtn, againBtn] : [revealBtn]), prevBtn, listen].filter(Boolean),
     );
+    drawTrack();
     const repeats = deck.order.length - pool.length;
     counter.textContent = `Card ${deck.pos + 1} of ${deck.order.length}${
       repeats ? ` (${repeats} to repeat)` : ""
     }`;
+    status.textContent = revealed
+      ? back.textContent
+      : `Card ${deck.pos + 1} of ${deck.order.length}: ${front.textContent}`;
   }
+
+  // Keys while this deck is on screen: Space shows the answer, 1 and 2
+  // answer Got it and Again, the left arrow goes back one card.
+  keyHandler = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || deckDone(deck)) return;
+    const tag = event.target?.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    const press = {
+      " ": !revealed && tag !== "BUTTON" && tag !== "A" ? revealBtn : null,
+      1: revealed ? gotBtn : null,
+      2: revealed ? againBtn : null,
+      ArrowLeft: deck.pos > 0 ? prevBtn : null,
+    }[event.key];
+    if (press) {
+      event.preventDefault?.();
+      press.click();
+    }
+  };
 
   shuffleBox.addEventListener("change", () => restart(pool));
   englishBox.addEventListener("change", () => {
     revealed = false;
     render();
   });
-  restart(pool);
+  if (deck) render();
+  else restart(pool);
 
-  return [
+  return wrap(
     h("p", { class: "crumbs" }, crumbs),
     h("h1", {}, heading),
     h(
       "p",
-      { class: "muted" },
-      "Say what each card means, then check. Cards you mark Again come back before the end.",
+      { class: "len" },
+      `${plural(cards.length, "card", "cards")}, about ${deckMinutes(cards.length)} min`,
+    ),
+    h(
+      "p",
+      {},
+      "Say what each card means, then show the answer. Cards you mark Again come back before the end.",
     ),
     h(
       "div",
@@ -551,28 +935,74 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId }) {
       h("label", { for: "practice-shuffle" }, shuffleBox, " Shuffle"),
       h("label", { for: "practice-english" }, englishBox, " Show English first"),
     ),
+    resumed,
+    track,
     card,
     actions,
+    h(
+      "p",
+      { class: "hint" },
+      "Keys: ",
+      h("kbd", {}, "Space"),
+      " show answer, ",
+      h("kbd", {}, "1"),
+      " got it, ",
+      h("kbd", {}, "2"),
+      " again, ",
+      h("kbd", {}, "←"),
+      " previous.",
+    ),
+    status,
     counter,
     summary,
-  ];
+  );
 }
 
-// One slang entry. In the list its heading links to the entry's own page
-// (#/word/<id>); on that page the heading is the page's h1.
-function slangCard(entry, { page = false } = {}) {
+// Review status as a dot: solid once a native speaker has checked the
+// entry, open while it rests on its published source alone.
+function reviewDot(entry) {
+  const reviewed = entry.review.native_speaker;
+  const label = reviewed ? "Reviewed by a native speaker" : "Not yet reviewed by a native speaker";
+  return h(
+    "span",
+    { class: `status ${reviewed ? "reviewed" : "sourced"}`, title: label },
+    h("span", { class: "sr" }, label),
+  );
+}
+
+// One slang entry in a list: the term, its meaning and where it is used.
+// The full entry, with examples and sources, is on its own page.
+function slangCard(entry) {
   const lang = countryLang(entry.countries[0]);
-  const term = es(entry.term);
   return h(
     "article",
     { class: "slang", id: `slang-${entry.id}` },
     h(
-      page ? "h1" : "h2",
+      "h2",
       {},
-      page ? term : h("a", { href: `#/word/${entry.id}` }, term),
-      " ",
+      h("a", { href: `#/word/${entry.id}` }, es(entry.term)),
       listenButton(entry.term.split(",")[0], lang),
+      reviewDot(entry),
     ),
+    h("p", { class: "meaning" }, entry.meaning_en),
+    h(
+      "p",
+      { class: "where" },
+      h("span", { class: "sr" }, "Used in: "),
+      entry.countries.map((code) =>
+        h("a", { href: `#/slang/${code}`, title: countryName(code) }, h("abbr", {}, code)),
+      ),
+    ),
+  );
+}
+
+// One slang entry on its own page: #/word/<id>.
+function slangEntry(entry) {
+  const lang = countryLang(entry.countries[0]);
+  return h(
+    "article",
+    { class: "slang word-page", id: `slang-${entry.id}` },
+    h("h1", { class: "term" }, es(entry.term), " ", listenButton(entry.term.split(",")[0], lang)),
     h(
       "p",
       { class: "tags" },
@@ -582,7 +1012,7 @@ function slangCard(entry, { page = false } = {}) {
         ? h("span", { class: "tag reviewed" }, "Reviewed by a native speaker")
         : h("span", { class: "tag unreviewed" }, "Awaiting native speaker review"),
     ),
-    h("p", {}, entry.meaning_en),
+    h("p", { class: "meaning" }, entry.meaning_en),
     h(
       "p",
       { class: "where" },
@@ -592,6 +1022,7 @@ function slangCard(entry, { page = false } = {}) {
         h("a", { href: `#/slang/${code}` }, countryName(code)),
       ]),
     ),
+    h("h2", {}, "Examples"),
     h(
       "ul",
       { class: "examples" },
@@ -644,24 +1075,13 @@ function slang(code) {
   const country = code ? data.countries.find((c) => c.code === code) : undefined;
   if (code && !country) return notFound();
 
+  const reviewed = data.slang.filter((s) => s.review.native_speaker).length;
   const list = h("div", { class: "slang-list" });
   const search = h("input", {
     type: "search",
     id: "slang-search",
     placeholder: "Search words, meanings and examples",
     autocomplete: "off",
-  });
-  const select = h(
-    "select",
-    { id: "slang-country" },
-    h("option", { value: "" }, "All countries"),
-    data.countries.map((c) => {
-      const n = data.slang.filter((s) => s.countries.includes(c.code)).length;
-      return h("option", { value: c.code, selected: c.code === code }, `${c.name} (${n})`);
-    }),
-  );
-  select.addEventListener("change", () => {
-    location.hash = select.value ? `#/slang/${select.value}` : "#/slang";
   });
 
   function render() {
@@ -673,7 +1093,9 @@ function slang(code) {
             h(
               "p",
               { class: "notice" },
-              "Nothing here yet. Know a word that belongs? See the contributing guide on GitHub.",
+              search.value.trim()
+                ? "No word matches that search. Try fewer letters, or another country."
+                : "Nothing here yet. Know a word that belongs? See the contributing guide on GitHub.",
             ),
           ]),
     );
@@ -682,20 +1104,24 @@ function slang(code) {
   render();
 
   return [
-    h("h1", {}, country ? `Slang from ${country.name}` : "Slang by country"),
+    h("h1", {}, country ? `Words from ${country.name}` : "Words by country"),
     h(
       "p",
-      { class: "muted" },
-      "Every entry names the countries where it is used and cites a published source. Entries marked as awaiting review have not been checked by a native speaker yet.",
+      { class: "lede" },
+      "Slang, and everyday words that change from country to country. Each names where it is used and cites a published source.",
     ),
     h(
-      "div",
-      { class: "filters" },
-      h("label", { for: "slang-country" }, "Country"),
-      select,
-      h("label", { for: "slang-search" }, "Search"),
-      search,
+      "p",
+      { class: "notice" },
+      "Slang changes fast and varies even inside a country. ",
+      reviewed === 0
+        ? "No word here has been checked by a native speaker yet: if one is wrong where you are from, tell us on its page."
+        : `${reviewed} of ${data.slang.length} words have been checked by a native speaker (solid dot); the rest rest on their source alone (open dot).`,
     ),
+    h("h2", {}, "Pick a country"),
+    country ? h("p", {}, h("a", { href: "#/slang" }, "Show every country")) : null,
+    countryStations(code),
+    h("div", { class: "word-tools" }, h("label", { for: "slang-search" }, "Search"), search),
     list,
   ];
 }
@@ -708,14 +1134,14 @@ function word(id) {
     h(
       "p",
       { class: "crumbs" },
-      h("a", { href: "#/slang" }, "Slang"),
+      h("a", { href: "#/slang" }, "Words by country"),
       " / ",
       entry.countries.map((code, i) => [
         i > 0 ? ", " : null,
         h("a", { href: `#/slang/${code}` }, countryName(code)),
       ]),
     ),
-    slangCard(entry, { page: true }),
+    slangEntry(entry),
   ];
 }
 
@@ -782,7 +1208,7 @@ function progressSection() {
     h(
       "p",
       {},
-      "To show which lessons you have practised and which words to review, the site remembers two things: the lessons whose practice deck you finished, and the words you marked Again and have not got right since. They are kept only in this browser and are never sent anywhere. There are no accounts, cookies or analytics.",
+      "To show which lessons you have practised and which words to review, the site remembers two things: the lessons whose practice deck you finished, and the words you marked Again and have not got right since. They are kept only in this browser and are never sent anywhere. There are no accounts, cookies or analytics. A practice deck you leave half way is also kept, so you can pick it up again, but only until you close the tab.",
     ),
     h(
       "p",
@@ -803,6 +1229,15 @@ function store() {
   }
 }
 
+// sessionStorage (this tab only), or null where the browser blocks it.
+function session() {
+  try {
+    return globalThis.sessionStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function notFound() {
   return [h("h1", {}, "Page not found"), h("p", {}, h("a", { href: "#/" }, "Back to the start"))];
 }
@@ -812,6 +1247,9 @@ function notFound() {
 // The hash of the view on screen, so an in-page link can be undone.
 let shownHash;
 let firstRender = true;
+// Keyboard shortcuts for the view on screen (only the practice deck has
+// any); every route change clears them.
+let keyHandler = null;
 
 function route() {
   const target = parseRoute(location.hash);
@@ -842,6 +1280,7 @@ function route() {
   };
   // Own keys only, so "#/constructor" or "#/__proto__" is not a page.
   const view = Object.hasOwn(views, String(page)) ? views[page] : notFound;
+  keyHandler = null;
   main.replaceChildren(...[view()].flat(Infinity).filter(Boolean));
   for (const link of document.querySelectorAll("[data-nav]")) {
     const active =
@@ -901,6 +1340,7 @@ async function start() {
     return;
   }
   window.addEventListener("hashchange", route);
+  window.addEventListener("keydown", (event) => keyHandler?.(event));
   route();
 }
 

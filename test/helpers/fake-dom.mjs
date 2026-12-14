@@ -263,8 +263,10 @@ export class MemoryStorage {
 // history, fetch and localStorage, as globals for app.js. `data` maps each
 // data file name (levels, countries, lessons, slang) to what fetch should
 // return for it. `storage: "blocked"` makes reading localStorage throw, as
-// browsers do when storage is turned off. Returns helpers to drive the page.
-export function installPage(data, { storage = new MemoryStorage() } = {}) {
+// browsers do when storage is turned off. `session` is sessionStorage: none
+// unless a test passes one (such as a MemoryStorage). Returns helpers to
+// drive the page.
+export function installPage(data, { storage = new MemoryStorage(), session = null } = {}) {
   const document = new Document();
   const nav = document.createElement("nav");
   for (const [href, key, text] of [
@@ -340,11 +342,29 @@ export function installPage(data, { storage = new MemoryStorage() } = {}) {
     },
   });
   page.storage = storage;
+  Object.defineProperty(globalThis, "sessionStorage", {
+    configurable: true,
+    get() {
+      if (session === "blocked") throw new Error("SecurityError: storage is disabled");
+      return session;
+    },
+  });
+  page.session = session;
 
   // Change the hash and tell the app, as clicking a link would.
   page.go = (hash) => {
     location.hash = hash;
     for (const fn of windowListeners.get("hashchange") ?? []) fn({ type: "hashchange" });
+  };
+  // Press a key, as a browser sends it to the window. `target` is the
+  // focused element (the body when nothing is focused).
+  page.key = (key, target = document.body) => {
+    const event = { type: "keydown", key, target, defaultPrevented: false };
+    event.preventDefault = () => {
+      event.defaultPrevented = true;
+    };
+    for (const fn of windowListeners.get("keydown") ?? []) fn(event);
+    return event;
   };
   // Wait until the app has replaced the "Loading..." text.
   page.ready = async () => {

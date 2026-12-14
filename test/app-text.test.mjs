@@ -95,7 +95,8 @@ test("slang that looks like HTML is shown as text on the entry page", () => {
 });
 
 test("slang that looks like HTML is shown as text in the list", () => {
-  assertShownAsText("#/slang", 6);
+  // The list shows the term and meaning; the rest is on the entry's page.
+  assertShownAsText("#/slang", 2);
 });
 
 test("a lesson that looks like HTML is shown as text", () => {

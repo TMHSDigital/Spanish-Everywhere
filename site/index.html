@@ -8,29 +8,48 @@
       name="description"
       content="Learn Spanish at every level, plus everyday slang from each Spanish-speaking country, with a source for every entry."
     />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/alegreya-sans-latin-900-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
-      <a class="brand" href="#/">Spanish Everywhere</a>
-      <nav aria-label="Main">
-        <a href="#/levels" data-nav="levels">Lessons</a>
-        <a href="#/slang" data-nav="slang">Slang by country</a>
-        <a href="#/about" data-nav="about">About</a>
-      </nav>
+      <div class="wrap">
+        <a class="brand" href="#/">
+          <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+            <circle cx="15" cy="15" r="11" fill="none" stroke="#c8102e" stroke-width="6" />
+            <rect x="0" y="12" width="30" height="6" fill="currentColor" />
+          </svg>
+          Spanish Everywhere
+        </a>
+        <nav aria-label="Main">
+          <a href="#/levels" data-nav="levels">Lessons</a>
+          <a href="#/slang" data-nav="slang">Words by country</a>
+          <a href="#/about" data-nav="about">About</a>
+        </nav>
+      </div>
     </header>
-    <main id="main" tabindex="-1">
+    <main id="main" class="wrap" tabindex="-1">
       <p class="muted">Loading...</p>
     </main>
     <noscript><p class="notice">This site needs JavaScript to show lessons.</p></noscript>
     <footer class="bottom">
-      <p>
-        Open source and open to corrections.
-        <a href="https://github.com/TMHSDigital/Spanish-Everywhere">Suggest a fix on GitHub</a>.
-      </p>
+      <div class="wrap">
+        <p>
+          Free, open source and open to corrections. No accounts, cookies or analytics.
+          <a href="https://github.com/TMHSDigital/Spanish-Everywhere">Suggest a fix on GitHub</a>.
+        </p>
+      </div>
     </footer>
   </body>
 </html>

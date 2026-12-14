@@ -80,6 +80,55 @@ export function previousCard(deck) {
 
 export const deckDone = (deck) => deck.pos >= deck.order.length;
 
+// About how many minutes a deck of `count` cards takes, at roughly five
+// cards a minute. Shown before a deck starts, so a learner knows if it fits.
+export const deckMinutes = (count) => Math.max(1, Math.round(count / 5));
+
+// An unfinished deck, kept in sessionStorage so a learner who switches apps
+// or reloads picks up where they left off. Only one deck is kept, for this
+// tab only. `id` names the deck (such as "practice/greetings") and
+// `cardCount` is how many cards it has: a saved state for another deck, or
+// for a deck whose cards have changed since, is ignored.
+export const DECK_KEY = "spanish-everywhere:deck";
+
+export function saveDeckState(storage, id, { cardCount, pool, deck }) {
+  try {
+    storage?.setItem(DECK_KEY, JSON.stringify({ id, cardCount, pool, deck }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function clearDeckState(storage) {
+  try {
+    storage?.removeItem(DECK_KEY);
+  } catch {
+    // Nothing kept, nothing to clear.
+  }
+}
+
+// The saved { pool, deck } for this deck, or null when there is nothing
+// valid to resume (including a deck that has not got past its first card).
+export function loadDeckState(storage, id, cardCount) {
+  let saved;
+  try {
+    saved = JSON.parse(storage?.getItem(DECK_KEY) ?? "null");
+  } catch {
+    return null;
+  }
+  if (!saved || typeof saved !== "object" || saved.id !== id || saved.cardCount !== cardCount)
+    return null;
+  const { pool, deck } = saved;
+  const indexes = (list, max) =>
+    Array.isArray(list) && list.every((n) => Number.isInteger(n) && n >= 0 && n < max);
+  if (!indexes(pool, cardCount) || pool.length === 0) return null;
+  if (!deck || typeof deck !== "object") return null;
+  if (!indexes(deck.order, pool.length) || !indexes(deck.missed, pool.length)) return null;
+  if (!Number.isInteger(deck.pos) || deck.pos < 1 || deck.pos >= deck.order.length) return null;
+  return { pool, deck: { order: deck.order, pos: deck.pos, missed: deck.missed } };
+}
+
 // Cards with the same Spanish and English appear once, keeping the first.
 // Lessons in a level often repeat a word (el agua, por favor); a level
 // deck should not ask it twice.

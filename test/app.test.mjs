@@ -319,7 +319,7 @@ test("the Chile page lists the Chilean entries, including the new ones", () => {
   page.go("#/slang/CL");
   const terms = page.main.querySelectorAll(".slang h2 span[lang=es]").map((s) => s.textContent);
   for (const term of ["fome", "luca", "pata"]) assert.ok(terms.includes(term), term);
-  assert.equal(h1().textContent, "Slang from Chile");
+  assert.equal(h1().textContent, "Words from Chile");
 });
 
 test("each slang card links to a prefilled correction form", () => {
@@ -331,11 +331,12 @@ test("each slang card links to a prefilled correction form", () => {
   assert.match(url.searchParams.get("where"), /#\/word\/fome\)$/);
   assert.equal(link.textContent, "Is this right where you're from? Tell us");
   assert.equal(link.getAttribute("target"), "_blank");
+  // The list keeps each card short; every card links to its own page,
+  // where the correction form is.
   page.go("#/slang");
-  assert.equal(
-    page.main.querySelectorAll("p.review-link a").length,
-    data.slang.length,
-    "every card in the list has the link",
+  assert.deepEqual(
+    page.main.querySelectorAll(".slang h2 a").map((a) => a.getAttribute("href")),
+    data.slang.map((s) => `#/word/${s.id}`),
   );
 });
 
@@ -357,8 +358,10 @@ function levelDeck(levelId) {
 test("each level page offers to practise all its words, with the count", () => {
   for (const { id } of data.levels) {
     page.go(`#/level/${id}`);
-    const link = page.main.querySelector("a.button");
-    assert.equal(link.getAttribute("href"), `#/practice-level/${id}`);
+    const link = page.main
+      .querySelectorAll("a.button")
+      .find((a) => a.getAttribute("href") === `#/practice-level/${id}`);
+    assert.ok(link, id);
     assert.equal(link.textContent, `Practise all ${id} words (${levelDeck(id).length})`);
   }
 });
