@@ -1512,3 +1512,10 @@ kbd {
     display: block;
   }
 }
+
+/* A line with a single stop still reads as a line: a short stub of track
+   runs on from it. */
+.strip li:only-child::before {
+  left: 50%;
+  width: 3rem;
+}
