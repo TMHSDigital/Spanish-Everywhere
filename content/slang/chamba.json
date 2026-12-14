@@ -3,7 +3,7 @@
   "term": "chamba",
   "part_of_speech": "noun",
   "meaning_en": "Job, work.",
-  "countries": ["MX", "CR", "EC", "SV", "GT", "HN", "NI", "PA"],
+  "countries": ["MX", "GT", "HN", "SV", "NI", "CR", "PA", "CU", "PR", "CO", "VE", "EC", "PE", "BO"],
   "register": "informal",
   "examples": [
     {
@@ -16,6 +16,11 @@
       "name": "Diccionario de la lengua española (RAE and ASALE)",
       "url": "https://dle.rae.es/chamba",
       "checked": "2026-12-13"
+    },
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/chamba",
+      "checked": "2026-12-14"
     }
   ],
   "review": {

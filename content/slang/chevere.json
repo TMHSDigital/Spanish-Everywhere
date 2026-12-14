@@ -3,18 +3,31 @@
   "term": "chévere",
   "part_of_speech": "adjective",
   "meaning_en": "Great, excellent, really good.",
-  "countries": ["BO", "CO", "CU", "SV", "HN", "PA", "PE", "PR", "DO", "VE"],
+  "countries": ["HN", "SV", "NI", "PA", "CU", "DO", "PR", "CO", "VE", "EC", "PE", "BO"],
   "register": "informal",
   "examples": [
-    { "es": "¡Qué chévere!", "en": "How great!" },
-    { "es": "La fiesta estuvo chévere.", "en": "The party was great." }
+    {
+      "es": "¡Qué chévere!",
+      "en": "How great!"
+    },
+    {
+      "es": "La fiesta estuvo chévere.",
+      "en": "The party was great."
+    }
   ],
   "sources": [
     {
       "name": "Diccionario de la lengua española (RAE and ASALE)",
       "url": "https://dle.rae.es/ch%C3%A9vere",
       "checked": "2026-12-13"
+    },
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/ch%C3%A9vere",
+      "checked": "2026-12-14"
     }
   ],
-  "review": { "native_speaker": false }
+  "review": {
+    "native_speaker": false
+  }
 }

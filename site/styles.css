@@ -1406,3 +1406,21 @@ kbd {
     height: 0.95rem;
   }
 }
+
+/* A warning that a word is vulgar or offensive somewhere. */
+.caution {
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  color: var(--ink);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  max-width: 60ch;
+}
+
+.caution strong {
+  color: var(--warn);
+}
+
+.tag.caution {
+  color: var(--warn);
+  margin-left: 0.25rem;
+}

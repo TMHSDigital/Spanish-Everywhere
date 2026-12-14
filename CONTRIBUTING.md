@@ -69,6 +69,7 @@ Create `content/slang/<id>.json`. The `id` must match the file name and use lowe
 | `sources`        | yes      | At least one `{ "name", "url", "checked" }`; `url` must be https, `checked` is the date you looked |
 | `review`         | yes      | `{ "native_speaker": false }`, plus optional `notes`                                               |
 | `see_also`       | no       | Ids of related entries                                                                             |
+| `caution`        | no       | A warning shown with the entry when the word has a vulgar or offensive meaning somewhere           |
 
 ## Adding a lesson
 

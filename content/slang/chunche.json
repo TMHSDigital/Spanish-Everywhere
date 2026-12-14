@@ -7,7 +7,7 @@
   "register": "informal",
   "examples": [
     {
-      "es": "Pasame ese chunche que está en la mesa.",
+      "es": "Pásame ese chunche que está en la mesa.",
       "en": "Pass me that thing on the table."
     },
     {
@@ -24,5 +24,6 @@
   ],
   "review": {
     "native_speaker": false
-  }
+  },
+  "caution": "In Honduras and El Salvador it can also mean 'penis', and in Nicaragua 'vulva' (vulgar). Context usually makes the meaning clear, but take care."
 }

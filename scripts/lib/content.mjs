@@ -196,7 +196,7 @@ export function validateSlang(entry, { where, countryCodes, fileId }, errors) {
     where,
     entry,
     ["id", "term", "meaning_en", "countries", "register", "examples", "sources", "review"],
-    ["part_of_speech", "see_also"],
+    ["part_of_speech", "see_also", "caution"],
     errors,
   );
   if (!ok) return;
@@ -209,6 +209,9 @@ export function validateSlang(entry, { where, countryCodes, fileId }, errors) {
   }
   if ("part_of_speech" in entry && !isText(entry.part_of_speech)) {
     errors.push(`${where}.part_of_speech: must be non-empty text`);
+  }
+  if ("caution" in entry && !isText(entry.caution)) {
+    errors.push(`${where}.caution: must be non-empty text`);
   }
   if (!Array.isArray(entry.countries) || entry.countries.length === 0) {
     errors.push(`${where}.countries: needs at least one country code`);

@@ -141,3 +141,13 @@ test("an answer that ends in a full stop is not given a second one", () => {
     /The answer is La cuenta, por favor\.( |$)/,
   );
 });
+
+test("a word with a vulgar meaning somewhere says so, in the list and on its page", () => {
+  const entry = data.slang.find((s) => s.caution);
+  assert.ok(entry, "at least one entry has a caution");
+  page.go("#/slang");
+  const card = page.main.querySelector(`#slang-${entry.id}`);
+  assert.match(card.textContent, /Vulgar meaning somewhere/);
+  page.go(`#/word/${entry.id}`);
+  assert.equal($("p.caution").textContent, `Take care: ${entry.caution}`);
+});

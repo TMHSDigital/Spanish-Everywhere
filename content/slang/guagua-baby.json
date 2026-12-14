@@ -2,17 +2,29 @@
   "id": "guagua-baby",
   "term": "guagua",
   "part_of_speech": "noun",
-  "meaning_en": "Baby, a child who is still nursing. From Quechua. In the Caribbean the same word means bus.",
+  "meaning_en": "A baby, or in Chile, Ecuador and Bolivia any young child. From Quechua. In Argentina it is used in the north-west and west, in Colombia in the south-west, and in Peru mostly in the countryside. In the Caribbean the same word means bus.",
   "countries": ["AR", "BO", "CL", "CO", "EC", "PE"],
   "register": "neutral",
-  "examples": [{ "es": "La guagua está durmiendo.", "en": "The baby is sleeping." }],
+  "examples": [
+    {
+      "es": "La guagua está durmiendo.",
+      "en": "The baby is sleeping."
+    }
+  ],
   "see_also": ["guagua-bus"],
   "sources": [
     {
       "name": "Diccionario de la lengua española (RAE and ASALE)",
       "url": "https://dle.rae.es/guagua",
       "checked": "2026-12-13"
+    },
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/guagua",
+      "checked": "2026-12-14"
     }
   ],
-  "review": { "native_speaker": false }
+  "review": {
+    "native_speaker": false
+  }
 }

@@ -3,7 +3,7 @@
   "term": "tinto",
   "part_of_speech": "noun",
   "meaning_en": "A cup of black coffee (not red wine).",
-  "countries": ["CO", "EC"],
+  "countries": ["CO", "VE", "EC"],
   "register": "neutral",
   "examples": [
     {
@@ -16,6 +16,11 @@
       "name": "Diccionario de la lengua española (RAE and ASALE)",
       "url": "https://dle.rae.es/tinto",
       "checked": "2026-12-13"
+    },
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/tinto",
+      "checked": "2026-12-14"
     }
   ],
   "review": {

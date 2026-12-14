@@ -2,12 +2,18 @@
   "id": "guagua-bus",
   "term": "guagua",
   "part_of_speech": "noun (feminine)",
-  "meaning_en": "Bus, a city or intercity bus on a fixed route. Also used in the Canary Islands.",
+  "meaning_en": "Bus, a city or intercity bus on a fixed route. Also used in the Canary Islands, in western Guatemala and in north-western Mexico (elsewhere in Guatemala a bus is a camioneta).",
   "countries": ["CU", "PR", "DO", "GT", "GQ"],
   "register": "neutral",
   "examples": [
-    { "es": "Tomo la guagua para ir al trabajo.", "en": "I take the bus to get to work." },
-    { "es": "La parada de la guagua está en la esquina.", "en": "The bus stop is on the corner." }
+    {
+      "es": "Tomo la guagua para ir al trabajo.",
+      "en": "I take the bus to get to work."
+    },
+    {
+      "es": "La parada de la guagua está en la esquina.",
+      "en": "The bus stop is on the corner."
+    }
   ],
   "see_also": ["guagua-baby"],
   "sources": [
@@ -15,7 +21,14 @@
       "name": "Diccionario de la lengua española (RAE and ASALE)",
       "url": "https://dle.rae.es/guagua",
       "checked": "2026-12-13"
+    },
+    {
+      "name": "Diccionario de americanismos (ASALE)",
+      "url": "https://www.asale.org/damer/guagua",
+      "checked": "2026-12-14"
     }
   ],
-  "review": { "native_speaker": false }
+  "review": {
+    "native_speaker": false
+  }
 }

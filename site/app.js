@@ -984,7 +984,14 @@ function slangCard(entry) {
       listenButton(entry.term.split(",")[0], lang),
       reviewDot(entry),
     ),
-    h("p", { class: "meaning" }, entry.meaning_en),
+    h(
+      "p",
+      { class: "meaning" },
+      entry.meaning_en,
+      entry.caution
+        ? [" ", h("span", { class: "tag caution" }, "Vulgar meaning somewhere: see the entry")]
+        : null,
+    ),
     h(
       "p",
       { class: "where" },
@@ -1013,6 +1020,9 @@ function slangEntry(entry) {
         : h("span", { class: "tag unreviewed" }, "Awaiting native speaker review"),
     ),
     h("p", { class: "meaning" }, entry.meaning_en),
+    entry.caution
+      ? h("p", { class: "caution" }, h("strong", {}, "Take care: "), entry.caution)
+      : null,
     h(
       "p",
       { class: "where" },

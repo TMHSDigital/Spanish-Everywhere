@@ -164,6 +164,11 @@ test("review notes, if given, must not be blank, and native_speaker must be a bo
   );
 });
 
+test("caution, when given, must be text", () => {
+  assert.match(slangErrors(slang({ caution: "" })), /caution: must be non-empty text/);
+  assert.doesNotMatch(slangErrors(slang({ caution: "Vulgar in Honduras." })), /caution/);
+});
+
 test("see_also must be a list of slang ids", () => {
   assert.match(slangErrors(slang({ see_also: "other" })), /see_also: must be a list of slang ids/);
   assert.match(
