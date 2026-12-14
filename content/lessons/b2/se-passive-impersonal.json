@@ -20,7 +20,21 @@
           ["se necesita camarero", "se necesitan camareros"],
           ["se alquila piso", "se alquilan pisos"]
         ]
-      }
+      },
+      "examples": [
+        {
+          "es": "Aquí se habla español.",
+          "en": "Spanish is spoken here."
+        },
+        {
+          "es": "Se alquilan habitaciones.",
+          "en": "Rooms to let."
+        },
+        {
+          "es": "El edificio fue diseñado por una arquitecta chilena.",
+          "en": "The building was designed by a Chilean architect."
+        }
+      ]
     },
     {
       "heading": "Impersonal se",
@@ -28,13 +42,13 @@
         "With no thing to agree with, se means 'people', 'you' or 'one' in general, and the verb stays singular: Se vive bien aquí. With people as the object, the verb is also singular and the people take a: Se busca a los responsables."
       ],
       "examples": [
-        { "es": "Aquí se habla español.", "en": "Spanish is spoken here." },
-        { "es": "Se alquilan habitaciones.", "en": "Rooms to let." },
-        { "es": "¿Cómo se dice 'window' en español?", "en": "How do you say 'window' in Spanish?" },
-        { "es": "Se come muy bien en Lima.", "en": "You eat very well in Lima." },
         {
-          "es": "El edificio fue diseñado por una arquitecta chilena.",
-          "en": "The building was designed by a Chilean architect."
+          "es": "¿Cómo se dice 'window' en español?",
+          "en": "How do you say 'window' in Spanish?"
+        },
+        {
+          "es": "Se come muy bien en Lima.",
+          "en": "You eat very well in Lima."
         }
       ]
     },
@@ -44,9 +58,18 @@
         "For accidents and things nobody planned, Spanish uses se plus a pronoun for the person affected, and the verb agrees with the thing: Se me olvidó la llave, se me olvidaron las llaves. It sounds less like your fault."
       ],
       "examples": [
-        { "es": "Se me olvidaron las llaves.", "en": "I forgot my keys." },
-        { "es": "Se le cayó el vaso.", "en": "He dropped the glass." },
-        { "es": "Se nos acabó la leche.", "en": "We've run out of milk." }
+        {
+          "es": "Se me olvidaron las llaves.",
+          "en": "I forgot my keys."
+        },
+        {
+          "es": "Se le cayó el vaso.",
+          "en": "He dropped the glass."
+        },
+        {
+          "es": "Se nos acabó la leche.",
+          "en": "We've run out of milk."
+        }
       ]
     },
     {

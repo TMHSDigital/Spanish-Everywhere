@@ -34,9 +34,18 @@
         "In most of Spain, z, and c before e or i, sound like the 'th' in English 'think', so caza ('hunt') and casa ('house') sound different. In the Americas, the Canary Islands and parts of Andalusia, they sound like s, and the two words are pronounced the same. This is not a lisp: it is the standard pronunciation of central and northern Spain."
       ],
       "vocab": [
-        { "es": "casa, caza", "en": "house, hunt" },
-        { "es": "cocer, coser", "en": "to cook, to sew" },
-        { "es": "cerveza", "en": "beer" }
+        {
+          "es": "casa, caza",
+          "en": "house, hunt"
+        },
+        {
+          "es": "cocer, coser",
+          "en": "to cook, to sew"
+        },
+        {
+          "es": "cerveza",
+          "en": "beer"
+        }
       ]
     },
     {
@@ -45,16 +54,25 @@
         "Almost everywhere, ll and y sound the same: this is yeísmo. In Argentina and Uruguay, both sound like the 'sh' in 'show' or the 's' in 'measure': calle sounds like 'cashe' and yo like 'sho'. A few areas, including parts of the Andes and Paraguay, still keep a separate sound for ll."
       ],
       "vocab": [
-        { "es": "calle", "en": "street" },
-        { "es": "llover", "en": "to rain" },
-        { "es": "pollo, poyo", "en": "chicken, stone bench" }
+        {
+          "es": "calle",
+          "en": "street"
+        },
+        {
+          "es": "llover",
+          "en": "to rain"
+        },
+        {
+          "es": "pollo, poyo",
+          "en": "chicken, stone bench"
+        }
       ]
     },
     {
       "heading": "S, j and r",
       "body": [
         "In the Caribbean, Andalusia, the Canary Islands, Chile, much of Argentina and other coastal areas, an s at the end of a syllable often becomes a soft h or disappears: ¿Cómo estás? sounds like '¿cómo ehtáh?'. Central Mexico and much of the Andes keep a clear s.",
-        "The j is a strong, rough sound in Spain; in the Caribbean, Central America and Colombia it is often a soft h, as in English 'hat'.",
+        "The j is a strong, rough sound in northern and central Spain; in Andalusia, the Canary Islands, the Caribbean, Central America and Colombia it is often a soft h, as in English 'hat'.",
         "In Puerto Rico and other parts of the Caribbean, an r at the end of a syllable can sound like l: puerta becomes 'puelta'."
       ]
     },

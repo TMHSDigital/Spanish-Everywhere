@@ -12,13 +12,22 @@
         "Más ... que means 'more ... than' and menos ... que 'less ... than'. For equality, use tan ... como with adjectives and adverbs, and tanto ... como with nouns, where tanto agrees with the noun: tanta paciencia, tantos amigos."
       ],
       "examples": [
-        { "es": "Mi hermano es más alto que yo.", "en": "My brother is taller than me." },
+        {
+          "es": "Mi hermano es más alto que yo.",
+          "en": "My brother is taller than me."
+        },
         {
           "es": "Este libro es menos interesante que el otro.",
           "en": "This book is less interesting than the other one."
         },
-        { "es": "Ana es tan simpática como su madre.", "en": "Ana is as nice as her mother." },
-        { "es": "Tengo tantos amigos como tú.", "en": "I have as many friends as you." }
+        {
+          "es": "Ana es tan simpática como su madre.",
+          "en": "Ana is as nice as her mother."
+        },
+        {
+          "es": "Tengo tantos amigos como tú.",
+          "en": "I have as many friends as you."
+        }
       ]
     },
     {
@@ -52,7 +61,10 @@
           "es": "Este café es mejor que el de ayer.",
           "en": "This coffee is better than yesterday's."
         },
-        { "es": "La sopa está buenísima.", "en": "The soup is really good." }
+        {
+          "es": "La sopa está buenísima.",
+          "en": "The soup is really good."
+        }
       ]
     },
     {
@@ -81,7 +93,7 @@
         {
           "type": "text",
           "prompt": "Mi hermana tiene 20 años y yo 25: ella es ___ que yo.",
-          "answers": ["menor"]
+          "answers": ["menor", "más joven"]
         },
         {
           "type": "choice",

@@ -13,10 +13,22 @@
         "The balance changes from place to place. In Colombia, Costa Rica and parts of Central America, many people use usted even with friends and family, as a sign of closeness as much as distance."
       ],
       "vocab": [
-        { "es": "¿Cómo estás?", "en": "How are you? (tú)" },
-        { "es": "¿Cómo está usted?", "en": "How are you? (usted)" },
-        { "es": "¿De dónde eres?", "en": "Where are you from? (tú)" },
-        { "es": "¿De dónde es usted?", "en": "Where are you from? (usted)" }
+        {
+          "es": "¿Cómo estás?",
+          "en": "How are you? (tú)"
+        },
+        {
+          "es": "¿Cómo está usted?",
+          "en": "How are you? (usted)"
+        },
+        {
+          "es": "¿De dónde eres?",
+          "en": "Where are you from? (tú)"
+        },
+        {
+          "es": "¿De dónde es usted?",
+          "en": "Where are you from? (usted)"
+        }
       ]
     },
     {
@@ -53,7 +65,7 @@
     {
       "heading": "Telling someone to do something",
       "body": [
-        "The vos command is the infinitive without its final -r, with the stress on the last vowel. It works even for verbs that are irregular with tú: ven becomes vení, and sal becomes salí."
+        "The vos command is the infinitive without its final -r, with the stress on the last vowel. It works even for verbs that are irregular with tú: ven becomes vení, and sal becomes salí. The one exception is ir: its vos command is andá, borrowed from andar."
       ],
       "table": {
         "caption": "Imperativo: tú y vos",
@@ -68,9 +80,18 @@
           "es": "¿Vos sabés dónde queda la estación?",
           "en": "Do you know where the station is? (Argentina)"
         },
-        { "es": "Sos muy amable.", "en": "You're very kind. (vos)" },
-        { "es": "Vení, sentate acá.", "en": "Come and sit here. (vos)" },
-        { "es": "¿Vosotros venís a la fiesta?", "en": "Are you all coming to the party? (Spain)" },
+        {
+          "es": "Sos muy amable.",
+          "en": "You're very kind. (vos)"
+        },
+        {
+          "es": "Vení, sentate acá.",
+          "en": "Come and sit here. (vos)"
+        },
+        {
+          "es": "¿Vosotros venís a la fiesta?",
+          "en": "Are you all coming to the party? (Spain)"
+        },
         {
           "es": "¿Ustedes vienen a la fiesta?",
           "en": "Are you all coming to the party? (the Americas)"

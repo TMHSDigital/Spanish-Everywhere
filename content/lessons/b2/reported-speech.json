@@ -10,7 +10,8 @@
       "heading": "Tenses move back",
       "body": [
         "When the reporting verb is in the past (dijo que, me contó que), the verb in what was said usually moves one step back in time.",
-        "If what was said is still true, the original tense is often kept: Dijo que vive en Quito (and she still does)."
+        "If what was said is still true, the original tense is often kept: Dijo que vive en Quito (and she still does).",
+        "In speech, a past tense is very often kept as it was: Dijo que comió tarde is as common as Dijo que había comido tarde."
       ],
       "table": {
         "caption": "Estilo indirecto: los tiempos",
@@ -30,12 +31,18 @@
         "A command becomes que plus the imperfect subjunctive after a past reporting verb: «Llama a tu madre» becomes Me dijo que llamara a mi madre. After a present reporting verb, use the present subjunctive: Me dice que llame a mi madre."
       ],
       "examples": [
-        { "es": "Me pidió que la esperara.", "en": "She asked me to wait for her." },
+        {
+          "es": "Me pidió que la esperara.",
+          "en": "She asked me to wait for her."
+        },
         {
           "es": "Nos dijeron que no hiciéramos ruido.",
           "en": "They told us not to make any noise."
         },
-        { "es": "Mi madre me dice que llame más.", "en": "My mother tells me to call more often." }
+        {
+          "es": "Mi madre me dice que llame más.",
+          "en": "My mother tells me to call more often."
+        }
       ]
     },
     {
@@ -44,12 +51,30 @@
         "Reported later and somewhere else, words that pointed to the speaker's here and now change too."
       ],
       "vocab": [
-        { "es": "hoy → aquel día", "en": "today → that day" },
-        { "es": "mañana → al día siguiente", "en": "tomorrow → the next day" },
-        { "es": "ayer → el día anterior", "en": "yesterday → the day before" },
-        { "es": "ahora → entonces", "en": "now → then" },
-        { "es": "aquí → allí", "en": "here → there" },
-        { "es": "este → ese, aquel", "en": "this → that" }
+        {
+          "es": "hoy → aquel día",
+          "en": "today → that day"
+        },
+        {
+          "es": "mañana → al día siguiente",
+          "en": "tomorrow → the next day"
+        },
+        {
+          "es": "ayer → el día anterior",
+          "en": "yesterday → the day before"
+        },
+        {
+          "es": "ahora → entonces",
+          "en": "now → then"
+        },
+        {
+          "es": "aquí → allí",
+          "en": "here → there"
+        },
+        {
+          "es": "este → ese, aquel",
+          "en": "this → that"
+        }
       ]
     },
     {

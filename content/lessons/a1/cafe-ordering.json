@@ -12,33 +12,84 @@
         "Quisiera ('I would like') is polite everywhere. Para mí ('for me') is a quick way to order once you are asked."
       ],
       "vocab": [
-        { "es": "Quisiera un café, por favor.", "en": "I'd like a coffee, please." },
-        { "es": "Para mí, un té.", "en": "A tea for me." },
+        {
+          "es": "Quisiera un café, por favor.",
+          "en": "I'd like a coffee, please."
+        },
+        {
+          "es": "Para mí, un té.",
+          "en": "A tea for me."
+        },
         {
           "es": "¿Me pone un café con leche?",
           "en": "Could I have a white coffee?",
           "note": "Very common in Spain; in the Americas, ¿me da...? or quisiera is more usual."
         },
-        { "es": "¿Qué me recomienda?", "en": "What do you recommend?" },
-        { "es": "¿Tienen algo sin carne?", "en": "Do you have anything without meat?" },
-        { "es": "para llevar", "en": "to take away" },
-        { "es": "para comer aquí", "en": "to eat in" },
-        { "es": "¿Cuánto es?", "en": "How much is it?" },
-        { "es": "La cuenta, por favor.", "en": "The bill, please." }
+        {
+          "es": "¿Qué me recomienda?",
+          "en": "What do you recommend?"
+        },
+        {
+          "es": "¿Tienen algo sin carne?",
+          "en": "Do you have anything without meat?"
+        },
+        {
+          "es": "para llevar",
+          "en": "to take away"
+        },
+        {
+          "es": "para comer aquí",
+          "en": "to eat in"
+        },
+        {
+          "es": "¿Cuánto es?",
+          "en": "How much is it?"
+        },
+        {
+          "es": "La cuenta, por favor.",
+          "en": "The bill, please."
+        }
       ]
     },
     {
       "heading": "Food and drink",
       "vocab": [
-        { "es": "el agua", "en": "water" },
-        { "es": "el café con leche", "en": "white coffee, coffee with milk" },
-        { "es": "el té", "en": "tea" },
-        { "es": "la cerveza", "en": "beer" },
-        { "es": "el pan", "en": "bread" },
-        { "es": "el queso", "en": "cheese" },
-        { "es": "el pollo", "en": "chicken" },
-        { "es": "el pescado", "en": "fish (as food)" },
-        { "es": "el sándwich", "en": "sandwich" }
+        {
+          "es": "el agua",
+          "en": "water"
+        },
+        {
+          "es": "el café con leche",
+          "en": "white coffee, coffee with milk"
+        },
+        {
+          "es": "el té",
+          "en": "tea"
+        },
+        {
+          "es": "la cerveza",
+          "en": "beer"
+        },
+        {
+          "es": "el pan",
+          "en": "bread"
+        },
+        {
+          "es": "el queso",
+          "en": "cheese"
+        },
+        {
+          "es": "el pollo",
+          "en": "chicken"
+        },
+        {
+          "es": "el pescado",
+          "en": "fish (as food)"
+        },
+        {
+          "es": "el sándwich",
+          "en": "sandwich"
+        }
       ]
     },
     {
@@ -72,12 +123,30 @@
     {
       "heading": "A short conversation",
       "examples": [
-        { "es": "¿Qué desean?", "en": "What would you like? (to more than one person)" },
-        { "es": "Para mí, un jugo de naranja.", "en": "An orange juice for me." },
-        { "es": "¿Y para comer?", "en": "And to eat?" },
-        { "es": "Un sándwich de queso, por favor.", "en": "A cheese sandwich, please." },
-        { "es": "¿Algo más?", "en": "Anything else?" },
-        { "es": "No, gracias. ¿Cuánto es?", "en": "No, thanks. How much is it?" }
+        {
+          "es": "¿Qué desean?",
+          "en": "What would you like? (to more than one person)"
+        },
+        {
+          "es": "Para mí, un jugo de naranja.",
+          "en": "An orange juice for me."
+        },
+        {
+          "es": "¿Y para comer?",
+          "en": "And to eat?"
+        },
+        {
+          "es": "Un sándwich de queso, por favor.",
+          "en": "A cheese sandwich, please."
+        },
+        {
+          "es": "¿Algo más?",
+          "en": "Anything else?"
+        },
+        {
+          "es": "No, gracias. ¿Cuánto es?",
+          "en": "No, thanks. How much is it?"
+        }
       ]
     },
     {
@@ -92,7 +161,7 @@
         {
           "type": "text",
           "prompt": "I'd like a coffee: ___ un café, por favor.",
-          "answers": ["quisiera"]
+          "answers": ["quisiera", "querría"]
         },
         {
           "type": "choice",
