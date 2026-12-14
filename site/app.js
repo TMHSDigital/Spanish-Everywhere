@@ -256,13 +256,23 @@ function stop(l, { done, current }) {
 }
 
 // A level's lessons as a horizontal line of stops.
-function lineStrip(levelId, { done, current }) {
+function lineStrip(levelId, { done, current, labels = false }) {
   return h(
     "ol",
     { class: `strip ${lineClass(levelId)}`, "aria-label": `${levelId} line` },
-    lessonsIn(levelId).map((l) => h("li", {}, stop(l, { done, current }))),
+    lessonsIn(levelId).map((l) =>
+      h(
+        "li",
+        {},
+        stop(l, { done, current }),
+        labels ? h("span", { class: "stop-label", "aria-hidden": "true" }, shortTitle(l)) : null,
+      ),
+    ),
   );
 }
+
+// A lesson's title up to any colon: "Por or para?", "Yesterday".
+const shortTitle = (l) => l.title.split(":")[0].trim();
 
 // A level's lessons as a vertical route, as on the map inside a train.
 function routeMap(lessons, done, { detail = false } = {}) {
@@ -372,18 +382,65 @@ function home() {
         "Six levels, A1 to C2, drawn as lines: each stop is a lesson. Plus the everyday words that change from country to country.",
       ),
     ),
+    // Next stop comes first in reading order, so on a phone it is on the
+    // first screen; on a wide screen it sits beside the network.
+    h(
+      "aside",
+      { class: "trip" },
+      h("section", { class: "next-panel" }, nextStop(done, next)),
+      h(
+        "section",
+        { class: "so-far" },
+        h("h2", {}, "Your trip so far"),
+        h(
+          "dl",
+          { class: "stats" },
+          h(
+            "div",
+            {},
+            h("dt", {}, "Stops visited"),
+            h("dd", {}, `${done.size} of ${data.lessons.length}`),
+          ),
+          h(
+            "div",
+            {},
+            h("dt", {}, "Words to review"),
+            h(
+              "dd",
+              {},
+              toReview ? h("a", { href: "#/review" }, `Words to review (${toReview})`) : "None yet",
+            ),
+          ),
+          h(
+            "div",
+            {},
+            h("dt", {}, "Words by country"),
+            h(
+              "dd",
+              {},
+              h(
+                "a",
+                { href: "#/slang" },
+                `${data.slang.length} in ${plural(countries, "country", "countries")}`,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
     h(
       "section",
-      { "aria-labelledby": "network-heading" },
+      { class: "network-wrap", "aria-labelledby": "network-heading" },
       h("h2", { id: "network-heading", class: "sr" }, "Lessons by level"),
       h(
         "ul",
         { class: "network" },
         data.levels.map((lv) => {
           const n = lessonsIn(lv.id).length;
+          const current = next?.level === lv.id;
           return h(
             "li",
-            { class: `net-row ${lineClass(lv.id)}` },
+            { class: `net-row ${lineClass(lv.id)}${current ? " current" : ""}` },
             badge(lv.id, { link: true }),
             h(
               "div",
@@ -392,7 +449,7 @@ function home() {
               h("span", { class: "muted" }, plural(n, "lesson", "lessons")),
             ),
             n
-              ? lineStrip(lv.id, { done, current: next?.id })
+              ? lineStrip(lv.id, { done, current: next?.id, labels: current })
               : h("span", { class: "empty-line" }, "No lessons yet"),
           );
         }),
@@ -404,35 +461,15 @@ function home() {
       ),
     ),
     h(
-      "aside",
-      {},
+      "section",
+      { class: "band", "aria-labelledby": "countries-heading" },
+      h("h2", { id: "countries-heading" }, h("a", { href: "#/slang" }, "Words by country")),
       h(
-        "section",
-        { class: "panel" },
-        nextStop(done, next),
-        toReview
-          ? h(
-              "p",
-              {},
-              h(
-                "a",
-                { class: "button secondary", href: "#/review" },
-                `Words to review (${toReview})`,
-              ),
-            )
-          : null,
+        "p",
+        { class: "note" },
+        `${plural(data.slang.length, "word", "words")} across ${plural(countries, "country", "countries")}, each with a published source.`,
       ),
-      h(
-        "section",
-        { class: "panel" },
-        h("h2", {}, h("a", { href: "#/slang" }, "Words by country")),
-        h(
-          "p",
-          { class: "note" },
-          `${plural(data.slang.length, "word", "words")} across ${plural(countries, "country", "countries")}, each with a published source.`,
-        ),
-        countryStations(),
-      ),
+      countryStations(),
     ),
   );
 }
@@ -672,7 +709,7 @@ function practice(id) {
   if (!l) return notFound();
   return practiceDeck(lessonVocab(l), {
     crumbs: [h("a", { href: `#/lesson/${l.id}` }, l.title), " / Practice"],
-    heading: "Practice",
+    heading: `Practice: ${l.title}`,
     backLink: h("a", { href: `#/lesson/${l.id}` }, "Back to the lesson"),
     empty: "This lesson has no words to practise yet. ",
     lessonId: l.id,
@@ -958,16 +995,12 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId, deckI
   );
 }
 
-// Review status as a dot: solid once a native speaker has checked the
-// entry, open while it rests on its published source alone.
+// A short tag once a native speaker has checked the entry. Entries not yet
+// checked carry no mark; the note at the top of the list says so.
 function reviewDot(entry) {
-  const reviewed = entry.review.native_speaker;
-  const label = reviewed ? "Reviewed by a native speaker" : "Not yet reviewed by a native speaker";
-  return h(
-    "span",
-    { class: `status ${reviewed ? "reviewed" : "sourced"}`, title: label },
-    h("span", { class: "sr" }, label),
-  );
+  return entry.review.native_speaker
+    ? h("span", { class: "tag reviewed" }, "Checked by a native speaker")
+    : null;
 }
 
 // One slang entry in a list: the term, its meaning and where it is used.
@@ -1126,7 +1159,7 @@ function slang(code) {
       "Slang changes fast and varies even inside a country. ",
       reviewed === 0
         ? "No word here has been checked by a native speaker yet: if one is wrong where you are from, tell us on its page."
-        : `${reviewed} of ${data.slang.length} words have been checked by a native speaker (solid dot); the rest rest on their source alone (open dot).`,
+        : `${reviewed} of ${data.slang.length} words have been checked by a native speaker and are marked as such; the others rely on their published source alone.`,
     ),
     h("h2", {}, "Pick a country"),
     country ? h("p", {}, h("a", { href: "#/slang" }, "Show every country")) : null,

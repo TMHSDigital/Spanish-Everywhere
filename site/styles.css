@@ -328,9 +328,10 @@ li {
 }
 
 .notice {
-  background: var(--panel);
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius);
+  border: 2px solid var(--ink);
+  padding: 0.9rem 1.15rem;
+  border-radius: 10px;
+  max-width: 60ch;
 }
 
 /* Line badges and buttons */
@@ -449,21 +450,6 @@ button,
 
 /* The network: one row per level, its lessons as stops */
 
-.home {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 22rem;
-  gap: 2rem 3.5rem;
-  align-items: start;
-}
-
-.home > .intro {
-  grid-column: 1 / -1;
-}
-
-.home h1 {
-  max-width: 18ch;
-}
-
 .network {
   list-style: none;
   margin: 0;
@@ -558,15 +544,6 @@ button,
     0 0 0 0.55rem var(--ink);
 }
 
-.stop-label {
-  margin-top: 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.2;
-  max-width: 10ch;
-}
-
 .net-row .empty-line {
   font-size: 0.9rem;
   color: var(--muted);
@@ -579,21 +556,6 @@ button,
 }
 
 /* The right-hand column on the start page. */
-.panel {
-  background: var(--panel);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-}
-
-.panel h2 {
-  margin-top: 0;
-  font-size: 1.35rem;
-}
-
-.panel + .panel {
-  margin-top: 1.25rem;
-}
-
 .next {
   display: grid;
   gap: 0.5rem;
@@ -695,16 +657,6 @@ button,
 
 .stn[aria-current] .n {
   color: inherit;
-}
-
-.panel .stn {
-  min-height: 2.4rem;
-  padding-right: 0.25rem;
-}
-
-.panel .stn .name,
-.panel .stn .n {
-  display: none;
 }
 
 /* Levels and level pages: each level as a vertical route of stops */
@@ -1028,57 +980,6 @@ table.pairs {
   max-width: 44rem;
 }
 
-.deck-track {
-  display: flex;
-  align-items: center;
-  height: 1.25rem;
-  margin: 1.5rem 0 1rem;
-  position: relative;
-}
-
-.deck-track::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 0.4rem;
-  border-radius: var(--pill);
-  background: var(--hair);
-}
-
-.deck-track .fill {
-  position: absolute;
-  left: 0;
-  height: 0.4rem;
-  border-radius: var(--pill);
-  background: var(--line);
-  transition: width calc(300ms * var(--motion)) var(--ease);
-}
-
-.deck-track.stops {
-  justify-content: space-between;
-}
-
-.deck-track .dot {
-  position: relative;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 50%;
-  border: 3px solid var(--hair);
-  background: var(--bg);
-}
-
-.deck-track .dot.done {
-  border-color: var(--line);
-  background: var(--line);
-}
-
-.deck-track .dot.here {
-  width: 1.25rem;
-  height: 1.25rem;
-  border-color: var(--ink);
-}
-
 .flash {
   border: 3px solid var(--ink);
   border-radius: 20px;
@@ -1319,12 +1220,6 @@ kbd {
   font-size: 0.95rem;
 }
 
-@media (max-width: 60rem) {
-  .home {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 @media (max-width: 40rem) {
   body {
     font-size: 1.0625rem;
@@ -1394,19 +1289,6 @@ kbd {
   border-bottom: 0;
 }
 
-@media (max-width: 40rem) {
-  .deck-track .dot {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-width: 2px;
-  }
-
-  .deck-track .dot.here {
-    width: 0.95rem;
-    height: 0.95rem;
-  }
-}
-
 /* A warning that a word is vulgar or offensive somewhere. */
 .caution {
   background: color-mix(in srgb, var(--warn) 12%, transparent);
@@ -1423,4 +1305,194 @@ kbd {
 .tag.caution {
   color: var(--warn);
   margin-left: 0.25rem;
+}
+
+/* The start page: intro, then the network with the trip beside it, then
+   the countries in a band across the full width. */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  grid-template-areas:
+    "intro intro"
+    "network trip"
+    "band band";
+  gap: 2rem 3.5rem;
+  align-items: start;
+}
+
+.home > .intro {
+  grid-area: intro;
+}
+
+.home > .trip {
+  grid-area: trip;
+  border-top: 4px solid var(--rule);
+  padding-top: 1.25rem;
+}
+
+.home > .network-wrap {
+  grid-area: network;
+}
+
+.home > .band {
+  grid-area: band;
+  border-top: 4px solid var(--rule);
+  padding-top: 1.25rem;
+}
+
+.home h1 {
+  max-width: 18ch;
+}
+
+.band h2 {
+  margin: 0 0 0.25rem;
+}
+
+.home .band .regions {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.25rem 2rem;
+}
+
+.home .band .stn {
+  min-height: 2.4rem;
+}
+
+/* Next stop: signage, an ink-framed board on the page's own ground. */
+.next-panel .next {
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.next-panel h2,
+.so-far h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.so-far {
+  margin-top: 1.75rem;
+}
+
+.stats {
+  margin: 0;
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 2px solid var(--hair);
+}
+
+.stats div:last-child {
+  border-bottom: 2px solid var(--hair);
+}
+
+.stats dt {
+  font-weight: 700;
+}
+
+.stats dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* The line you are on is labelled, its stop names tilted as on a strip
+   map in a train. */
+.net-row.current {
+  padding-top: 6.5rem;
+}
+
+.stop-label {
+  position: absolute;
+  bottom: 2.6rem;
+  left: 50%;
+  margin-left: -0.3rem;
+  transform-origin: 0 100%;
+  transform: rotate(-38deg);
+  white-space: nowrap;
+  max-width: 13rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Deck progress: the same line and stops as the network. */
+.deck-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.6rem;
+  margin: 1.5rem 0 1rem;
+  position: relative;
+}
+
+.deck-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.4rem;
+  background: var(--line);
+}
+
+.deck-track .fill {
+  position: absolute;
+  left: 0;
+  height: 0.9rem;
+  border-radius: var(--pill);
+  background: var(--line);
+  transition: width calc(300ms * var(--motion)) var(--ease);
+}
+
+.deck-track .dot {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  border: 0.25rem solid var(--line);
+  background: var(--bg);
+  transition: transform calc(200ms * var(--motion)) var(--ease);
+}
+
+.deck-track .dot.done {
+  background: var(--line);
+}
+
+.deck-track .dot.here {
+  transform: scale(1.25);
+  box-shadow:
+    0 0 0 0.2rem var(--bg),
+    0 0 0 0.38rem var(--ink);
+}
+
+@media (max-width: 60rem) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "intro"
+      "trip"
+      "network"
+      "band";
+  }
+}
+
+@media (max-width: 40rem) {
+  .deck-track .dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-width: 0.18rem;
+  }
+
+  .net-row.current {
+    padding-top: 0.85rem;
+  }
+
+  .stop-label {
+    display: none;
+  }
 }
