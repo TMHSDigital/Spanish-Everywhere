@@ -90,6 +90,58 @@
           "en": "He is ready."
         }
       ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Madrid ___ en España.",
+          "options": ["es", "está"],
+          "answer": 1,
+          "explanation": "Where something is: estar."
+        },
+        {
+          "type": "choice",
+          "prompt": "Mi madre ___ médica.",
+          "options": ["es", "está"],
+          "answer": 0,
+          "explanation": "A profession: ser."
+        },
+        {
+          "type": "choice",
+          "prompt": "Hoy ___ muy cansado.",
+          "options": ["soy", "estoy"],
+          "answer": 1,
+          "explanation": "How you are right now: estar."
+        },
+        {
+          "type": "choice",
+          "prompt": "La fiesta ___ en mi casa.",
+          "options": ["es", "está"],
+          "answer": 0,
+          "explanation": "An event takes ser for where it happens."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ las cinco.",
+          "options": ["Son", "Están"],
+          "answer": 0,
+          "explanation": "The time: ser."
+        },
+        {
+          "type": "choice",
+          "prompt": "The soup is ready: la sopa ___ lista.",
+          "options": ["es", "está"],
+          "answer": 1,
+          "explanation": "Estar listo means ready; ser listo means clever."
+        },
+        {
+          "type": "text",
+          "prompt": "Nosotros ___ de Colombia. (We are from Colombia.)",
+          "answers": ["somos"]
+        }
+      ]
     }
   ]
 }

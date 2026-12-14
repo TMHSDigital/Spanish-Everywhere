@@ -13,10 +13,22 @@
         "The time-of-day greetings are a little more polite: buenos días in the morning, buenas tardes in the afternoon, and buenas noches in the evening and at night."
       ],
       "vocab": [
-        { "es": "hola", "en": "hello, hi" },
-        { "es": "buenos días", "en": "good morning" },
-        { "es": "buenas tardes", "en": "good afternoon" },
-        { "es": "buenas noches", "en": "good evening, good night" }
+        {
+          "es": "hola",
+          "en": "hello, hi"
+        },
+        {
+          "es": "buenos días",
+          "en": "good morning"
+        },
+        {
+          "es": "buenas tardes",
+          "en": "good afternoon"
+        },
+        {
+          "es": "buenas noches",
+          "en": "good evening, good night"
+        }
       ]
     },
     {
@@ -25,10 +37,22 @@
         "Use tú with friends, family and people your age, and usted with people you should be formal with. The question changes to match."
       ],
       "vocab": [
-        { "es": "¿Cómo te llamas?", "en": "What's your name? (informal)" },
-        { "es": "¿Cómo se llama usted?", "en": "What's your name? (formal)" },
-        { "es": "Me llamo Ana.", "en": "My name is Ana." },
-        { "es": "Mucho gusto.", "en": "Nice to meet you." },
+        {
+          "es": "¿Cómo te llamas?",
+          "en": "What's your name? (informal)"
+        },
+        {
+          "es": "¿Cómo se llama usted?",
+          "en": "What's your name? (formal)"
+        },
+        {
+          "es": "Me llamo Ana.",
+          "en": "My name is Ana."
+        },
+        {
+          "es": "Mucho gusto.",
+          "en": "Nice to meet you."
+        },
         {
           "es": "Encantado. / Encantada.",
           "en": "Pleased to meet you.",
@@ -39,18 +63,39 @@
     {
       "heading": "How are you?",
       "vocab": [
-        { "es": "¿Cómo estás?", "en": "How are you? (informal)" },
-        { "es": "¿Cómo está usted?", "en": "How are you? (formal)" },
-        { "es": "Bien, gracias. ¿Y tú?", "en": "Fine, thanks. And you?" },
-        { "es": "Más o menos.", "en": "So-so." }
+        {
+          "es": "¿Cómo estás?",
+          "en": "How are you? (informal)"
+        },
+        {
+          "es": "¿Cómo está usted?",
+          "en": "How are you? (formal)"
+        },
+        {
+          "es": "Bien, gracias. ¿Y tú?",
+          "en": "Fine, thanks. And you?"
+        },
+        {
+          "es": "Más o menos.",
+          "en": "So-so."
+        }
       ]
     },
     {
       "heading": "Saying goodbye",
       "vocab": [
-        { "es": "adiós", "en": "goodbye" },
-        { "es": "hasta luego", "en": "see you later" },
-        { "es": "hasta mañana", "en": "see you tomorrow" },
+        {
+          "es": "adiós",
+          "en": "goodbye"
+        },
+        {
+          "es": "hasta luego",
+          "en": "see you later"
+        },
+        {
+          "es": "hasta mañana",
+          "en": "see you tomorrow"
+        },
         {
           "es": "chao",
           "en": "bye",
@@ -61,9 +106,59 @@
     {
       "heading": "Putting it together",
       "examples": [
-        { "es": "Hola, ¿cómo te llamas?", "en": "Hi, what's your name?" },
-        { "es": "Me llamo Luis. ¿Y tú?", "en": "My name is Luis. And you?" },
-        { "es": "Me llamo Ana. Mucho gusto.", "en": "My name is Ana. Nice to meet you." }
+        {
+          "es": "Hola, ¿cómo te llamas?",
+          "en": "Hi, what's your name?"
+        },
+        {
+          "es": "Me llamo Luis. ¿Y tú?",
+          "en": "My name is Luis. And you?"
+        },
+        {
+          "es": "Me llamo Ana. Mucho gusto.",
+          "en": "My name is Ana. Nice to meet you."
+        }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "It is nine in the morning. You say:",
+          "options": ["Buenos días.", "Buenas noches.", "Hasta mañana."],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "You ask an older stranger their name, politely:",
+          "options": ["¿Cómo te llamas?", "¿Cómo se llama usted?"],
+          "answer": 1,
+          "explanation": "Usted is the polite form; te llamas is for friends, family and children."
+        },
+        {
+          "type": "text",
+          "prompt": "Me ___ Ana. (My name is Ana.)",
+          "answers": ["llamo"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Someone says «Mucho gusto». They mean:",
+          "options": ["Nice to meet you.", "Thank you very much.", "Good luck."],
+          "answer": 0
+        },
+        {
+          "type": "choice",
+          "prompt": "Which goodbye says you will see them tomorrow?",
+          "options": ["Hasta luego.", "Hasta mañana.", "Chao."],
+          "answer": 1
+        },
+        {
+          "type": "text",
+          "prompt": "Bien, gracias. ¿Y ___? (And you? Informal.)",
+          "answers": ["tú"],
+          "explanation": "Tú, 'you', has an accent; tu without one means 'your'."
+        }
       ]
     }
   ]

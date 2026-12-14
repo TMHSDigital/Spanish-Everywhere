@@ -9,29 +9,104 @@
     {
       "heading": "Zero to ten",
       "vocab": [
-        { "es": "cero", "en": "zero" },
+        {
+          "es": "cero",
+          "en": "zero"
+        },
         {
           "es": "uno",
           "en": "one",
           "note": "Becomes un before a masculine noun (un libro) and una before a feminine noun (una casa)."
         },
-        { "es": "dos", "en": "two" },
-        { "es": "tres", "en": "three" },
-        { "es": "cuatro", "en": "four" },
-        { "es": "cinco", "en": "five" },
-        { "es": "seis", "en": "six" },
-        { "es": "siete", "en": "seven" },
-        { "es": "ocho", "en": "eight" },
-        { "es": "nueve", "en": "nine" },
-        { "es": "diez", "en": "ten" }
+        {
+          "es": "dos",
+          "en": "two"
+        },
+        {
+          "es": "tres",
+          "en": "three"
+        },
+        {
+          "es": "cuatro",
+          "en": "four"
+        },
+        {
+          "es": "cinco",
+          "en": "five"
+        },
+        {
+          "es": "seis",
+          "en": "six"
+        },
+        {
+          "es": "siete",
+          "en": "seven"
+        },
+        {
+          "es": "ocho",
+          "en": "eight"
+        },
+        {
+          "es": "nueve",
+          "en": "nine"
+        },
+        {
+          "es": "diez",
+          "en": "ten"
+        }
       ]
     },
     {
       "heading": "How old are you?",
       "body": ["Spanish uses tener (to have) for age: you have years, rather than being them."],
       "vocab": [
-        { "es": "¿Cuántos años tienes?", "en": "How old are you? (informal)" },
-        { "es": "Tengo diez años.", "en": "I'm ten years old." }
+        {
+          "es": "¿Cuántos años tienes?",
+          "en": "How old are you? (informal)"
+        },
+        {
+          "es": "Tengo diez años.",
+          "en": "I'm ten years old."
+        }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "text",
+          "prompt": "Three plus four: write the number in Spanish.",
+          "answers": ["siete"]
+        },
+        {
+          "type": "text",
+          "prompt": "Ten minus two: write the number in Spanish.",
+          "answers": ["ocho"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Cinco is:",
+          "options": ["4", "5", "6"],
+          "answer": 1
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'I am eight years old'?",
+          "options": ["Soy ocho años.", "Tengo ocho años.", "Estoy ocho años."],
+          "answer": 1,
+          "explanation": "Age uses tener: in Spanish you 'have' years."
+        },
+        {
+          "type": "text",
+          "prompt": "¿Cuántos años ___? (How old are you? Informal.)",
+          "answers": ["tienes"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Nueve is:",
+          "options": ["9", "7", "19"],
+          "answer": 0
+        }
       ]
     }
   ]
