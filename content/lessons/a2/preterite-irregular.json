@@ -1,0 +1,105 @@
+{
+  "id": "preterite-irregular",
+  "level": "A2",
+  "order": 3,
+  "title": "Irregular pasts: fui, tuve, hice",
+  "title_es": "El pretérito irregular",
+  "summary": "The everyday verbs that break the preterite pattern: ser and ir, tener, estar, hacer, poder and decir. You need them to tell almost any story.",
+  "sections": [
+    {
+      "heading": "Ser and ir share one past",
+      "body": [
+        "Ser ('to be') and ir ('to go') have the same preterite. Context tells them apart: Fui al cine is 'I went to the cinema'; Fue un buen día is 'It was a good day'."
+      ],
+      "table": {
+        "caption": "Ser / ir",
+        "headers": ["", "pretérito"],
+        "rows": [
+          ["yo", "fui"],
+          ["tú", "fuiste"],
+          ["él, ella, usted", "fue"],
+          ["nosotros", "fuimos"],
+          ["vosotros", "fuisteis"],
+          ["ellos, ellas, ustedes", "fueron"]
+        ]
+      }
+    },
+    {
+      "heading": "New stems, one set of endings",
+      "body": [
+        "Many common verbs take a new stem in the preterite and share the endings -e, -iste, -o, -imos, -isteis, -ieron. These forms carry no written accent: tuve, not tuvé.",
+        "In hacer, the c becomes z before o: hizo. Stems ending in j, such as dij-, take -eron, not -ieron: dijeron."
+      ],
+      "table": {
+        "caption": "Raíces irregulares",
+        "headers": ["", "tener", "estar", "hacer", "poder", "decir"],
+        "rows": [
+          ["yo", "tuve", "estuve", "hice", "pude", "dije"],
+          ["tú", "tuviste", "estuviste", "hiciste", "pudiste", "dijiste"],
+          ["él, ella, usted", "tuvo", "estuvo", "hizo", "pudo", "dijo"],
+          ["nosotros", "tuvimos", "estuvimos", "hicimos", "pudimos", "dijimos"],
+          ["vosotros", "tuvisteis", "estuvisteis", "hicisteis", "pudisteis", "dijisteis"],
+          ["ellos, ellas, ustedes", "tuvieron", "estuvieron", "hicieron", "pudieron", "dijeron"]
+        ]
+      }
+    },
+    {
+      "heading": "In use",
+      "examples": [
+        { "es": "Ayer fui al mercado.", "en": "Yesterday I went to the market." },
+        { "es": "La película fue muy buena.", "en": "The film was very good." },
+        { "es": "Tuvimos un problema con el coche.", "en": "We had a problem with the car." },
+        { "es": "¿Qué hiciste el fin de semana?", "en": "What did you do at the weekend?" },
+        { "es": "Estuve en Lima tres días.", "en": "I was in Lima for three days." },
+        { "es": "No pude dormir.", "en": "I couldn't sleep." },
+        { "es": "Me dijeron que no.", "en": "They told me no." }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "text",
+          "prompt": "Ayer yo ___ a la playa. (ir)",
+          "answers": ["fui"]
+        },
+        {
+          "type": "text",
+          "prompt": "¿Qué ___ tú anoche? (hacer)",
+          "answers": ["hiciste"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Ella ___ la cena. (hacer)",
+          "options": ["hizo", "hició", "hice"],
+          "answer": 0,
+          "explanation": "The c becomes z before o, and there is no accent: hizo."
+        },
+        {
+          "type": "choice",
+          "prompt": "Ellos me ___ la verdad. (decir)",
+          "options": ["dijieron", "dijeron", "decieron"],
+          "answer": 1,
+          "explanation": "After j, the ending is -eron."
+        },
+        {
+          "type": "text",
+          "prompt": "Nosotros ___ mucho trabajo la semana pasada. (tener)",
+          "answers": ["tuvimos"]
+        },
+        {
+          "type": "choice",
+          "prompt": "«El concierto fue increíble.» Here fue comes from:",
+          "options": ["ser", "ir"],
+          "answer": 0,
+          "explanation": "The concert was incredible: ser. 'Fue al concierto' would be ir."
+        },
+        {
+          "type": "text",
+          "prompt": "Lo siento, no ___ venir. (I'm sorry, I couldn't come. poder)",
+          "answers": ["pude"]
+        }
+      ]
+    }
+  ]
+}

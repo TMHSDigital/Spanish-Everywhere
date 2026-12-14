@@ -1,0 +1,94 @@
+{
+  "id": "question-words",
+  "level": "A1",
+  "order": 7,
+  "title": "Asking questions: qué, quién, dónde",
+  "title_es": "Las palabras interrogativas",
+  "summary": "The words that start a question, with their accents, and the upside-down question mark that opens every question in writing.",
+  "sections": [
+    {
+      "heading": "The question words",
+      "body": [
+        "Every question word has a written accent: qué, quién, dónde. Without it, que and donde are ordinary linking words ('that', 'where' in a statement).",
+        "A written question opens with ¿ and closes with ?. Questions that can be answered yes or no often just raise the voice at the end: ¿Hablas inglés?"
+      ],
+      "vocab": [
+        { "es": "¿qué?", "en": "what?" },
+        { "es": "¿quién? / ¿quiénes?", "en": "who? (one / more than one)" },
+        { "es": "¿dónde?", "en": "where?" },
+        { "es": "¿adónde?", "en": "where to?" },
+        { "es": "¿de dónde?", "en": "where from?" },
+        { "es": "¿cuándo?", "en": "when?" },
+        { "es": "¿cómo?", "en": "how?" },
+        {
+          "es": "¿por qué?",
+          "en": "why?",
+          "note": "The answer uses porque, one word with no accent: because."
+        },
+        { "es": "¿cuánto? / ¿cuánta?", "en": "how much?" },
+        { "es": "¿cuántos? / ¿cuántas?", "en": "how many?" },
+        {
+          "es": "¿cuál? / ¿cuáles?",
+          "en": "which? what?",
+          "note": "¿Cuál es tu número? asks for one from a set, where English says 'what'."
+        }
+      ]
+    },
+    {
+      "heading": "Questions you will hear",
+      "examples": [
+        { "es": "¿Qué hora es?", "en": "What time is it?" },
+        { "es": "¿Quién es?", "en": "Who is it?" },
+        { "es": "¿Dónde está la estación?", "en": "Where is the station?" },
+        { "es": "¿De dónde eres?", "en": "Where are you from?" },
+        { "es": "¿Cuándo es tu cumpleaños?", "en": "When is your birthday?" },
+        { "es": "¿Por qué estudias español?", "en": "Why are you learning Spanish?" },
+        { "es": "¿Cuántos hermanos tienes?", "en": "How many brothers and sisters do you have?" },
+        { "es": "¿Cuál es tu nombre?", "en": "What is your name?" }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "¿___ está el baño? (Where is the toilet?)",
+          "options": ["Dónde", "Cuándo", "Quién"],
+          "answer": 0
+        },
+        {
+          "type": "text",
+          "prompt": "¿De ___ eres? (Where are you from?)",
+          "answers": ["dónde"],
+          "explanation": "Dónde takes an accent in a question."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿___ hermanas tienes? (How many sisters?)",
+          "options": ["Cuántos", "Cuántas", "Cuánto"],
+          "answer": 1,
+          "explanation": "Hermanas is feminine plural: cuántas."
+        },
+        {
+          "type": "choice",
+          "prompt": "«¿Por qué llegas tarde?» «___ perdí el autobús.»",
+          "options": ["Por qué", "Porque"],
+          "answer": 1,
+          "explanation": "The answer 'because' is porque, one word, no accent."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿___ es tu número de teléfono?",
+          "options": ["Qué", "Cuál"],
+          "answer": 1,
+          "explanation": "Asking for one item of a kind (your number, your name) takes cuál with ser."
+        },
+        {
+          "type": "text",
+          "prompt": "¿___ te llamas? (What's your name? Literally 'How do you call yourself?')",
+          "answers": ["cómo"]
+        }
+      ]
+    }
+  ]
+}

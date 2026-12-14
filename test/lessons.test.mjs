@@ -13,10 +13,18 @@ const exercisesOf = (lesson) => lesson.sections.flatMap((s) => s.exercises ?? []
 const cardsOf = (lesson) =>
   lesson.sections.flatMap((s) => [...(s.vocab ?? []), ...(s.examples ?? [])]);
 
-test("A1 runs from greetings and numbers to verbs, articles and the café", () => {
+test("A1 runs from greetings and numbers to verbs, articles, the café, likes and questions", () => {
   assert.deepEqual(
     lessons.filter((l) => l.level === "A1").map((l) => l.id),
-    ["greetings", "numbers-0-10", "present-regular", "gender-articles", "cafe-ordering"],
+    [
+      "greetings",
+      "numbers-0-10",
+      "present-regular",
+      "gender-articles",
+      "cafe-ordering",
+      "gustar",
+      "question-words",
+    ],
   );
 });
 
@@ -87,6 +95,8 @@ test("A2 runs from ser and estar through the past tenses to comparisons", () => 
   assert.deepEqual(a2, [
     "ser-vs-estar",
     "preterite",
+    "preterite-irregular",
+    "present-perfect",
     "forms-of-you",
     "imperfect-preterite",
     "reflexive-routine",

@@ -1,0 +1,110 @@
+{
+  "id": "gustar",
+  "level": "A1",
+  "order": 6,
+  "title": "Likes and dislikes: me gusta",
+  "title_es": "Me gusta, no me gusta",
+  "summary": "Say what you like and don't like. Gustar works back to front: the thing you like is the subject, so it agrees with the thing, not with you.",
+  "sections": [
+    {
+      "heading": "How gustar works",
+      "body": [
+        "Me gusta el café means 'coffee pleases me'. The person goes first as me, te, le, nos, os or les, and gustar agrees with what is liked: gusta for one thing or an action, gustan for more than one.",
+        "To say you don't like something, put no in front: No me gusta el té.",
+        "Le gusta can mean he, she or you (formal), so speakers often add who: a él, a ella, a usted. A mí me gusta adds emphasis: I like it."
+      ],
+      "table": {
+        "caption": "Gustar con cada persona",
+        "headers": ["", "one thing or an action", "more than one thing"],
+        "english_columns": [0],
+        "rows": [
+          ["I like", "me gusta", "me gustan"],
+          ["you like (informal)", "te gusta", "te gustan"],
+          ["he, she likes; you like (formal)", "le gusta", "le gustan"],
+          ["we like", "nos gusta", "nos gustan"],
+          ["you all like (Spain)", "os gusta", "os gustan"],
+          ["they like; you all like", "les gusta", "les gustan"]
+        ]
+      }
+    },
+    {
+      "heading": "Saying it",
+      "examples": [
+        { "es": "Me gusta el chocolate.", "en": "I like chocolate." },
+        { "es": "Me gustan los perros.", "en": "I like dogs." },
+        { "es": "¿Te gusta bailar?", "en": "Do you like dancing?" },
+        { "es": "No me gusta el fútbol.", "en": "I don't like football." },
+        {
+          "es": "A mi hermana le gustan las películas de terror.",
+          "en": "My sister likes horror films."
+        },
+        { "es": "Nos gusta mucho esta ciudad.", "en": "We really like this city." },
+        { "es": "Me encanta la música.", "en": "I love music." }
+      ]
+    },
+    {
+      "heading": "Useful words",
+      "body": [
+        "Encantar ('to love', for things and activities: me encanta bailar) works the same way: me encanta, me encantan. Mucho goes after gustar: me gusta mucho. To agree with someone who likes something, say a mí también; to agree with someone who doesn't, say a mí tampoco."
+      ],
+      "vocab": [
+        { "es": "mucho", "en": "a lot, very much" },
+        { "es": "un poco", "en": "a little" },
+        { "es": "a mí también", "en": "me too" },
+        {
+          "es": "a mí tampoco",
+          "en": "me neither",
+          "note": "After a negative: No me gusta. A mí tampoco."
+        },
+        { "es": "me encanta", "en": "I love (it)" }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "choice",
+          "prompt": "Me ___ los gatos.",
+          "options": ["gusta", "gustan"],
+          "answer": 1,
+          "explanation": "Los gatos is plural, so gustan."
+        },
+        {
+          "type": "choice",
+          "prompt": "¿Te ___ cocinar?",
+          "options": ["gusta", "gustan"],
+          "answer": 0,
+          "explanation": "An action (an infinitive) takes gusta."
+        },
+        {
+          "type": "text",
+          "prompt": "___ gusta el café. (I like coffee.)",
+          "answers": ["me"]
+        },
+        {
+          "type": "text",
+          "prompt": "A Carlos ___ gusta el fútbol. (Carlos likes football.)",
+          "answers": ["le"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Someone says «No me gusta el té». You don't like it either:",
+          "options": ["A mí también.", "A mí tampoco."],
+          "answer": 1,
+          "explanation": "Tampoco agrees with a negative."
+        },
+        {
+          "type": "choice",
+          "prompt": "How do you say 'We love the beach'?",
+          "options": [
+            "Nos encanta la playa.",
+            "Nosotros encantamos la playa.",
+            "Nos encantan la playa."
+          ],
+          "answer": 0,
+          "explanation": "Like gustar: nos for 'we', and encanta agrees with la playa."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "present-perfect",
+  "level": "A2",
+  "order": 4,
+  "title": "Have you ever...? The present perfect",
+  "title_es": "El pretérito perfecto compuesto",
+  "summary": "He comido, has visto: haber plus a past participle. How to form it, the irregular participles, and why Spain uses it far more than most of Latin America.",
+  "sections": [
+    {
+      "heading": "Haber plus a participle",
+      "body": [
+        "The present perfect is the present of haber plus a past participle. Regular participles end in -ado for -ar verbs and -ido for -er and -ir verbs: hablado, comido, vivido. The participle never changes: ella ha comido, ellos han comido.",
+        "Nothing comes between haber and the participle. Pronouns and no go before haber: No lo he visto."
+      ],
+      "table": {
+        "caption": "Haber + participio",
+        "headers": ["", "haber", "hablar", "comer"],
+        "rows": [
+          ["yo", "he", "he hablado", "he comido"],
+          ["tú", "has", "has hablado", "has comido"],
+          ["él, ella, usted", "ha", "ha hablado", "ha comido"],
+          ["nosotros", "hemos", "hemos hablado", "hemos comido"],
+          ["vosotros", "habéis", "habéis hablado", "habéis comido"],
+          ["ellos, ellas, ustedes", "han", "han hablado", "han comido"]
+        ]
+      }
+    },
+    {
+      "heading": "Irregular participles",
+      "vocab": [
+        { "es": "hacer: hecho", "en": "done, made" },
+        { "es": "decir: dicho", "en": "said" },
+        { "es": "ver: visto", "en": "seen" },
+        { "es": "escribir: escrito", "en": "written" },
+        { "es": "poner: puesto", "en": "put" },
+        { "es": "volver: vuelto", "en": "come back" },
+        { "es": "abrir: abierto", "en": "opened" },
+        { "es": "romper: roto", "en": "broken" }
+      ]
+    },
+    {
+      "heading": "Where it is used",
+      "body": [
+        "Across the Spanish-speaking world the present perfect is used for experience up to now: ¿Has estado alguna vez en Cuba? ('Have you ever been to Cuba?'). In Argentina and parts of Latin America you will also hear the preterite here: ¿Alguna vez estuviste en Cuba?",
+        "In most of Spain it is also the normal tense for anything that happened today: Hoy he comido paella. In most of Latin America the preterite is used instead, even for today and for 'yet' and 'already': Hoy comí paella; ¿Ya comiste? Both are correct; use the one you hear around you."
+      ],
+      "examples": [
+        { "es": "¿Has estado alguna vez en México?", "en": "Have you ever been to Mexico?" },
+        { "es": "Nunca he visto la nieve.", "en": "I have never seen snow." },
+        {
+          "es": "Todavía no he hecho los deberes.",
+          "en": "I haven't done my homework yet.",
+          "note": "Spain. In most of Latin America: Todavía no hice la tarea."
+        },
+        {
+          "es": "Esta mañana he ido al médico.",
+          "en": "This morning I went to the doctor. (Spain)"
+        },
+        {
+          "es": "Esta mañana fui al médico.",
+          "en": "This morning I went to the doctor. (most of Latin America)"
+        }
+      ]
+    },
+    {
+      "heading": "Check yourself",
+      "exercises": [
+        {
+          "type": "text",
+          "prompt": "Yo nunca ___ estado en Argentina. (I have never been to Argentina.)",
+          "answers": ["he"]
+        },
+        {
+          "type": "text",
+          "prompt": "¿___ comido ya? (Have you eaten yet? tú)",
+          "answers": ["has"]
+        },
+        {
+          "type": "choice",
+          "prompt": "Ellos han ___ la puerta. (abrir)",
+          "options": ["abrido", "abierto", "abrieron"],
+          "answer": 1,
+          "explanation": "Abrir has an irregular participle: abierto."
+        },
+        {
+          "type": "choice",
+          "prompt": "Where does no go? 'I haven't seen it.'",
+          "options": ["No lo he visto.", "Lo he no visto.", "He no lo visto."],
+          "answer": 0,
+          "explanation": "No and pronouns go before haber; nothing splits haber from the participle."
+        },
+        {
+          "type": "text",
+          "prompt": "¿Qué has ___ hoy? (What have you done today? hacer)",
+          "answers": ["hecho"]
+        },
+        {
+          "type": "choice",
+          "prompt": "In Mexico, a friend asks if you have eaten yet. They will most likely say:",
+          "options": ["¿Ya comiste?", "¿Ya has comido?"],
+          "answer": 0,
+          "explanation": "Most of Latin America uses the preterite here; ¿Ya has comido? is what you would hear in most of Spain."
+        }
+      ]
+    }
+  ]
+}
