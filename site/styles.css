@@ -1519,3 +1519,25 @@ kbd {
   left: 50%;
   width: 3rem;
 }
+
+.accent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  font-weight: 700;
+}
+
+.accent select {
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0.2rem 0.7rem;
+  border: 2px solid var(--hair);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.accent .note {
+  font-weight: 400;
+}

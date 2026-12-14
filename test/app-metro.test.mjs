@@ -151,3 +151,18 @@ test("a word with a vulgar meaning somewhere says so, in the list and on its pag
   page.go(`#/word/${entry.id}`);
   assert.equal($("p.caution").textContent, `Take care: ${entry.caution}`);
 });
+
+test("lessons read aloud in Spain's accent until the learner picks another", () => {
+  page.go("#/lesson/greetings");
+  page.main.querySelector("button.listen").click();
+  assert.equal(page.spoken.at(-1).lang, "es-ES");
+  const select = $("#voice-accent");
+  select.value = "es-MX";
+  select.dispatch("change");
+  page.main.querySelector("button.listen").click();
+  assert.equal(page.spoken.at(-1).lang, "es-MX");
+  page.go("#/lesson/greetings");
+  assert.equal($("#voice-accent").value, "es-MX", "the choice is remembered");
+  page.main.querySelector("button.listen").click();
+  assert.equal(page.spoken.at(-1).lang, "es-MX");
+});

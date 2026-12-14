@@ -48,7 +48,57 @@ function h(tag, attrs = {}, ...children) {
 
 const es = (text) => h("span", { lang: "es" }, text);
 
-function speak(text, lang = "es-ES") {
+// The accent lessons and decks are read in: the learner's choice, kept in
+// this browser, or Spain's by default. Slang is always read in the voice of
+// its first country.
+const VOICE_KEY = "spanish-everywhere:voice";
+const ACCENTS = [
+  ["es-ES", "Spain"],
+  ["es-MX", "Mexico"],
+  ["es-US", "the United States"],
+  ["es-AR", "Argentina"],
+  ["es-CO", "Colombia"],
+];
+
+function lessonLang() {
+  try {
+    const saved = store()?.getItem(VOICE_KEY);
+    return ACCENTS.some(([code]) => code === saved) ? saved : "es-ES";
+  } catch {
+    return "es-ES";
+  }
+}
+
+function accentPicker() {
+  if (!("speechSynthesis" in window)) return null;
+  const current = lessonLang();
+  const select = h(
+    "select",
+    { id: "voice-accent" },
+    ACCENTS.map(([code, name]) => h("option", { value: code, selected: code === current }, name)),
+  );
+  select.value = current;
+  select.addEventListener("change", () => {
+    try {
+      store()?.setItem(VOICE_KEY, select.value);
+    } catch {
+      // Storage blocked: the choice lasts only for this page.
+    }
+    chosenLang = select.value;
+  });
+  return h(
+    "p",
+    { class: "accent" },
+    h("label", { for: "voice-accent" }, "Listen with an accent from "),
+    select,
+    h("span", { class: "note" }, " Your browser reads it with the closest voice it has."),
+  );
+}
+
+// Set when the picker changes, so a blocked storage still honours it.
+let chosenLang = null;
+
+function speak(text, lang = chosenLang ?? lessonLang()) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
@@ -684,6 +734,7 @@ function lesson(id) {
           h("span", { class: "len" }, `about ${deckMinutes(cards)} min`),
         )
       : null,
+    accentPicker(),
     l.sections.map((s, si) =>
       h(
         "section",
@@ -979,6 +1030,7 @@ function practiceDeck(cards, { crumbs, heading, backLink, empty, lessonId, deckI
       h("label", { for: "practice-shuffle" }, shuffleBox, " Shuffle"),
       h("label", { for: "practice-english" }, englishBox, " Show English first"),
     ),
+    accentPicker(),
     resumed,
     track,
     card,
@@ -1258,7 +1310,7 @@ function progressSection() {
     h(
       "p",
       {},
-      "To show which lessons you have practised and which words to review, the site remembers two things: the lessons whose practice deck you finished, and the words you marked Again and have not got right since. They are kept only in this browser and are never sent anywhere. There are no accounts, cookies or analytics. A practice deck you leave half way is also kept, so you can pick it up again, but only until you close the tab.",
+      "To show which lessons you have practised and which words to review, the site remembers two things: the lessons whose practice deck you finished, and the words you marked Again and have not got right since. They are kept only in this browser and are never sent anywhere. There are no accounts, cookies or analytics. If you pick an accent for Listen, that choice is kept here too. A practice deck you leave half way is also kept, so you can pick it up again, but only until you close the tab.",
     ),
     h(
       "p",
