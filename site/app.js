@@ -451,6 +451,13 @@ function home() {
             n
               ? lineStrip(lv.id, { done, current: next?.id, labels: current })
               : h("span", { class: "empty-line" }, "No lessons yet"),
+            current
+              ? h(
+                  "p",
+                  { class: "here-label", "aria-hidden": "true" },
+                  `Next stop: ${shortTitle(next)}`,
+                )
+              : null,
           );
         }),
       ),

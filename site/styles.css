@@ -1496,3 +1496,19 @@ kbd {
     display: none;
   }
 }
+
+/* On a phone, where tilted names do not fit, the current line names its
+   next stop in a line of text under the strip instead. */
+.here-label {
+  display: none;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 40rem) {
+  .here-label {
+    display: block;
+  }
+}
