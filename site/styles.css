@@ -43,7 +43,7 @@
   --warn: #8a5a00;
   /* Line colours, one per level. --on-line is the text on a filled badge. */
   --a1: #c8102e;
-  --a2: #f2a100;
+  --a2: #b57700;
   --b1: #00804f;
   --b2: #0067c0;
   --c1: #7a2d8c;
@@ -1084,7 +1084,6 @@ kbd {
   font-size: clamp(2.5rem, 8vw, 4rem);
   font-weight: 900;
   line-height: 1;
-  color: var(--line);
 }
 
 .examples {
@@ -1540,4 +1539,9 @@ kbd {
 
 .accent .note {
   font-weight: 400;
+}
+
+/* The logo's ring follows the A1 red of the current theme. */
+.brand .ring {
+  stroke: var(--a1);
 }

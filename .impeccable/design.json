@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T04:11:18.740Z",
+  "title": "Design System: Spanish Everywhere",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Signage White",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#cecece",
+          "#eeeeee"
+        ],
+        "night": "#121211"
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Platform Grey",
+        "canonical": "oklch(95.7% 0.004 106.5)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242422",
+          "#424240",
+          "#636361",
+          "#868684",
+          "#ababa8",
+          "#cececb",
+          "#efefec"
+        ],
+        "night": "#1e1e1c"
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "oklch(23.0% 0.004 106.7)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242422",
+          "#424240",
+          "#636361",
+          "#868684",
+          "#ababa8",
+          "#cececb",
+          "#efefec"
+        ],
+        "night": "#f2f2ee"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "oklch(44.8% 0.010 106.8)",
+        "tonalRamp": [
+          "#0c0b07",
+          "#24241f",
+          "#43433d",
+          "#64645d",
+          "#878780",
+          "#ababa4",
+          "#cecec7",
+          "#efefe8"
+        ],
+        "night": "#b4b4ac"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Ink",
+        "canonical": "oklch(23.0% 0.004 106.7)",
+        "tonalRamp": [
+          "#0b0b09",
+          "#242422",
+          "#424240",
+          "#636361",
+          "#868684",
+          "#ababa8",
+          "#cececb",
+          "#efefec"
+        ],
+        "night": "#f2f2ee"
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(88.1% 0.008 106.6)",
+        "tonalRamp": [
+          "#0b0b08",
+          "#242420",
+          "#43433e",
+          "#64645e",
+          "#868681",
+          "#ababa5",
+          "#cecec8",
+          "#efefe9"
+        ],
+        "night": "#3a3a36"
+      },
+      "right": {
+        "role": "feedback",
+        "displayName": "Right Green",
+        "canonical": "oklch(52.8% 0.123 158.1)",
+        "tonalRamp": [
+          "#000f06",
+          "#012c19",
+          "#065030",
+          "#077649",
+          "#339c69",
+          "#5ec28d",
+          "#82e6af",
+          "#c5fedc"
+        ],
+        "night": "#4cc38a"
+      },
+      "wrong": {
+        "role": "feedback",
+        "displayName": "Wrong Red",
+        "canonical": "oklch(53.0% 0.207 22.3)",
+        "tonalRamp": [
+          "#1f0002",
+          "#49030b",
+          "#7e0c1b",
+          "#b8122b",
+          "#e93d48",
+          "#fe7f7d",
+          "#ffb9b6",
+          "#fee9e7"
+        ],
+        "night": "#ff6b7a"
+      },
+      "warn": {
+        "role": "feedback",
+        "displayName": "Caution Amber-Brown",
+        "canonical": "oklch(50.8% 0.108 73.3)",
+        "tonalRamp": [
+          "#130900",
+          "#331f02",
+          "#5c3a00",
+          "#85590f",
+          "#ad7b32",
+          "#d4a059",
+          "#f9c37c",
+          "#feebd4"
+        ],
+        "night": "#f2b84b"
+      },
+      "line-a1": {
+        "role": "line",
+        "displayName": "Line Red, A1 Beginner",
+        "canonical": "oklch(53.0% 0.207 22.3)",
+        "tonalRamp": [
+          "#1f0002",
+          "#49030b",
+          "#7e0c1b",
+          "#b8122b",
+          "#e93d48",
+          "#fe7f7d",
+          "#ffb9b6",
+          "#fee9e7"
+        ],
+        "night": "#ef4155",
+        "cssVar": "--a1",
+        "lineClass": "line-a1"
+      },
+      "line-a2": {
+        "role": "line",
+        "displayName": "Line Amber, A2 Elementary",
+        "canonical": "oklch(77.0% 0.164 73.2)",
+        "tonalRamp": [
+          "#130900",
+          "#341f00",
+          "#5b3b02",
+          "#875801",
+          "#b57700",
+          "#e49918",
+          "#fec16e",
+          "#ffebd3"
+        ],
+        "night": "#f5b02a",
+        "cssVar": "--a2",
+        "lineClass": "line-a2",
+        "onLine": "#1d1d1b",
+        "note": "2.1:1 on white; below 3:1 for non-text. Not for text."
+      },
+      "line-b1": {
+        "role": "line",
+        "displayName": "Line Green, B1 Intermediate",
+        "canonical": "oklch(52.8% 0.123 158.1)",
+        "tonalRamp": [
+          "#000f06",
+          "#012c19",
+          "#065030",
+          "#077649",
+          "#339c69",
+          "#5ec28d",
+          "#82e6af",
+          "#c5fedc"
+        ],
+        "night": "#2fb57a",
+        "cssVar": "--b1",
+        "lineClass": "line-b1"
+      },
+      "line-b2": {
+        "role": "line",
+        "displayName": "Line Blue, B2 Upper intermediate",
+        "canonical": "oklch(51.5% 0.161 253.3)",
+        "tonalRamp": [
+          "#000b1e",
+          "#022448",
+          "#08427b",
+          "#0d63b5",
+          "#3287e3",
+          "#6eaefa",
+          "#add1fd",
+          "#e3f0ff"
+        ],
+        "night": "#4a9bf0",
+        "cssVar": "--b2",
+        "lineClass": "line-b2"
+      },
+      "line-c1": {
+        "role": "line",
+        "displayName": "Line Purple, C1 Advanced",
+        "canonical": "oklch(45.0% 0.162 319.5)",
+        "tonalRamp": [
+          "#17001e",
+          "#3b0247",
+          "#651576",
+          "#893d9c",
+          "#af61c2",
+          "#d686ea",
+          "#eeb6fc",
+          "#fae7ff"
+        ],
+        "night": "#b773cb",
+        "cssVar": "--c1",
+        "lineClass": "line-c1"
+      },
+      "line-c2": {
+        "role": "line",
+        "displayName": "Line Grey, C2 Proficient",
+        "canonical": "oklch(49.8% 0.009 253.9)",
+        "tonalRamp": [
+          "#090b0f",
+          "#212429",
+          "#3f4347",
+          "#606469",
+          "#82878c",
+          "#a7abb1",
+          "#caced4",
+          "#eaeff5"
+        ],
+        "night": "#a3a7ad",
+        "cssVar": "--c2",
+        "lineClass": "line-c2"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles (h1)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings (h2); in lessons under a 4px line-coloured rule."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Stop names in a route, h3."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Intro paragraph under a title, in Faded Ink."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, max 68ch; 1.0625rem under 40rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Breadcrumbs, lengths, stop counts, chips."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Level codes in line badges."
+      },
+      "flashcard": {
+        "displayName": "Flashcard",
+        "purpose": "Flashcard front."
+      }
+    },
+    "shadows": [
+      {
+        "name": "current-stop-ring",
+        "value": "0 0 0 0.3rem var(--bg), 0 0 0 0.55rem var(--ink)",
+        "purpose": "Halo marking the current stop. A ring, not elevation."
+      },
+      {
+        "name": "current-dot-ring",
+        "value": "0 0 0 0.2rem var(--bg), 0 0 0 0.38rem var(--ink)",
+        "purpose": "Same halo on the smaller deck-track dot."
+      },
+      {
+        "name": "empty-code-ring",
+        "value": "inset 0 0 0 2px var(--hair)",
+        "purpose": "Open roundel for a country with no words."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve for all transitions."
+      },
+      {
+        "name": "motion-factor",
+        "value": "--motion: 1 (0 under prefers-reduced-motion)",
+        "purpose": "Every duration is multiplied by it."
+      },
+      {
+        "name": "button",
+        "value": "160ms",
+        "purpose": "Button lift (translateY -1px hover, +1px active) and fill change."
+      },
+      {
+        "name": "stop",
+        "value": "200ms",
+        "purpose": "Stop and deck dot scale on hover or when current."
+      },
+      {
+        "name": "deck-fill",
+        "value": "300ms",
+        "purpose": "Deck track fill growing along the line."
+      },
+      {
+        "name": "reveal",
+        "value": "380ms",
+        "purpose": "Flashcard answer: fade, clip from top, 0.5rem drop."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "40rem",
+        "purpose": "Max-width. Body 1.0625rem, strip wraps under name, tilted labels replaced by a next-stop line."
+      },
+      {
+        "name": "stack",
+        "value": "60rem",
+        "purpose": "Max-width. Start page stacks to one column."
+      }
+    ],
+    "borders": [
+      {
+        "name": "section-rule",
+        "value": "4px solid var(--rule)",
+        "purpose": "Top bar, footer, start-page sections, lesson h2 (in line colour)."
+      },
+      {
+        "name": "frame",
+        "value": "3px solid var(--ink)",
+        "purpose": "Buttons, next-stop board, flashcard, table head rule."
+      },
+      {
+        "name": "hairline",
+        "value": "2px solid var(--hair)",
+        "purpose": "List rows, chips, fields, options."
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Alegreya Sans",
+        "license": "OFL",
+        "files": [
+          "alegreya-sans-latin-400-normal.woff2",
+          "alegreya-sans-latin-400-italic.woff2",
+          "alegreya-sans-latin-700-normal.woff2",
+          "alegreya-sans-latin-900-normal.woff2"
+        ],
+        "hosting": "self-hosted in site/fonts, 900 preloaded"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink pill for the main action when there is no level context.",
+      "html": "<button class=\"ds-btn-primary\">Show answer</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; border: 3px solid var(--ink, #1d1d1b); border-radius: 999px; padding: 0.45rem 1.35rem; font-family: \"Alegreya Sans\", system-ui, sans-serif; font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: transform 160ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), background-color 160ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--ink, #1d1d1b); color: var(--bg, #ffffff); } .ds-btn-primary:hover { transform: translateY(-1px); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--ink, #1d1d1b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Pill filled with the level's line colour; used for Continue and Practise inside a level.",
+      "html": "<button class=\"ds-btn-line\">Continue</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; border: 3px solid var(--ink, #1d1d1b); border-radius: 999px; padding: 0.45rem 1.35rem; font-family: \"Alegreya Sans\", system-ui, sans-serif; font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: transform 160ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), background-color 160ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: var(--a1, #c8102e); border-color: var(--a1, #c8102e); color: #ffffff; } .ds-btn-line:hover { transform: translateY(-1px); } .ds-btn-line:active { transform: translateY(1px); } .ds-btn-line:focus-visible { outline: 3px solid var(--ink, #1d1d1b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Transparent pill with an ink frame for secondary actions such as Previous and Check.",
+      "html": "<button class=\"ds-btn-secondary\">Next stop: Ser and estar</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; border: 3px solid var(--ink, #1d1d1b); border-radius: 999px; padding: 0.45rem 1.35rem; font-family: \"Alegreya Sans\", system-ui, sans-serif; font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: transform 160ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), background-color 160ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); background: transparent; color: var(--ink, #1d1d1b); } .ds-btn-secondary:hover { background: var(--panel, #f1f1ee); transform: translateY(-1px); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--ink, #1d1d1b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-text",
+      "description": "Typed answer or search field; hairline at rest, ink on focus, caret in the line colour.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Search words\" aria-label=\"Search words\">",
+      "css": ".ds-input { font-family: \"Alegreya Sans\", system-ui, sans-serif; font-size: 1.125rem; min-height: 2.75rem; padding: 0.35rem 0.9rem; border: 2px solid var(--hair, #d8d8d2); border-radius: 10px; background: var(--bg, #ffffff); color: var(--ink, #1d1d1b); caret-color: var(--a1, #c8102e); } .ds-input:focus { border-color: var(--ink, #1d1d1b); outline: none; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Bold links over a 4px ink rule; the current page is underlined with a 4px ink bar.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Lessons</a><a href=\"#\">Words by country</a><a href=\"#\">About</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-family: \"Alegreya Sans\", system-ui, sans-serif; font-weight: 700; font-size: 1.125rem; border-bottom: 4px solid var(--ink, #1d1d1b); padding: 0.5rem 0; } .ds-nav a { color: var(--ink, #1d1d1b); text-decoration: none; padding: 0.35rem 0; border-bottom: 4px solid transparent; } .ds-nav a:hover { border-bottom-color: var(--hair, #d8d8d2); } .ds-nav a[aria-current=\"page\"] { border-bottom-color: var(--ink, #1d1d1b); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #1d1d1b); outline-offset: 3px; border-radius: 4px; }"
+    },
+    {
+      "name": "Line Badge",
+      "kind": "chip",
+      "refersTo": "badge-line",
+      "description": "Pill in the line colour naming a level; A2 takes ink text.",
+      "html": "<span class=\"ds-badge\">A1</span> <span class=\"ds-badge ds-badge-a2\">A2</span> <span class=\"ds-badge ds-badge-b2\">B2</span>",
+      "css": ".ds-badge { display: inline-grid; place-items: center; min-width: 3.25rem; height: 2.25rem; padding: 0 0.7rem; border-radius: 999px; background: var(--a1, #c8102e); color: #ffffff; font-family: \"Alegreya Sans\", system-ui, sans-serif; font-weight: 900; font-size: 1.15rem; letter-spacing: 0.02em; } .ds-badge-a2 { background: var(--a2, #b57700); color: #1d1d1b; } .ds-badge-b2 { background: var(--b2, #0067c0); }"
+    },
+    {
+      "name": "Country Station",
+      "kind": "chip",
+      "refersTo": "station-chip",
+      "description": "Pill with an ink roundel holding the country code, the name and a word count; current inverts to ink.",
+      "html": "<a class=\"ds-stn\" href=\"#\"><span class=\"ds-code\">MX</span>Mexico <span class=\"ds-n\">5</span></a> <a class=\"ds-stn\" href=\"#\" aria-current=\"page\"><span class=\"ds-code\">AR</span>Argentina <span class=\"ds-n\">5</span></a>",
+      "css": ".ds-stn { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.2rem 0.8rem 0.2rem 0.25rem; border-radius: 999px; border: 2px solid var(--hair, #d8d8d2); background: var(--bg, #ffffff); color: var(--ink, #1d1d1b); text-decoration: none; font-family: \"Alegreya Sans\", system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; } .ds-stn:hover { border-color: var(--ink, #1d1d1b); } .ds-stn:focus-visible { outline: 3px solid var(--ink, #1d1d1b); outline-offset: 3px; } .ds-code { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--ink, #1d1d1b); color: var(--bg, #ffffff); font-size: 0.78rem; font-weight: 900; letter-spacing: 0.03em; } .ds-n { color: var(--muted, #55554f); font-weight: 400; } .ds-stn[aria-current] { border-color: var(--ink, #1d1d1b); background: var(--ink, #1d1d1b); color: var(--bg, #ffffff); } .ds-stn[aria-current] .ds-code { background: var(--bg, #ffffff); color: var(--ink, #1d1d1b); } .ds-stn[aria-current] .ds-n { color: inherit; }"
+    },
+    {
+      "name": "Line Strip",
+      "kind": "custom",
+      "refersTo": "stop",
+      "description": "Signature: progress as a line of stops. Filled is done, open is ahead, ink-haloed is current.",
+      "html": "<ol class=\"ds-strip\" aria-label=\"A1 line\"><li><a class=\"ds-stop ds-done\" href=\"#\" aria-label=\"Stop 1, done\"></a></li><li><a class=\"ds-stop ds-done\" href=\"#\" aria-label=\"Stop 2, done\"></a></li><li><a class=\"ds-stop\" href=\"#\" aria-current=\"step\" aria-label=\"Stop 3, next\"></a></li><li><a class=\"ds-stop\" href=\"#\" aria-label=\"Stop 4\"></a></li><li><a class=\"ds-stop\" href=\"#\" aria-label=\"Stop 5\"></a></li></ol>",
+      "css": ".ds-strip { list-style: none; display: flex; margin: 0; padding: 0.6rem 0; max-width: 22rem; } .ds-strip li { flex: 1 1 0; position: relative; display: grid; justify-items: center; } .ds-strip li::before { content: \"\"; position: absolute; top: 0.95rem; left: -50%; width: 100%; height: 0.5rem; margin-top: -0.25rem; background: var(--a1, #c8102e); } .ds-strip li:first-child::before { left: 50%; width: 0; } .ds-stop { position: relative; z-index: 1; display: block; width: 1.9rem; height: 1.9rem; border-radius: 50%; border: 0.4rem solid var(--a1, #c8102e); background: var(--bg, #ffffff); transition: transform 200ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-stop:hover { transform: scale(1.15); } .ds-stop:focus-visible { outline: 3px solid var(--ink, #1d1d1b); outline-offset: 3px; } .ds-done { background: var(--a1, #c8102e); } .ds-stop[aria-current] { box-shadow: 0 0 0 0.3rem var(--bg, #ffffff), 0 0 0 0.55rem var(--ink, #1d1d1b); }"
+    },
+    {
+      "name": "Next-stop Board",
+      "kind": "card",
+      "refersTo": "next-stop-board",
+      "description": "Ink-framed signage board naming the next lesson, with a line button.",
+      "html": "<section class=\"ds-board\"><h2>Next stop</h2><span class=\"ds-board-badge\">A1</span><p class=\"ds-board-title\">The present tense of regular verbs</p><p class=\"ds-board-es\" lang=\"es\">El presente de los verbos regulares</p><p class=\"ds-board-len\">24 words, about 5 min of practice</p><a class=\"ds-board-btn\" href=\"#\">Continue</a></section>",
+      "css": ".ds-board { font-family: \"Alegreya Sans\", system-ui, sans-serif; color: var(--ink, #1d1d1b); background: var(--bg, #ffffff); border: 3px solid var(--ink, #1d1d1b); border-radius: 14px; padding: 1.25rem; display: grid; gap: 0.5rem; justify-items: start; max-width: 21rem; } .ds-board h2 { margin: 0; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.015em; } .ds-board-badge { display: inline-grid; place-items: center; min-width: 3.25rem; height: 2.25rem; padding: 0 0.7rem; border-radius: 999px; background: var(--a1, #c8102e); color: #ffffff; font-weight: 900; font-size: 1.15rem; } .ds-board-title { margin: 0; font-size: 1.6rem; font-weight: 900; line-height: 1.15; } .ds-board-es { margin: 0; color: var(--muted, #55554f); font-size: 1.15rem; font-style: italic; } .ds-board-len { margin: 0; color: var(--muted, #55554f); font-weight: 700; font-size: 0.95rem; } .ds-board-btn { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.45rem 1.35rem; border: 3px solid var(--a1, #c8102e); border-radius: 999px; background: var(--a1, #c8102e); color: #ffffff; font-weight: 700; font-size: 1.125rem; text-decoration: none; transition: transform 160ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-board-btn:hover { transform: translateY(-1px); } .ds-board-btn:focus-visible { outline: 3px solid var(--ink, #1d1d1b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Flashcard",
+      "kind": "card",
+      "refersTo": "flashcard",
+      "description": "Ink-framed card with a line-coloured top band; the answer reveals under a line-coloured rule.",
+      "html": "<div class=\"ds-flash\"><p class=\"ds-flash-front\" lang=\"es\">Encantado. / Encantada.</p><p class=\"ds-flash-back\">Pleased to meet you.</p></div>",
+      "css": ".ds-flash { font-family: \"Alegreya Sans\", system-ui, sans-serif; color: var(--ink, #1d1d1b); background: var(--bg, #ffffff); border: 3px solid var(--ink, #1d1d1b); border-radius: 20px; padding: clamp(2rem, 6vw, 3.5rem) 1.5rem; text-align: center; min-height: 14rem; display: grid; align-content: center; gap: 1rem; position: relative; overflow: hidden; max-width: 44rem; } .ds-flash::before { content: \"\"; position: absolute; inset: 0 0 auto; height: 0.6rem; background: var(--a1, #c8102e); } .ds-flash-front { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.015em; margin: 0 auto; max-width: 22ch; font-style: italic; } .ds-flash-back { font-size: clamp(1.25rem, 3vw, 1.6rem); margin: 0 auto; max-width: 30ch; padding-top: 1rem; border-top: 3px solid var(--a1, #c8102e); animation: ds-reveal 380ms var(--ease, cubic-bezier(0.16, 1, 0.3, 1)) both; } @keyframes ds-reveal { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-0.5rem); } to { opacity: 1; clip-path: inset(0); transform: none; } } @media (prefers-reduced-motion: reduce) { .ds-flash-back { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Metro Line",
+    "overview": "Levels are metro lines and lessons are stops. Every place in the app answers the same three questions a station sign answers: which line am I on, which stop am I at, and what is next. Progress is drawn as a line of stations on the start page, the level page, the lesson header and the flashcard deck, in place of course cards and progress rings.\n\nThe material is enamel signage: a plain white ground (night-platform near-black in dark mode), near-black ink, heavy ink rules, and six saturated line colours that each belong to one CEFR level. Shapes come from transit maps: pill badges for line names, thick-ringed roundels for stops, a 0.5rem track joining them. Surfaces are flat. Depth comes from borders and filled versus open shapes, never from shadows.\n\nOne typeface, Alegreya Sans, self-hosted, does all the work. Black (900) weight is for display and line badges, bold (700) for labels and controls, regular (400) for reading. Italic is reserved for Spanish text. Density is moderate: generous type, tight lists separated by 2px hairlines.",
+    "keyCharacteristics": [
+      "Six line colours, one per level, scoped by a line class on any element.",
+      "Stops: open ring is ahead, filled is done, ink-haloed is where you are.",
+      "Heavy 4px rules mark sections; 3px ink frames mark things you act on; 2px hairlines separate list rows.",
+      "Flat surfaces, pill and roundel shapes, no drop shadows.",
+      "One family, three weights, italic only for Spanish.",
+      "Light and dark themes from the same tokens; all motion scales to zero under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Line, One Level Rule",
+        "body": "A line colour appears only where it stands for its level: track, stop ring, badge, line button, the lesson's section rule, the flashcard's top band. It is never decoration, and never the colour of body or score text (amber on white is about 2.1:1). Set it with the level's line class; anything with no level stays ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink Default Rule",
+        "body": "Primary actions with no level context are ink-filled pills. A line-filled button appears only inside a level, where its colour tells you which line it belongs to.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Means Spanish Rule",
+        "body": "Italic is applied by `lang=\"es\"` and nowhere else. Never italicise English for emphasis; controls inside Spanish text (listen buttons, tags) reset to upright.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "One family, three weights. Do not add a second typeface or load fonts from a third party.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ink Frame, No Shadow Rule",
+        "body": "To lift something, frame it in 3px ink; never shadow it.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Three Weights of Line Rule",
+        "body": "4px for section and page rules, 3px for framed objects you act on (buttons, the next-stop board, the flashcard, table head rules), 2px for list hairlines and chip, field and option borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do draw progress as a line of stations: open ahead, filled done, ink-haloed current.",
+      "Do set the level's line class on the nearest container and let the track, stops, badge and buttons inherit the line colour.",
+      "Do use ink text on an A2 amber fill and white on every other line fill.",
+      "Do separate sections with 4px ink rules and list rows with 2px hairlines.",
+      "Do mark Spanish with `lang=\"es\"` so it sets in italic.",
+      "Do multiply every duration by the motion factor so reduced motion turns it to zero; use the shared ease cubic-bezier(0.16, 1, 0.3, 1)."
+    ],
+    "donts": [
+      "Don't lay out courses as a grid of same-size cards with a progress ring; this system exists to replace that.",
+      "Don't use a line colour for anything that is not its level.",
+      "Don't add drop shadows; frame in ink instead.",
+      "Don't add a second typeface or load fonts or icons from a third party.",
+      "Don't italicise English text for emphasis."
+    ]
+  }
+}
