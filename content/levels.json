@@ -2,27 +2,31 @@
   {
     "id": "A1",
     "name": "Beginner",
-    "summary": "First words: greetings, numbers, introducing yourself."
+    "summary": "First words: greetings, numbers, the present tense, nouns and articles, and ordering at a café."
   },
   {
     "id": "A2",
     "name": "Elementary",
-    "summary": "Everyday situations: describing people and places, simple past."
+    "summary": "Everyday grammar: ser and estar, the two past tenses, the forms of 'you', reflexive verbs, por and para, comparisons."
   },
   {
     "id": "B1",
     "name": "Intermediate",
-    "summary": "Getting by on your own: opinions, plans, stories."
+    "summary": "The subjunctive for wishes and opinions, the future and conditional, and object pronouns."
   },
   {
     "id": "B2",
     "name": "Upper intermediate",
-    "summary": "Fluent conversation on most topics, the subjunctive in use."
+    "summary": "Hypotheticals with si, reported speech, the uses of se, connectors, and moving between spoken and written register."
   },
-  { "id": "C1", "name": "Advanced", "summary": "Nuance, register, idioms and complex texts." },
+  {
+    "id": "C1",
+    "name": "Advanced",
+    "summary": "Nuance: idioms, and adjectives whose meaning shifts with ser and estar."
+  },
   {
     "id": "C2",
     "name": "Proficient",
-    "summary": "Near-native precision across styles and regions."
+    "summary": "Hearing where a speaker is from, by their pronunciation."
   }
 ]

@@ -221,10 +221,10 @@ test("in the opinions table, the doubting form always differs from the believing
 
 // --- B2 rules ---------------------------------------------------------------
 
-test("B2 runs from si clauses to reported speech and se", () => {
+test("B2 runs from si clauses to reported speech and se, then connectors and register", () => {
   assert.deepEqual(
     lessons.filter((l) => l.level === "B2").map((l) => l.id),
-    ["si-clauses", "reported-speech", "se-passive-impersonal"],
+    ["si-clauses", "reported-speech", "se-passive-impersonal", "connectors", "register"],
   );
 });
 
@@ -255,10 +255,12 @@ test("in the se passive table, the plural verb is the singular plus -n", () => {
 
 // --- C1 and C2 ----------------------------------------------------------------
 
-test("C1 and C2 each gain a second lesson", () => {
+test("C1 and C2 hold only lessons at those levels", () => {
+  // Connectors and register are B2 material (they moved there); the
+  // nuance lesson is C1 and hearing regional pronunciation is C2.
   const ids = (level) => lessons.filter((l) => l.level === level).map((l) => l.id);
-  assert.deepEqual(ids("C1"), ["connectors", "register"]);
-  assert.deepEqual(ids("C2"), ["idioms-and-nuance", "pronunciation-by-region"]);
+  assert.deepEqual(ids("C1"), ["idioms-and-nuance"]);
+  assert.deepEqual(ids("C2"), ["pronunciation-by-region"]);
 });
 
 test("every formal word in the register table differs from the everyday one", () => {
